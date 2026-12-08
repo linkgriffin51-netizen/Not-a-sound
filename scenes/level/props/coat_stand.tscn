@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/furniture_wood.tres" id="1_furniture_wood"]
+[ext_resource type="Material" path="res://assets/materials/fabric_curtain.tres" id="2_fabric_curtain"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 1.7
+radius = 0.18
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("1_furniture_wood")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.04
+radial_segments = 8
+rings = 0
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("1_furniture_wood")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.66
+radial_segments = 6
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("1_furniture_wood")
+size = Vector3(0.3, 0.03, 0.03)
+
+[sub_resource type="QuadMesh" id="QuadMesh_5"]
+material = ExtResource("2_fabric_curtain")
+size = Vector2(0.32, 0.75)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6"]
+material = ExtResource("2_fabric_curtain")
+size = Vector2(0.32, 0.75)
+
+[node name="CoatStand" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CylinderShape3D_1")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="HookBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.595, 0)
+mesh = SubResource("BoxMesh_4")
+
+[node name="CoatFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0.9903, 0.1392, 0, 0.1392, -0.9903, 0, 1.22, -0.06)
+mesh = SubResource("QuadMesh_5")
+
+[node name="CoatBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9903, 0.1392, 0, -0.1392, 0.9903, 0, 1.22, 0.06)
+mesh = SubResource("QuadMesh_6")

@@ -1,0 +1,64 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/kitchen_cabinet.tres" id="1_kitchen_cabinet"]
+[ext_resource type="Material" path="res://assets/materials/trim_wood.tres" id="2_trim_wood"]
+[ext_resource type="Material" path="res://assets/materials/flat_soot.tres" id="3_flat_soot"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(2.6, 0.9, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("1_kitchen_cabinet")
+size = Vector3(0.6, 0.86, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("1_kitchen_cabinet")
+size = Vector3(0.6, 0.86, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("1_kitchen_cabinet")
+size = Vector3(0.8, 0.86, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("1_kitchen_cabinet")
+size = Vector3(0.6, 0.86, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("2_trim_wood")
+size = Vector3(2.6, 0.04, 0.63)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7"]
+material = ExtResource("3_flat_soot")
+size = Vector2(0.7, 0.42)
+
+[node name="KitchenCounter" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.01)
+shape = SubResource("BoxShape3D_1")
+
+[node name="CabinetA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.43, -0.01)
+mesh = SubResource("BoxMesh_2")
+
+[node name="CabinetB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.43, -0.01)
+mesh = SubResource("BoxMesh_3")
+
+[node name="CabinetSink" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.43, -0.01)
+mesh = SubResource("BoxMesh_4")
+
+[node name="CabinetC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.43, -0.01)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Worktop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.015)
+mesh = SubResource("BoxMesh_6")
+
+[node name="SinkBasin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.3, 0.902, -0.02)
+mesh = SubResource("QuadMesh_7")

@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/fabric_oilcloth.tres" id="1_fabric_oilcloth"]
+[ext_resource type="Material" path="res://assets/materials/furniture_wood.tres" id="2_furniture_wood"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.4, 0.75, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("1_fabric_oilcloth")
+size = Vector3(1.4, 0.04, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_furniture_wood")
+size = Vector3(0.06, 0.71, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("2_furniture_wood")
+size = Vector3(0.06, 0.71, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("2_furniture_wood")
+size = Vector3(0.06, 0.71, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("2_furniture_wood")
+size = Vector3(0.06, 0.71, 0.06)
+
+[node name="KitchenTable" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="LegA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.355, -0.34)
+mesh = SubResource("BoxMesh_3")
+
+[node name="LegB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.355, -0.34)
+mesh = SubResource("BoxMesh_4")
+
+[node name="LegC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.355, 0.34)
+mesh = SubResource("BoxMesh_5")
+
+[node name="LegD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.355, 0.34)
+mesh = SubResource("BoxMesh_6")

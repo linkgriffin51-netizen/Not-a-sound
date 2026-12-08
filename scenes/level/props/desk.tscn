@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/furniture_wood.tres" id="1_furniture_wood"]
+[ext_resource type="Material" path="res://assets/materials/flat_green.tres" id="2_flat_green"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.5, 0.76, 0.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("1_furniture_wood")
+size = Vector3(1.5, 0.04, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("1_furniture_wood")
+size = Vector3(0.55, 0.72, 0.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("1_furniture_wood")
+size = Vector3(0.55, 0.72, 0.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = ExtResource("1_furniture_wood")
+size = Vector3(0.4, 0.5, 0.03)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6"]
+material = ExtResource("2_flat_green")
+size = Vector2(0.6, 0.4)
+
+[node name="Desk" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0.01)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="PedestalW" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0.36, 0.01)
+mesh = SubResource("BoxMesh_3")
+
+[node name="PedestalE" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.475, 0.36, 0.01)
+mesh = SubResource("BoxMesh_4")
+
+[node name="ModestyPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0.32)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Blotter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.762, -0.02)
+mesh = SubResource("QuadMesh_6")

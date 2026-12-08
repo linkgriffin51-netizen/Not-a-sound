@@ -1,0 +1,95 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/metal_rust.tres" id="1_metal_rust"]
+[ext_resource type="Material" path="res://assets/materials/label_tins.tres" id="2_label_tins"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(2.8, 1.9, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("1_metal_rust")
+size = Vector3(2.8, 1.9, 1.6)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_4"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_5"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_8"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_9"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[sub_resource type="QuadMesh" id="QuadMesh_10"]
+material = ExtResource("2_label_tins")
+size = Vector2(2.7, 0.36)
+
+[node name="CellarShelving" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Racks" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("BoxMesh_2")
+
+[node name="TinsNorth1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.25, -0.802)
+mesh = SubResource("QuadMesh_3")
+instance_shader_parameters/uv_rect = Vector4(0, 0, 0.5, 0.5)
+
+[node name="TinsSouth1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.802)
+mesh = SubResource("QuadMesh_4")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[node name="TinsNorth2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.7, -0.802)
+mesh = SubResource("QuadMesh_5")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 0.5)
+
+[node name="TinsSouth2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.802)
+mesh = SubResource("QuadMesh_6")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)
+
+[node name="TinsNorth3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.15, -0.802)
+mesh = SubResource("QuadMesh_7")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)
+
+[node name="TinsSouth3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.802)
+mesh = SubResource("QuadMesh_8")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 0.5)
+
+[node name="TinsNorth4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.6, -0.802)
+mesh = SubResource("QuadMesh_9")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[node name="TinsSouth4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.802)
+mesh = SubResource("QuadMesh_10")
+instance_shader_parameters/uv_rect = Vector4(0, 0, 0.5, 0.5)

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/build_house.gd" id="1_build"]
+
+[node name="BuildHouse" type="Node"]
+editor_description = "Headless builder of scenes/level/house.tscn (tech.md 7). Run: godot --headless --path <project> res://scenes/tools/build_house.tscn [-- --force] [-- --strict]"
+script = ExtResource("1_build")

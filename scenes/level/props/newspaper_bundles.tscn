@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/label_tins.tres" id="1_label_tins"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.8, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = ExtResource("1_label_tins")
+size = Vector3(0.39, 0.25, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("1_label_tins")
+size = Vector3(0.39, 0.25, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("1_label_tins")
+size = Vector3(0.38, 0.25, 0.19)
+
+[node name="NewspaperBundles" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="BundleA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.125, 0)
+mesh = SubResource("BoxMesh_2")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[node name="BundleB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.125, 0)
+mesh = SubResource("BoxMesh_3")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0.5, 0.5, 0.5)
+
+[node name="BundleC" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9986, 0, 0.0523, 0, 1, 0, -0.0523, 0, 0.9986, -0.03, 0.375, 0)
+mesh = SubResource("BoxMesh_4")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0.5, 0.5, 0.5)

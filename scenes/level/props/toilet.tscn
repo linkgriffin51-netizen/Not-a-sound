@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/appliance_white.tres" id="1_appliance_white"]
+[ext_resource type="Material" path="res://assets/materials/flat_ink.tres" id="2_flat_ink"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.5, 0.4, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.5, 0.9, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("1_appliance_white")
+size = Vector3(0.24, 0.28, 0.34)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("1_appliance_white")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.12
+radial_segments = 8
+rings = 0
+cap_bottom = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_5"]
+material = ExtResource("2_flat_ink")
+size = Vector2(0.24, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = ExtResource("1_appliance_white")
+size = Vector3(0.5, 0.5, 0.18)
+
+[node name="Toilet" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BowlShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.09)
+shape = SubResource("BoxShape3D_1")
+
+[node name="CisternShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.26)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.06)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, -0.13)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="BowlHole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.402, -0.13)
+mesh = SubResource("QuadMesh_5")
+
+[node name="Cistern" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.26)
+mesh = SubResource("BoxMesh_6")

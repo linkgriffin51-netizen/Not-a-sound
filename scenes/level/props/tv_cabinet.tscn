@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/furniture_wood.tres" id="1_furniture_wood"]
+[ext_resource type="Material" path="res://assets/materials/mirror_cracked.tres" id="2_mirror_cracked"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.6, 0.5, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("1_furniture_wood")
+size = Vector3(1, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = ExtResource("1_furniture_wood")
+size = Vector3(0.6, 0.5, 0.45)
+
+[sub_resource type="QuadMesh" id="QuadMesh_5"]
+material = ExtResource("2_mirror_cracked")
+size = Vector2(0.44, 0.34)
+
+[node name="TvCabinet" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CabinetShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="TvShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.025)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Cabinet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_3")
+
+[node name="TvCase" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.025)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.202)
+mesh = SubResource("QuadMesh_5")

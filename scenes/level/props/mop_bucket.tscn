@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/metal_rust.tres" id="1_metal_rust"]
+[ext_resource type="Material" path="res://assets/materials/furniture_wood.tres" id="2_furniture_wood"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.35, 0.4, 0.35)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("1_metal_rust")
+top_radius = 0.17
+bottom_radius = 0.14
+height = 0.3
+radial_segments = 8
+rings = 0
+cap_bottom = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = ExtResource("2_furniture_wood")
+size = Vector3(0.03, 1.2679, 0.03)
+
+[node name="MopBucket" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Bucket" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9929, -0.1183, -0.0141, 0.1191, 0.9859, 0.1175, 0, -0.1183, 0.993, -0.075, 0.825, -0.075)
+mesh = SubResource("BoxMesh_3")
