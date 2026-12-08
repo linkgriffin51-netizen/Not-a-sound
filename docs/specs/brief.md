@@ -1,4 +1,4 @@
-# NOT A SOUND - Creative Brief (v1.1 - revised after review, see section 12)
+# NOT A SOUND - Creative Brief (v1.1 - revised after review, see section 12; locked, see section 13)
 
 Author: Game Director. This document owns mechanics, numbers, level beats and the canonical vocabulary.
 If another spec disagrees with a number or an id in here, this document wins. Floor plan and looks belong to
@@ -331,6 +331,10 @@ Sound-group naming is the Sound Director's, but surface ids are the suffixes (th
 | `crouch_idle` | 0 | 0.95 | - | - | silent |
 | `crouch_walk` | 1.1 | 0.95 | 0.7 | 0.64 | x 0.3 |
 | `hiding` | 0 | per spot kind | - | - | - |
+
+On the stair ramp (surface `stairs`) the distance per footstep is shorter - `walk` 0.667 m, `sprint` 1.0 m,
+`crouch_walk` 0.333 m (6 / 4 / 12 footsteps a flight) - each at the unchanged `stairs` loudness times the
+state's factor (sound.md 3.1; section 13).
 
 | Parameter | Value |
 |---|---|
@@ -812,3 +816,56 @@ No id was added, renamed or removed. Each line names the sections that moved and
    CROUCH (1786, 938), SPRINT (1560, 938), FLASHLIGHT (1786, 590) 124, PISTOL (1786, 420) 124,
    PAUSE (1786, 110) 124, EXIT (150, 600) on the left. RELOAD shows only when the magazine is not full and
    reserve > 0. *Tech:* 5.8; *Level/Art:* B6.2 (ammo text beside FIRE, stamina arc inside y 1000) and B6.3.
+
+---
+
+## 13. Plan lock (rulings after the last review round)
+
+No id, loudness row or timing of sections 1-10 changed. These rulings close the questions the other
+documents left for the Game Director. All four documents and the manifest were checked against each
+other at lock; where they still differ on a value, the owner's document wins (sound.md for anything
+heard, level_art.md for anything placed or seen, tech.md for how it is built, this file for rules).
+
+**Asked by sound.md (Appendix B3) - all accepted.**
+
+1. Stairs: shorter strides on the stair ramp (5.1 note): 6 / 4 / 12 footstep events a flight for `walk` /
+   `sprint` / `crouch_walk`, loudness per step unchanged. Stairs are meant to be the loudest way to move.
+2. Stopping a `walk` or `crouch_walk` with half a stride or more travelled lands the trailing foot: one
+   ordinary footstep event of that state.
+3. Sprinting into a wall lands the pending step at once as one ordinary `sprint` step. Walking into a wall
+   has no row in 6.3 and stays loudness 0 (cloth and scuff are heard by the player only).
+4. The player's breath is one voice, an adult man; it never speaks.
+5. The run opens with the window sash dropping shut behind the player: loudness 0, the stalker is dormant.
+
+**Asked by tech.md (end of section 11) - all accepted as implemented.**
+
+1. A house-wide noise (loudness >= 0.85) is heard at perceived 1.0 wherever the stalker is.
+2. Death cause when it notices the player: `saw_light` if the flashlight is on, the room is lit or the
+   beam touched it; otherwise `heard` if its current `investigate` / `search` was started by a noise;
+   otherwise `saw_close`. Hidden kills: `saw_hiding` ("saw you go in", the peek rule) or `heard_breath`
+   (found meter, gasp).
+3. Starting to sprint cancels a reload (no rounds are moved); so does entering a hiding spot.
+4. A fourth spare battery cannot be taken: the pickup stays, the prompt reads as below, the tap gives the
+   refusal sound and makes no noise event.
+5. INTERACT decides tap or hold 0.3 s after the thumb lands, so a hold's first sound comes 0.3 s late;
+   the hold's total time is unchanged.
+
+**Final copy for the texts tech.md marked `# COPY: Game Director`** (prompts and tutorials, sentence case):
+
+| Id | Text |
+|---|---|
+| prompt `close` | "Close / hold: quietly" |
+| prompt `drag_open` | "Drag open (hold)" |
+| prompt `switch` | "Switch" |
+| prompt `look` | "Look" |
+| prompt `carry_full` | "Can't carry more" |
+| `tut_move` | "Left thumb: move" |
+| `tut_look` | "Right thumb: drag to look" |
+| `tut_flashlight` | "Tap for light. Light can be seen" |
+| `tut_hide` | "Hide before it sees you go in" |
+| `tut_peek` | "Hold to peek. It can see you peek" |
+| `tut_battery_swap` | "Hold the light button: new battery" |
+| `tut_pistol` | "A shot only drives it off. It is loud" |
+
+Already given and unchanged: crouch "Crouch to move quietly", door "Tap: open. Hold: open quietly", sprint
+"Running is loud", hold breath "Hold to hold your breath" (S3).

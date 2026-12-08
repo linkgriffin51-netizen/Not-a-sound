@@ -17,7 +17,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.16,
-      "trigger": "Player footstep landing on surface `wood` (hallway, foyer, study, master_bedroom boards, living_room border). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.16 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `wood` (hallway, foyer, study, master_bedroom boards, living_room border). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.16 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_wood_02",
@@ -35,7 +35,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.16,
-      "trigger": "Player footstep landing on surface `wood` (hallway, foyer, study, master_bedroom boards, living_room border). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.16 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `wood` (hallway, foyer, study, master_bedroom boards, living_room border). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.16 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_wood_03",
@@ -53,7 +53,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.16,
-      "trigger": "Player footstep landing on surface `wood` (hallway, foyer, study, master_bedroom boards, living_room border). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.16 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `wood` (hallway, foyer, study, master_bedroom boards, living_room border). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.16 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_carpet_01",
@@ -71,7 +71,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.08,
-      "trigger": "Player footstep landing on surface `carpet` (child_bedroom, living_room rug, master_bedroom rug). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.08 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `carpet` (child_bedroom, living_room rug, master_bedroom rug). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.08 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_carpet_02",
@@ -89,7 +89,25 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.08,
-      "trigger": "Player footstep landing on surface `carpet` (child_bedroom, living_room rug, master_bedroom rug). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.08 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `carpet` (child_bedroom, living_room rug, master_bedroom rug). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.08 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+    },
+    {
+      "id": "footstep_carpet_03",
+      "group": "footstep_carpet",
+      "category": "footsteps",
+      "file": "res://assets/audio/sfx/footsteps/footstep_carpet_03.wav",
+      "prompt": "Single footstep on a worn carpet, low soft thud, close-mic, dry",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "priority": "P1",
+      "spatial": "3d",
+      "bus": "Footsteps",
+      "volume_db": -18.0,
+      "pitch_random": 0.07,
+      "max_distance": 12.0,
+      "noise_loudness": 0.08,
+      "trigger": "Player footstep landing on surface `carpet` (child_bedroom, living_room rug, master_bedroom rug). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.08 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_tile_01",
@@ -107,7 +125,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.18,
-      "trigger": "Player footstep landing on surface `tile` (utility_room, kitchen, bathroom). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.18 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `tile` (utility_room, kitchen, bathroom). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.18 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_tile_02",
@@ -125,7 +143,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.18,
-      "trigger": "Player footstep landing on surface `tile` (utility_room, kitchen, bathroom). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.18 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `tile` (utility_room, kitchen, bathroom). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.18 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_tile_03",
@@ -143,7 +161,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.18,
-      "trigger": "Player footstep landing on surface `tile` (utility_room, kitchen, bathroom). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.18 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `tile` (utility_room, kitchen, bathroom). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.18 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_concrete_01",
@@ -161,7 +179,7 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.14,
-      "trigger": "Player footstep landing on surface `concrete` (cellar). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.14 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `concrete` (cellar). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.14 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_concrete_02",
@@ -179,7 +197,25 @@
       "pitch_random": 0.07,
       "max_distance": 12.0,
       "noise_loudness": 0.14,
-      "trigger": "Player footstep landing on surface `concrete` (cellar). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.14 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `concrete` (cellar). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.14 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+    },
+    {
+      "id": "footstep_concrete_03",
+      "group": "footstep_concrete",
+      "category": "footsteps",
+      "file": "res://assets/audio/sfx/footsteps/footstep_concrete_03.wav",
+      "prompt": "Single footstep on a rough concrete floor, short dry scrape and thud, close-mic",
+      "duration_seconds": 0.5,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "priority": "P1",
+      "spatial": "3d",
+      "bus": "Footsteps",
+      "volume_db": -14.0,
+      "pitch_random": 0.07,
+      "max_distance": 12.0,
+      "noise_loudness": 0.14,
+      "trigger": "Player footstep landing on surface `concrete` (cellar). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.14 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_stairs_01",
@@ -197,7 +233,7 @@
       "pitch_random": 0.07,
       "max_distance": 14.0,
       "noise_loudness": 0.22,
-      "trigger": "Player footstep landing on surface `stairs` (cellar_stairs). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.22 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `stairs` (cellar_stairs). One per stride at the feet, measured horizontally on the stair ramp: walk every 0.667 m (every second tread, 6 steps a flight), sprint every 1.0 m (4 steps), crouch_walk every 0.333 m (every tread, 12 steps); also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated. Sfx.play_noise with loudness 0.22 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_stairs_02",
@@ -215,14 +251,32 @@
       "pitch_random": 0.07,
       "max_distance": 14.0,
       "noise_loudness": 0.22,
-      "trigger": "Player footstep landing on surface `stairs` (cellar_stairs). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.22 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `stairs` (cellar_stairs). One per stride at the feet, measured horizontally on the stair ramp: walk every 0.667 m (every second tread, 6 steps a flight), sprint every 1.0 m (4 steps), crouch_walk every 0.333 m (every tread, 12 steps); also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated. Sfx.play_noise with loudness 0.22 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+    },
+    {
+      "id": "footstep_stairs_03",
+      "group": "footstep_stairs",
+      "category": "footsteps",
+      "file": "res://assets/audio/sfx/footsteps/footstep_stairs_03.wav",
+      "prompt": "Single footstep on a bare wooden stair, hollow boxy thump, close-mic",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "priority": "P1",
+      "spatial": "3d",
+      "bus": "Footsteps",
+      "volume_db": -10.0,
+      "pitch_random": 0.07,
+      "max_distance": 14.0,
+      "noise_loudness": 0.22,
+      "trigger": "Player footstep landing on surface `stairs` (cellar_stairs). One per stride at the feet, measured horizontally on the stair ramp: walk every 0.667 m (every second tread, 6 steps a flight), sprint every 1.0 m (4 steps), crouch_walk every 0.333 m (every tread, 12 steps); also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated. Sfx.play_noise with loudness 0.22 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_debris_01",
       "group": "footstep_debris",
       "category": "footsteps",
       "file": "res://assets/audio/sfx/footsteps/footstep_debris_01.wav",
-      "prompt": "Single footstep crunching broken glass on a wooden floor, sharp brittle crunch, close-mic",
+      "prompt": "Single boot step crunching brittle rubble, plaster grit, glass shards and wood splinters, sharp dry crunch, close-mic",
       "duration_seconds": 0.7,
       "loop": false,
       "prompt_influence": 0.6,
@@ -233,14 +287,14 @@
       "pitch_random": 0.07,
       "max_distance": 16.0,
       "noise_loudness": 0.36,
-      "trigger": "Player footstep landing on surface `debris` (any active `debris_patch`: hallway picture glass, foyer plaster, kitchen splinters after S2). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.36 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `debris` (any active `debris_patch`: hallway picture glass, foyer plaster, kitchen splinters after S2). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.36 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "footstep_debris_02",
       "group": "footstep_debris",
       "category": "footsteps",
       "file": "res://assets/audio/sfx/footsteps/footstep_debris_02.wav",
-      "prompt": "Single boot step crunching plaster rubble and wood splinters, dry crackling crunch, close-mic",
+      "prompt": "Single boot step crunching brittle rubble, plaster grit, glass shards and wood splinters, short crackling crunch, close-mic",
       "duration_seconds": 0.7,
       "loop": false,
       "prompt_influence": 0.6,
@@ -251,7 +305,25 @@
       "pitch_random": 0.07,
       "max_distance": 16.0,
       "noise_loudness": 0.36,
-      "trigger": "Player footstep landing on surface `debris` (any active `debris_patch`: hallway picture glass, foyer plaster, kitchen splinters after S2). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m. Sfx.play_noise with loudness 0.36 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+      "trigger": "Player footstep landing on surface `debris` (any active `debris_patch`: hallway picture glass, foyer plaster, kitchen splinters after S2). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.36 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
+    },
+    {
+      "id": "footstep_debris_03",
+      "group": "footstep_debris",
+      "category": "footsteps",
+      "file": "res://assets/audio/sfx/footsteps/footstep_debris_03.wav",
+      "prompt": "Single boot step crunching brittle rubble, plaster grit, glass shards and wood splinters, gritty grinding crunch, close-mic",
+      "duration_seconds": 0.7,
+      "loop": false,
+      "prompt_influence": 0.6,
+      "priority": "P1",
+      "spatial": "3d",
+      "bus": "Footsteps",
+      "volume_db": -7.0,
+      "pitch_random": 0.07,
+      "max_distance": 16.0,
+      "noise_loudness": 0.36,
+      "trigger": "Player footstep landing on surface `debris` (any active `debris_patch`: hallway picture glass, foyer plaster, kitchen splinters after S2). One per stride at the feet: walk every 1.0 m, sprint every 1.5 m, crouch_walk every 0.7 m; also the trailing foot when a walk or crouch_walk stops with half a stride or more accumulated, and the pending step when a sprint runs into a wall (+2 dB, pitch 0.8). Sfx.play_noise with loudness 0.36 x 1.0 (walk) / x 2.4 (sprint) / x 0.3 (crouch_walk); volume 0 / +6 / -10 dB and pitch 1.00 / 1.05 / 0.94 for walk / sprint / crouch_walk."
     },
     {
       "id": "creak_board_01",
@@ -269,7 +341,7 @@
       "pitch_random": 0.08,
       "max_distance": 16.0,
       "noise_loudness": 0.3,
-      "trigger": "Extra layer on the footstep when a player step lands inside a `creaky_board` zone (at most once per zone per 0.5 s). Sfx.play_noise with loudness 0.30 walk / 0.45 sprint / 0.08 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +2 dB) when a stalker step lands in the zone, and at -8 dB on a random 1 in 6 of the stalker's steps on `wood`."
+      "trigger": "Added to the footstep that is forced the instant the player's feet enter a `creaky_board` zone (one creak per crossing, re-armed on leaving, never twice within 0.5 s). Sfx.play_noise with loudness 0.30 walk / 0.45 sprint / 0.08 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +2 dB) when the stalker's feet enter the zone, and at -8 dB on a random 1 in 6 of the stalker's steps on `wood`."
     },
     {
       "id": "creak_board_02",
@@ -287,7 +359,7 @@
       "pitch_random": 0.08,
       "max_distance": 16.0,
       "noise_loudness": 0.3,
-      "trigger": "Extra layer on the footstep when a player step lands inside a `creaky_board` zone (at most once per zone per 0.5 s). Sfx.play_noise with loudness 0.30 walk / 0.45 sprint / 0.08 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +2 dB) when a stalker step lands in the zone, and at -8 dB on a random 1 in 6 of the stalker's steps on `wood`."
+      "trigger": "Added to the footstep that is forced the instant the player's feet enter a `creaky_board` zone (one creak per crossing, re-armed on leaving, never twice within 0.5 s). Sfx.play_noise with loudness 0.30 walk / 0.45 sprint / 0.08 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +2 dB) when the stalker's feet enter the zone, and at -8 dB on a random 1 in 6 of the stalker's steps on `wood`."
     },
     {
       "id": "creak_tread_01",
@@ -305,7 +377,7 @@
       "pitch_random": 0.08,
       "max_distance": 18.0,
       "noise_loudness": 0.32,
-      "trigger": "Extra layer on the footstep when a player step lands inside a `creaky_tread` zone (treads 3, 6 and 10 of cellar_stairs; at most once per zone per 0.5 s). Sfx.play_noise with loudness 0.32 walk / 0.50 sprint / 0.10 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +3 dB) when a stalker step lands in the zone."
+      "trigger": "Added to the footstep that is forced the instant the player's feet enter a `creaky_tread` zone (treads 3, 6 and 10 of cellar_stairs) (one creak per crossing, re-armed on leaving, never twice within 0.5 s). Sfx.play_noise with loudness 0.32 walk / 0.50 sprint / 0.10 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +3 dB) when the stalker's feet enter the zone."
     },
     {
       "id": "creak_tread_02",
@@ -323,14 +395,14 @@
       "pitch_random": 0.08,
       "max_distance": 18.0,
       "noise_loudness": 0.32,
-      "trigger": "Extra layer on the footstep when a player step lands inside a `creaky_tread` zone (treads 3, 6 and 10 of cellar_stairs; at most once per zone per 0.5 s). Sfx.play_noise with loudness 0.32 walk / 0.50 sprint / 0.10 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +3 dB) when a stalker step lands in the zone."
+      "trigger": "Added to the footstep that is forced the instant the player's feet enter a `creaky_tread` zone (treads 3, 6 and 10 of cellar_stairs) (one creak per crossing, re-armed on leaving, never twice within 0.5 s). Sfx.play_noise with loudness 0.32 walk / 0.50 sprint / 0.10 crouch_walk; volume 0 / +4 / -10 dB. Also played without a noise event (Sfx.play, pitch 0.85, +3 dB) when the stalker's feet enter the zone."
     },
     {
       "id": "foot_scuff_01",
       "group": "foot_scuff",
       "category": "footsteps",
       "file": "res://assets/audio/sfx/footsteps/foot_scuff_01.wav",
-      "prompt": "Shoe sole scuffing on a wooden floor, short gritty twist, close-mic",
+      "prompt": "Shoe sole scuffing on a hard floor, short gritty twist, close-mic",
       "duration_seconds": 0.5,
       "loop": false,
       "prompt_influence": 0.5,
@@ -341,7 +413,7 @@
       "pitch_random": 0.1,
       "max_distance": 10.0,
       "noise_loudness": 0.02,
-      "trigger": "Turn scuff: player standing (`idle` or `walk`, not crouched, not hiding) and the camera yaw changes by 70 degrees or more within 0.6 s; cooldown 1.2 s. Sfx.play_noise at the feet, loudness 0.02 (-6 dB and pitch 0.8 on `carpet`). Also the stop skid when `sprint` ends by releasing the stick: Sfx.play at +6 dB with no noise event of its own."
+      "trigger": "Turn scuff: player standing (`idle` or `walk`, not crouched, not hiding) and the camera yaw changes by 70 degrees or more within 0.6 s; cooldown 1.2 s. Sfx.play_noise at the feet, loudness 0.02; pitch 1.0 on `wood` and `stairs`, 1.1 on `tile`, 0.9 on `concrete`, -6 dB and pitch 0.8 on `carpet` (on `debris` the debris footstep plays instead at -8 dB). Without a noise event (Sfx.play): the stop skid when `sprint` ends by releasing the stick (+6 dB), and at +2 dB at the contact point when the player walks into a wall or a solid prop."
     },
     {
       "id": "cloth_rustle_01",
@@ -357,9 +429,9 @@
       "bus": "Footsteps",
       "volume_db": -20.0,
       "pitch_random": 0.12,
-      "max_distance": 8.0,
+      "max_distance": 10.0,
       "noise_loudness": 0.02,
-      "trigger": "Stance change (CROUCH pressed or standing up, 0.25 s transition): Sfx.play_noise loudness 0.02 at the player's chest. Also a layer without a noise event (Sfx.play): every crouch_walk step at +6 dB; odd sprint steps at +9 dB, pitch 1.15; t = 0.30 s of entering a `closet`; hold begin on `piggy_bank`; turning 70 degrees while crouched. With Sfx.play_noise loudness 0.04 at +8 dB as the peek sound in an `under_bed` spot."
+      "trigger": "Stance change (CROUCH pressed or standing up, 0.25 s transition): Sfx.play_noise loudness 0.02 at the player's chest; crouching pitch 0.95, standing 1.05. With Sfx.play_noise loudness 0.04 at +2 dB as the peek sound in an `under_bed` spot. Also a layer without a noise event (Sfx.play): every crouch_walk step at -4 dB; odd sprint steps at +3 dB, pitch 1.15; t = 0.30 s of entering a `closet` (+4 dB); hold begin on `piggy_bank` (+4 dB); turning 70 degrees while crouched; walking into a wall or a solid prop (+6 dB). The stalker pawing through its nest during the S6 search: +10 dB, pitch 0.7, every 0.5-0.9 s at the nest."
     },
     {
       "id": "stalker_step_wood_01",
@@ -377,7 +449,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `wood`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `wood`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_wood_02",
@@ -395,7 +467,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `wood`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `wood`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_wood_03",
@@ -413,7 +485,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `wood`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `wood`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_tile_01",
@@ -431,7 +503,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `tile`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `tile`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_tile_02",
@@ -449,7 +521,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `tile`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `tile`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_carpet_01",
@@ -467,7 +539,43 @@
       "pitch_random": 0.08,
       "max_distance": 26.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `carpet`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `carpet`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
+    },
+    {
+      "id": "stalker_step_carpet_02",
+      "group": "stalker_step_carpet",
+      "category": "stalker_steps",
+      "file": "res://assets/audio/sfx/stalker_steps/stalker_step_carpet_02.wav",
+      "prompt": "Single heavy bare foot pressing into thick carpet, low padded thud, slow",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.55,
+      "priority": "P0",
+      "spatial": "3d",
+      "bus": "StalkerFeet",
+      "volume_db": -8.0,
+      "pitch_random": 0.08,
+      "max_distance": 26.0,
+      "noise_loudness": 0.0,
+      "trigger": "Stalker footstep landing on surface `carpet`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
+    },
+    {
+      "id": "stalker_step_carpet_03",
+      "group": "stalker_step_carpet",
+      "category": "stalker_steps",
+      "file": "res://assets/audio/sfx/stalker_steps/stalker_step_carpet_03.wav",
+      "prompt": "Single very heavy barefoot step on a rug over floorboards, dull deep thump",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.55,
+      "priority": "P0",
+      "spatial": "3d",
+      "bus": "StalkerFeet",
+      "volume_db": -8.0,
+      "pitch_random": 0.08,
+      "max_distance": 26.0,
+      "noise_loudness": 0.0,
+      "trigger": "Stalker footstep landing on surface `carpet`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_concrete_01",
@@ -485,7 +593,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `concrete`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `concrete`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_concrete_02",
@@ -503,7 +611,25 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `concrete`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `concrete`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
+    },
+    {
+      "id": "stalker_step_concrete_03",
+      "group": "stalker_step_concrete",
+      "category": "stalker_steps",
+      "file": "res://assets/audio/sfx/stalker_steps/stalker_step_concrete_03.wav",
+      "prompt": "Single heavy wet bare foot on a stone cellar floor, low flat slap",
+      "duration_seconds": 0.6,
+      "loop": false,
+      "prompt_influence": 0.55,
+      "priority": "P1",
+      "spatial": "3d",
+      "bus": "StalkerFeet",
+      "volume_db": -5.0,
+      "pitch_random": 0.06,
+      "max_distance": 30.0,
+      "noise_loudness": 0.0,
+      "trigger": "Stalker footstep landing on surface `concrete`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_stairs_01",
@@ -521,7 +647,7 @@
       "pitch_random": 0.06,
       "max_distance": 32.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `stairs`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat; on the stair ramp one per 0.45 m in every state, so every tread is heard. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `stairs`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat; on the stair ramp one per 0.45 m in every state, so every tread is heard. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_stairs_02",
@@ -539,14 +665,14 @@
       "pitch_random": 0.06,
       "max_distance": 32.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `stairs`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat; on the stair ramp one per 0.45 m in every state, so every tread is heard. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `stairs`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat; on the stair ramp one per 0.45 m in every state, so every tread is heard. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "stalker_step_debris_01",
       "group": "stalker_step_debris",
       "category": "stalker_steps",
       "file": "res://assets/audio/sfx/stalker_steps/stalker_step_debris_01.wav",
-      "prompt": "Single heavy step crushing broken glass and wood splinters, deep weighty crunch",
+      "prompt": "Single very heavy bare foot crushing brittle rubble, plaster grit, glass shards and wood splinters, deep weighty crunch",
       "duration_seconds": 0.7,
       "loop": false,
       "prompt_influence": 0.55,
@@ -557,7 +683,7 @@
       "pitch_random": 0.08,
       "max_distance": 32.0,
       "noise_loudness": 0.0,
-      "trigger": "Stalker footstep landing on surface `debris`, at its feet. Sfx.play only, never a noise event. One per stride: 0.9 m in patrol / investigate / search, 1.4 m in chase / retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00, chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85."
+      "trigger": "Stalker footstep landing on surface `debris`, at its feet. Sfx.play only, never a noise event. One per stride (sound.md 3.2): 0.9 m in patrol and search, 1.0 m in investigate at quiet speed, 1.15 m at alert speed, 1.0 m in chase, 1.2 m in retreat. Volume and pitch by state: patrol 0 dB / 0.92, search -2 dB / 0.95, investigate +2 dB / 1.00 (alert +3 dB / 1.03), chase +6 dB / 1.08, retreat +4 dB / 1.12; in stagger one stumble every 0.4-0.7 s at +2 dB / 0.85; one weight shift at -6 dB / 0.90 midway through an `inspect`. Also its hand slapping the floor on every second retreat step (-4 dB, pitch 1.25), and twice, 0.12 s apart at +4 dB, when it drops to all fours to drag the player out of an `under_bed` spot."
     },
     {
       "id": "door_creak_slow_01",
@@ -629,7 +755,7 @@
       "pitch_random": 0.05,
       "max_distance": 8.0,
       "noise_loudness": 0.0,
-      "trigger": "Handle and latch, no noise event of its own (Sfx.play at the handle): t = 0 of a `slow` open (-4 dB, pitch 0.95); t = 0 of a `quick` open (+4 dB, pitch 1.1); the latch catching at t = 1.70 s of a `slow` close (0 dB)."
+      "trigger": "Handle and latch, no noise event of its own (Sfx.play at the handle): t = 0 of a `slow` open (-4 dB, pitch 0.95); t = 0 of a `quick` open (+4 dB, pitch 1.1); the leaf stopping at the end of a `quick` open, t = 0.35 s (-6 dB, pitch 0.7); the latch catching at t = 1.70 s of a `slow` close (0 dB); the `door_front` deadbolt springing back when its hold is released early (-6 dB, pitch 0.8)."
     },
     {
       "id": "door_slam_01",
@@ -647,14 +773,14 @@
       "pitch_random": 0.05,
       "max_distance": 28.0,
       "noise_loudness": 0.55,
-      "trigger": "Door `quick` close: the leaf hits the frame at t = 0.30 s of the 0.35 s swing. Sfx.play_noise loudness 0.55 at the door."
+      "trigger": "Door `quick` close: the leaf hits the frame at t = 0.30 s of the 0.35 s swing. Sfx.play_noise loudness 0.55 at the door. Also once 0.3 s after every run starts, at `window_utility` (Sfx.play, -6 dB, pitch 1.3, noise 0): the sash dropping shut behind the player."
     },
     {
       "id": "door_locked_rattle_01",
       "group": "door_locked_rattle",
       "category": "doors",
       "file": "res://assets/audio/sfx/doors/door_locked_rattle_01.wav",
-      "prompt": "Locked wooden door handle rattled twice, metal knob jiggling, door thudding in its frame",
+      "prompt": "Locked door handle rattled twice, loose metal knob, close-mic",
       "duration_seconds": 1.0,
       "loop": false,
       "prompt_influence": 0.5,
@@ -665,7 +791,7 @@
       "pitch_random": 0.05,
       "max_distance": 18.0,
       "noise_loudness": 0.3,
-      "trigger": "Player interacts with a door that will not open: `door_study` while `locked` and `key_study` is not held; `door_front` tapped without the `crowbar` (pitch 0.8) or with the boards gone and no `key_front_door`; inspect of `back_door_utility` (pitch 0.8). Sfx.play_noise loudness 0.30 at the handle."
+      "trigger": "Player interacts with a door that will not open: `door_study` while `locked` and `key_study` is not held; `door_front` with the boards gone and no `key_front_door`; inspect of `back_door_utility` (pitch 0.8). Sfx.play_noise loudness 0.30 at the handle."
     },
     {
       "id": "padlock_rattle_01",
@@ -683,14 +809,14 @@
       "pitch_random": 0.05,
       "max_distance": 18.0,
       "noise_loudness": 0.3,
-      "trigger": "Player interacts with `door_cellar` while it is padlocked: Sfx.play_noise loudness 0.30 at the hasp. Also without a noise event (Sfx.play, -4 dB) 0.35 s after every S1 stir, when the thing below shakes the door."
+      "trigger": "Player interacts with `door_cellar` while it is padlocked: Sfx.play_noise loudness 0.30 at the hasp. Also without a noise event (Sfx.play by the stalker, -4 dB, at the hasp) 0.35 s after every S1 stir, when the thing below shakes the door."
     },
     {
       "id": "door_unlock_01",
       "group": "door_unlock",
       "category": "doors",
       "file": "res://assets/audio/sfx/doors/door_unlock_01.wav",
-      "prompt": "Old key sliding into a door lock and turning, mechanical clunk, close-mic",
+      "prompt": "Old key turning in a door lock, single heavy mechanical clunk, close-mic",
       "duration_seconds": 1.0,
       "loop": false,
       "prompt_influence": 0.6,
@@ -708,7 +834,7 @@
       "group": "door_shove",
       "category": "doors",
       "file": "res://assets/audio/sfx/doors/door_shove_01.wav",
-      "prompt": "Wooden door shoved open hard and banging against a wall, heavy bang, hinge shriek",
+      "prompt": "Wooden door slammed open against a wall, single heavy bang",
       "duration_seconds": null,
       "loop": false,
       "prompt_influence": 0.5,
@@ -719,7 +845,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "The stalker forces a closed door open (`force_open`, 0.3 s swing) in patrol, investigate or search: at the door, Sfx.play, noise 0. In `chase`: +4 dB, pitch 0.9, with `wood_splinter` layered at -3 dB."
+      "trigger": "The stalker forces a closed door open: the blow lands 0.5 s into its 1.0 s shove (`force_open`, played by the door) with `door_creak_fast` at pitch 0.8. Sfx.play, noise 0. In `chase`: +4 dB, pitch 0.9, with `wood_splinter` layered at -3 dB. Also layered at -3 dB, pitch 1.1 under `locker_door` when it tears open `hide_utility_locker`."
     },
     {
       "id": "cellar_blow_01",
@@ -737,7 +863,7 @@
       "pitch_random": 0.03,
       "max_distance": 60.0,
       "noise_loudness": 0.0,
-      "trigger": "S2 breakout: blows on `door_cellar` from inside, at the door. Cue `s2_blow_1` (t = 2.5 s): 0 dB, pitch 1.0. Cue `s2_blow_2` (t = 4.0 s): +2 dB, pitch 0.94, with `wood_splinter` layered. Noise 0."
+      "trigger": "S2 breakout: blows on `door_cellar` from inside, played by the cellar door at its kitchen face on the stalker's cues. Cue `s2_blow_1` (t = 2.5 s): 0 dB, pitch 1.0. Cue `s2_blow_2` (t = 4.0 s): +2 dB, pitch 0.94, with `wood_splinter` layered. Noise 0."
     },
     {
       "id": "cellar_door_burst_01",
@@ -755,7 +881,7 @@
       "pitch_random": 0.0,
       "max_distance": 60.0,
       "noise_loudness": 0.0,
-      "trigger": "S2 cue `s2_burst` (t = 5.5 s): `door_cellar` breaks off its hinges and becomes `broken`. At the door, noise 0."
+      "trigger": "S2 cue `s2_burst` (t = 5.5 s), played by the cellar door: `door_cellar` breaks off its hinges and becomes `broken`. At the door, noise 0."
     },
     {
       "id": "padlock_skitter_01",
@@ -766,14 +892,14 @@
       "duration_seconds": 1.5,
       "loop": false,
       "prompt_influence": 0.5,
-      "priority": "P1",
+      "priority": "P0",
       "spatial": "3d",
       "bus": "Objects",
       "volume_db": -6.0,
       "pitch_random": 0.0,
       "max_distance": 20.0,
       "noise_loudness": 0.0,
-      "trigger": "S2 t = 5.75 s (0.25 s after `s2_burst`): the padlock flies off `door_cellar` and slides across the kitchen tile. Played 2 m into the kitchen from the doorway. Noise 0."
+      "trigger": "S2 t = 5.75 s (0.25 s after `s2_burst`), played by the cellar door: the padlock flies off `door_cellar` and slides across the kitchen tile. Positioned where the padlock comes to rest (level_art C1). Noise 0."
     },
     {
       "id": "board_pry_start_01",
@@ -787,11 +913,11 @@
       "priority": "P0",
       "spatial": "3d",
       "bus": "Objects",
-      "volume_db": -4.0,
+      "volume_db": -8.0,
       "pitch_random": 0.05,
       "max_distance": 22.0,
-      "noise_loudness": 0.5,
-      "trigger": "`door_front` board step: every hold begin of a pry with the `crowbar`, including resuming a half-pried board. Sfx.play_noise loudness 0.50 at the board."
+      "noise_loudness": 0.3,
+      "trigger": "`door_front` board step with the `crowbar`: only at the hold begin that finds the board's progress at 0, so once per board. Sfx.play_noise loudness 0.30 at the board; resuming a part-pried board plays only `board_pry_strain`. Also the boards tried by hand without the `crowbar` (tap): Sfx.play_noise loudness 0.30 at pitch 0.8. Without a noise event at -8 dB, pitch 1.25 when a pry hold is released early (the bar slips out)."
     },
     {
       "id": "board_pry_strain_01",
@@ -805,11 +931,11 @@
       "priority": "P1",
       "spatial": "3d",
       "bus": "Objects",
-      "volume_db": -6.0,
+      "volume_db": -12.0,
       "pitch_random": 0.0,
       "max_distance": 16.0,
       "noise_loudness": 0.0,
-      "trigger": "While a board pry hold is in progress: starts 0.15 s after `board_pry_start`; pitch rises 0.90 to 1.20 with hold progress; stopped with a 0.08 s fade when the hold is released or completes. No noise event of its own."
+      "trigger": "While a board pry hold is in progress: starts 0.15 s after `board_pry_start` on a board's first hold and at t = 0 of a resumed hold; pitch rises 0.90 to 1.20 with hold progress; stopped with a 0.08 s fade when the hold is released or completes. No noise event of its own."
     },
     {
       "id": "board_break_free_01",
@@ -852,18 +978,18 @@
       "group": "board_drop",
       "category": "doors",
       "file": "res://assets/audio/sfx/doors/board_drop_01.wav",
-      "prompt": "Wooden plank dropping flat onto a wooden floor, hard clatter, two bounces",
+      "prompt": "Wooden plank thrown against a plaster wall, hard wood clack and short rattle",
       "duration_seconds": 1.0,
       "loop": false,
       "prompt_influence": 0.5,
-      "priority": "P2",
+      "priority": "P1",
       "spatial": "3d",
       "bus": "Objects",
       "volume_db": -6.0,
       "pitch_random": 0.08,
       "max_distance": 16.0,
       "noise_loudness": 0.0,
-      "trigger": "0.45 s after `board_break_free`: the loose board lands on the foyer floor in front of `door_front`. No noise event of its own."
+      "trigger": "0.40 s after `board_break_free`: the freed board, tossed aside, hits the foyer west wall at its rest pose (the front door's `board_rest_points`, level_art A2). No noise event of its own."
     },
     {
       "id": "deadbolt_turn_01",
@@ -881,7 +1007,7 @@
       "pitch_random": 0.0,
       "max_distance": 12.0,
       "noise_loudness": 0.2,
-      "trigger": "`door_front` deadbolt step with `key_front_door`: starts at hold begin of the 1.5 s hold, Sfx.play_noise loudness 0.20 at the lock; stopped with a 0.08 s fade if released early (a new hold starts it again)."
+      "trigger": "`door_front` deadbolt step with `key_front_door`: starts at hold begin of the 1.5 s hold, Sfx.play_noise loudness 0.20 at the lock; stopped with a 0.08 s fade if released early, followed by `door_latch` at -6 dB, pitch 0.8 (a new hold starts it again)."
     },
     {
       "id": "front_door_drag_01",
@@ -899,7 +1025,7 @@
       "pitch_random": 0.0,
       "max_distance": 24.0,
       "noise_loudness": 0.5,
-      "trigger": "`door_front` drag-open step: starts at hold begin of the 2.0 s hold, Sfx.play_noise loudness 0.50 at the door; stopped with a 0.08 s fade if released early (a new hold starts it again)."
+      "trigger": "`door_front` drag-open step: starts at hold begin of the 2.0 s hold, Sfx.play_noise loudness 0.50 at the door; stopped with a 0.08 s fade if released early, followed by `drawer_shut` at -12 dB, pitch 0.6 (a new hold starts it again)."
     },
     {
       "id": "escape_door_creak_01",
@@ -935,7 +1061,7 @@
       "pitch_random": 0.05,
       "max_distance": 14.0,
       "noise_loudness": 0.2,
-      "trigger": "Player inspects `window_utility` (tap). Sfx.play_noise loudness 0.20 at the window."
+      "trigger": "Player inspects `window_utility` (tap). Sfx.play_noise loudness 0.20 at the window. Also once 0.3 s after every run starts, with `door_slam` (Sfx.play, noise 0): the sash dropping shut behind the player."
     },
     {
       "id": "drawer_slide_01",
@@ -953,7 +1079,7 @@
       "pitch_random": 0.05,
       "max_distance": 10.0,
       "noise_loudness": 0.06,
-      "trigger": "Drawer `slow` open or close (INTERACT held; 1.2 s) on any `drawer_*`: Sfx.play_noise loudness 0.06 at the drawer; closing uses pitch 0.95."
+      "trigger": "Drawer `slow` open or close (INTERACT held; 1.2 s) on any `drawer_*`: Sfx.play_noise loudness 0.06 at the drawer; closing uses pitch 0.95. Its end stop at t = 1.15 s is `drawer_shut` at -14 dB, pitch 1.2 without a noise event."
     },
     {
       "id": "drawer_yank_01",
@@ -989,14 +1115,14 @@
       "pitch_random": 0.06,
       "max_distance": 18.0,
       "noise_loudness": 0.3,
-      "trigger": "Drawer `quick` close (INTERACT tapped; 0.25 s) on any `drawer_*`: Sfx.play_noise loudness 0.30 at the drawer."
+      "trigger": "Drawer `quick` close (INTERACT tapped; 0.25 s) on any `drawer_*`: Sfx.play_noise loudness 0.30 at the drawer. Without a noise event (Sfx.play): the end stop of a `slow` drawer open or close at t = 1.15 s (-14 dB, pitch 1.2); `door_front` sagging back when its drag hold is released early (-12 dB, pitch 0.6)."
     },
     {
       "id": "cabinet_open_01",
       "group": "cabinet_open",
       "category": "objects",
       "file": "res://assets/audio/sfx/objects/cabinet_open_01.wav",
-      "prompt": "Small bathroom mirror cabinet door opening gently, soft magnetic catch click, tiny hinge squeak",
+      "prompt": "Small metal wall cabinet door opening gently, soft magnetic catch click, tiny hinge squeak",
       "duration_seconds": 0.8,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1050,7 +1176,7 @@
       "group": "bulb_flicker",
       "category": "objects",
       "file": "res://assets/audio/sfx/objects/bulb_flicker_01.wav",
-      "prompt": "Failing light bulb flickering, brief electrical buzz and filament tink",
+      "prompt": "Failing incandescent bulb, brief electrical buzz and filament tink",
       "duration_seconds": 0.6,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1061,7 +1187,7 @@
       "pitch_random": 0.1,
       "max_distance": 12.0,
       "noise_loudness": 0.0,
-      "trigger": "A ceiling bulb dying (`start_dying`): retriggered at the bulb every 0.2-0.4 s until it bursts, pitch rising 1.0 to 1.3. Also every 5-11 s at -10 dB from any bulb whose state is `on` (idle filament buzz). Noise 0."
+      "trigger": "A ceiling bulb dying (`start_dying`): retriggered at the bulb every 0.2-0.4 s until it bursts, pitch rising 1.0 to 1.3. Every 5-11 s at -10 dB from any bulb whose state is `on` (idle filament buzz), except between cues `s2_started` and `s2_emerged`. `light_bathroom` instead: -6 dB, pitch 1.2 on each of its 0.1 s dropouts (every 3-7 s), and twice (t = 0 and 0.25 s) when it is switched on. `light_kitchen`, if on: once at -6 dB with every S1 stir. Noise 0."
     },
     {
       "id": "bulb_burst_01",
@@ -1223,7 +1349,7 @@
       "pitch_random": 0.0,
       "max_distance": 8.0,
       "noise_loudness": 0.0,
-      "trigger": "0.45 s after `bank_smash`: `key_study` lands on the carpet at the bank's DropPoint. No noise event of its own."
+      "trigger": "0.45 s after `bank_smash`: `key_study` lands on the carpet at the bank's drop point (level_art C1). No noise event of its own."
     },
     {
       "id": "closet_door_01",
@@ -1241,7 +1367,7 @@
       "pitch_random": 0.05,
       "max_distance": 12.0,
       "noise_loudness": 0.15,
-      "trigger": "Hiding spot kind `closet` (`hide_hall_closet`, `hide_foyer_closet`, `hide_child_closet`, `hide_master_wardrobe`). Enter (0.8 s): t = 0 Sfx.play_noise loudness 0.15 (door opens), t = 0.55 s again without a noise event at -3 dB, pitch 0.93 (door closes behind the player). Exit (0.6 s): t = 0 Sfx.play_noise loudness 0.15 at pitch 1.04, t = 0.42 s again without a noise event."
+      "trigger": "Hiding spot kind `closet` (`hide_hall_closet`, `hide_foyer_closet`, `hide_child_closet`, `hide_master_wardrobe`). Enter (0.8 s): t = 0 Sfx.play_noise loudness 0.15 (door opens), t = 0.55 s again without a noise event at -3 dB, pitch 0.93 (door closes behind the player). Exit (0.6 s): t = 0 Sfx.play_noise loudness 0.15 at pitch 1.04, t = 0.42 s again without a noise event. Also without a noise event at -8 dB, pitch 0.7, 0.6 s into an `inspect` of the spot, when the stalker lays its palm on the door."
     },
     {
       "id": "locker_door_01",
@@ -1259,14 +1385,14 @@
       "pitch_random": 0.05,
       "max_distance": 18.0,
       "noise_loudness": 0.3,
-      "trigger": "Hiding spot kind `locker` (`hide_utility_locker`). Enter (0.6 s): t = 0 Sfx.play_noise loudness 0.30, t = 0.42 s again without a noise event at -2 dB, pitch 0.9. Exit (0.5 s): t = 0 Sfx.play_noise loudness 0.30, t = 0.36 s again without a noise event."
+      "trigger": "Hiding spot kind `locker` (`hide_utility_locker`). Enter (0.6 s): t = 0 Sfx.play_noise loudness 0.30, t = 0.42 s again without a noise event at -2 dB, pitch 0.9. Exit (0.5 s): t = 0 Sfx.play_noise loudness 0.30, t = 0.36 s again without a noise event. Without a noise event: -10 dB, pitch 0.8, 0.6 s into an `inspect` (its palm on the door); +8 dB, pitch 0.7 with `door_shove` when it tears the locker open, 0.40 s after `tear_started`."
     },
     {
       "id": "under_bed_slide_01",
       "group": "under_bed_slide",
       "category": "objects",
       "file": "res://assets/audio/sfx/objects/under_bed_slide_01.wav",
-      "prompt": "Body sliding along the floor under a bed, cloth dragging on carpet, soft shuffling scrape",
+      "prompt": "Body sliding under a bed, cloth dragging along the floor, soft shuffling scrape",
       "duration_seconds": 1.4,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1313,25 +1439,7 @@
       "pitch_random": 0.06,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "Wood breaking, noise 0: layered on the second cellar blow (S2 cue `s2_blow_2`, t = 4.0 s) at the door; the stalker tearing open a `closet` (`tear_open`, 0 dB) or dragging the bed aside at an `under_bed` spot (pitch 0.75) when it finds the player; layered at -3 dB when it bursts through a door in `chase`."
-    },
-    {
-      "id": "hide_tear_metal_01",
-      "group": "hide_tear_metal",
-      "category": "objects",
-      "file": "res://assets/audio/sfx/objects/hide_tear_metal_01.wav",
-      "prompt": "Metal locker door wrenched open violently, loud sheet-metal bang and screech",
-      "duration_seconds": null,
-      "loop": false,
-      "prompt_influence": 0.5,
-      "priority": "P1",
-      "spatial": "3d",
-      "bus": "Objects",
-      "volume_db": -1.0,
-      "pitch_random": 0.04,
-      "max_distance": 30.0,
-      "noise_loudness": 0.0,
-      "trigger": "The stalker tears open `hide_utility_locker` (`tear_open`) when it finds the player inside. Noise 0."
+      "trigger": "Wood breaking, noise 0: layered on the second cellar blow (S2 cue `s2_blow_2`, t = 4.0 s) by the cellar door; a `closet` torn open by the stalker, 0.40 s after `tear_started` (the rip); layered at -3 dB when it bursts through a door in `chase`."
     },
     {
       "id": "pistol_shot_01",
@@ -1368,24 +1476,6 @@
       "max_distance": 60.0,
       "noise_loudness": 1.0,
       "trigger": "FIRE pressed with a round in the magazine: Sfx.play_noise loudness 1.00 at the muzzle (house-wide)."
-    },
-    {
-      "id": "pistol_shot_tail_01",
-      "group": "pistol_shot_tail",
-      "category": "gun",
-      "file": "res://assets/audio/sfx/gun/pistol_shot_tail_01.wav",
-      "prompt": "Reverberant boom of a gunshot dying away through the rooms of a house, low rolling tail",
-      "duration_seconds": 2.5,
-      "loop": false,
-      "prompt_influence": 0.4,
-      "priority": "P1",
-      "spatial": "3d",
-      "bus": "Gun",
-      "volume_db": -3.0,
-      "pitch_random": 0.04,
-      "max_distance": 60.0,
-      "noise_loudness": 0.0,
-      "trigger": "Layered with every `pistol_shot`, same frame, at the muzzle: the house carrying the shot. No noise event of its own."
     },
     {
       "id": "pistol_dry_01",
@@ -1439,14 +1529,14 @@
       "pitch_random": 0.03,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "Reload stage 2, t = 0.90 s: the magazine is seated. No noise event of its own. Not played if the reload was cancelled by sprint or hiding."
+      "trigger": "Reload stage 2, t = 1.20 s (the pistol is out of view): the magazine is seated. No noise event of its own. Not played if the reload was cancelled by sprint or hiding."
     },
     {
       "id": "reload_slide_01",
       "group": "reload_slide",
       "category": "gun",
       "file": "res://assets/audio/sfx/gun/reload_slide_01.wav",
-      "prompt": "Pistol slide racked, sharp double metallic clack, close-mic",
+      "prompt": "Pistol slide snapping forward, single sharp metallic clack, close-mic",
       "duration_seconds": 0.6,
       "loop": false,
       "prompt_influence": 0.6,
@@ -1457,7 +1547,7 @@
       "pitch_random": 0.03,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "Reload stage 3, t = 1.70 s: the slide is racked. No noise event of its own. Not played if the reload was cancelled."
+      "trigger": "Reload stage 3, t = 1.95 s: the slide snaps forward as the pistol comes back into view (ready at 2.2 s). No noise event of its own. Not played if the reload was cancelled."
     },
     {
       "id": "casing_hard_01",
@@ -1547,7 +1637,7 @@
       "pitch_random": 0.03,
       "max_distance": 0.0,
       "noise_loudness": 0.04,
-      "trigger": "FLASHLIGHT tapped: on (pitch 1.0) or off (pitch 0.92); also when the battery is empty and inside the `dark_zone`. Sfx.play_noise loudness 0.04 at the player. Without a noise event (Sfx.play): automatic relight on leaving the `dark_zone` (pitch 1.05), the light returning at the end of a battery swap, and the light forced off on entering a hiding spot."
+      "trigger": "FLASHLIGHT released before 0.5 s, or after a longer hold with no spare battery: on (pitch 1.0) or off (pitch 0.92); also when the battery is empty and inside the `dark_zone`. Sfx.play_noise loudness 0.04 at the player. Without a noise event (Sfx.play): automatic relight on leaving the `dark_zone` (pitch 1.05), the light returning at t = 2.00 s of a battery swap (only if the light is wanted on), and the light forced off on entering a hiding spot."
     },
     {
       "id": "flashlight_die_01",
@@ -1583,7 +1673,7 @@
       "pitch_random": 0.12,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "Each low-battery dropout (charge below 20 %, one every 2-5 s); three times 0.2 s apart during the `dark_zone` gutter; 0.15 s after a FLASHLIGHT press inside the `dark_zone`. Noise 0."
+      "trigger": "Each low-battery dropout (charge below 20 %, one every 2-5 s); once at +4 dB the moment the charge falls through 20 %; three times 0.2 s apart during the `dark_zone` gutter; 0.15 s after a FLASHLIGHT press inside the `dark_zone`. Noise 0."
     },
     {
       "id": "flashlight_buzz_01",
@@ -1601,7 +1691,7 @@
       "pitch_random": 0.15,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "While the flashlight is shining and the stalker is within 7 m on the same level: retriggered with every brightness dip, every 0.35-1.1 s; -8 dB at 7 m rising to 0 dB at 2 m. A warning, never a noise event."
+      "trigger": "While the flashlight is shining and the stalker is within 7 m on the same level: one buzz with each forced dip of the beam, on its own timer of 0.35-1.1 s (independent of the faster visual flicker); -8 dB at 7 m rising to 0 dB at 2 m. A warning, never a noise event."
     },
     {
       "id": "flashlight_cap_01",
@@ -1644,7 +1734,7 @@
       "group": "pant_winded",
       "category": "body",
       "file": "res://assets/audio/sfx/body/pant_winded_01.wav",
-      "prompt": "Single exhausted panting breath, ragged gasp in and out, adult, close-mic, dry",
+      "prompt": "Single exhausted panting breath, ragged gasp in and out, adult man, close-mic, dry",
       "duration_seconds": 0.9,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1662,7 +1752,7 @@
       "group": "pant_winded",
       "category": "body",
       "file": "res://assets/audio/sfx/body/pant_winded_02.wav",
-      "prompt": "One heavy out-of-breath pant, hoarse inhale and exhale, adult, close-mic, dry",
+      "prompt": "One heavy out-of-breath pant, hoarse inhale and exhale, adult man, close-mic, dry",
       "duration_seconds": 0.9,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1680,7 +1770,7 @@
       "group": "breath_fear",
       "category": "body",
       "file": "res://assets/audio/sfx/body/breath_fear_01.wav",
-      "prompt": "One shaky frightened breath through the nose, trembling inhale and exhale, very close-mic, dry",
+      "prompt": "One shaky frightened breath through the nose, trembling inhale and exhale, adult man, close-mic, dry",
       "duration_seconds": 2.0,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1691,14 +1781,14 @@
       "pitch_random": 0.04,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "One breath cycle. While `hiding` and not holding breath: every 2.2-2.8 s (every 1.6-2.0 s when the stalker is within 4 m) at 0 dB. Outside hiding, while the stalker is within 6 m on the same level and not in `dormant`, `stagger` or `retreat`: every 2.6-3.4 s at -8 dB. Noise 0."
+      "trigger": "One breath cycle; the previous `breath_fear` voice is stopped with a 0.08 s fade before each new one. While `hiding` and not holding breath: every 2.2-2.8 s at 0 dB (every 1.6-2.0 s at pitch 1.15 when the stalker is within 4 m; every 1.2 s at pitch 1.35 during the 2.0 s lockout after a gasp). Outside hiding, while the stalker is within 6 m on the same level and not in `dormant`, `stagger` or `retreat`: every 2.6-3.4 s at -8 dB. Noise 0."
     },
     {
       "id": "breath_fear_02",
       "group": "breath_fear",
       "category": "body",
       "file": "res://assets/audio/sfx/body/breath_fear_02.wav",
-      "prompt": "Single quiet unsteady breath, shallow shivering inhale then exhale, very close-mic, dry",
+      "prompt": "Single quiet unsteady breath, shallow shivering inhale then exhale, adult man, close-mic, dry",
       "duration_seconds": 2.0,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1709,14 +1799,14 @@
       "pitch_random": 0.04,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "One breath cycle. While `hiding` and not holding breath: every 2.2-2.8 s (every 1.6-2.0 s when the stalker is within 4 m) at 0 dB. Outside hiding, while the stalker is within 6 m on the same level and not in `dormant`, `stagger` or `retreat`: every 2.6-3.4 s at -8 dB. Noise 0."
+      "trigger": "One breath cycle; the previous `breath_fear` voice is stopped with a 0.08 s fade before each new one. While `hiding` and not holding breath: every 2.2-2.8 s at 0 dB (every 1.6-2.0 s at pitch 1.15 when the stalker is within 4 m; every 1.2 s at pitch 1.35 during the 2.0 s lockout after a gasp). Outside hiding, while the stalker is within 6 m on the same level and not in `dormant`, `stagger` or `retreat`: every 2.6-3.4 s at -8 dB. Noise 0."
     },
     {
       "id": "breath_fear_03",
       "group": "breath_fear",
       "category": "body",
       "file": "res://assets/audio/sfx/body/breath_fear_03.wav",
-      "prompt": "One tense breath held back, tight nasal inhale and wavering exhale, very close-mic, dry",
+      "prompt": "One tense breath, tight nasal inhale and wavering exhale, adult man, close-mic, dry",
       "duration_seconds": 2.0,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1727,14 +1817,14 @@
       "pitch_random": 0.04,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "One breath cycle. While `hiding` and not holding breath: every 2.2-2.8 s (every 1.6-2.0 s when the stalker is within 4 m) at 0 dB. Outside hiding, while the stalker is within 6 m on the same level and not in `dormant`, `stagger` or `retreat`: every 2.6-3.4 s at -8 dB. Noise 0."
+      "trigger": "One breath cycle; the previous `breath_fear` voice is stopped with a 0.08 s fade before each new one. While `hiding` and not holding breath: every 2.2-2.8 s at 0 dB (every 1.6-2.0 s at pitch 1.15 when the stalker is within 4 m; every 1.2 s at pitch 1.35 during the 2.0 s lockout after a gasp). Outside hiding, while the stalker is within 6 m on the same level and not in `dormant`, `stagger` or `retreat`: every 2.6-3.4 s at -8 dB. Noise 0."
     },
     {
       "id": "breath_hold_in_01",
       "group": "breath_hold_in",
       "category": "body",
       "file": "res://assets/audio/sfx/body/breath_hold_in_01.wav",
-      "prompt": "Quick sharp inhale then silence, breath caught and held, close-mic",
+      "prompt": "Quick sharp inhale cut short, adult man, close-mic, dry",
       "duration_seconds": 0.6,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1752,11 +1842,11 @@
       "group": "breath_release",
       "category": "body",
       "file": "res://assets/audio/sfx/body/breath_release_01.wav",
-      "prompt": "Long shaky exhale of relief after holding breath, trembling, close-mic",
+      "prompt": "Long shaky exhale of relief, trembling, adult man, close-mic, dry",
       "duration_seconds": 1.5,
       "loop": false,
       "prompt_influence": 0.5,
-      "priority": "P1",
+      "priority": "P0",
       "spatial": "2d",
       "bus": "Body",
       "volume_db": -12.0,
@@ -1770,7 +1860,7 @@
       "group": "breath_gasp",
       "category": "body",
       "file": "res://assets/audio/sfx/body/breath_gasp_01.wav",
-      "prompt": "Sudden desperate gasp for air, loud sharp inhale, close-mic",
+      "prompt": "Sudden desperate gasp for air, loud sharp inhale, adult man, close-mic, dry",
       "duration_seconds": 1.0,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1781,7 +1871,7 @@
       "pitch_random": 0.03,
       "max_distance": 0.0,
       "noise_loudness": 0.35,
-      "trigger": "The breath meter reaches 0 while holding breath in a hiding spot: forced gasp. Sfx.play_noise loudness 0.35 at the eye."
+      "trigger": "The breath meter reaches 0 while holding breath in a hiding spot: forced gasp. Sfx.play_noise loudness 0.35 at the eye. Also without a noise event (Sfx.play) when the hiding spot the player is in is torn open (`torn_open`)."
     },
     {
       "id": "breath_pressure_01",
@@ -1792,7 +1882,7 @@
       "duration_seconds": 3.0,
       "loop": false,
       "prompt_influence": 0.4,
-      "priority": "P1",
+      "priority": "P0",
       "spatial": "2d",
       "bus": "Body",
       "volume_db": -14.0,
@@ -1824,7 +1914,7 @@
       "group": "player_startle",
       "category": "body",
       "file": "res://assets/audio/sfx/body/player_startle_01.wav",
-      "prompt": "Short startled gasp, sharp frightened intake of breath, close-mic",
+      "prompt": "Short startled gasp, sharp frightened intake of breath, adult man, close-mic, dry",
       "duration_seconds": 0.6,
       "loop": false,
       "prompt_influence": 0.5,
@@ -1835,7 +1925,7 @@
       "pitch_random": 0.05,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "Involuntary gasp, cooldown 10 s, never while hiding: the first S1 stir of a run; S2 cue `s2_burst` (t = 5.5 s); a bulb bursting within 5 m; 0.2 s after the stalker enters `chase`. Noise 0."
+      "trigger": "Involuntary gasp, cooldown 10 s, never while hiding: the first S1 stir of a run; S2 cue `s2_burst` (t = 5.5 s); 0.2 s after the stalker enters `chase`. Noise 0."
     },
     {
       "id": "death_crack_01",
@@ -1867,11 +1957,11 @@
       "priority": "P0",
       "spatial": "3d",
       "bus": "StalkerVoice",
-      "volume_db": -6.0,
+      "volume_db": -8.0,
       "pitch_random": 0.0,
-      "max_distance": 14.0,
+      "max_distance": 22.0,
       "noise_loudness": 0.0,
-      "trigger": "Loop following the stalker (play_loop_on) while it is in `investigate` (-2 dB at quiet speed, 0 dB at alert or chase speed) and `search` (-4 dB); 0.4 s fade in, 0.8 s fade out. Off during the `inspect` sub-step, the S6 stair pause and every other state."
+      "trigger": "Loop following the stalker (play_loop_on) while it is in `investigate` (-2 dB at quiet speed, 0 dB at alert or chase speed) and `search` (-4 dB), and at -8 dB while it cowers at a retreat point; 0.4 s fade in, 0.8 s fade out. Off during the `inspect` sub-step, the S6 stair pause and every other state."
     },
     {
       "id": "stalker_breath_close_01",
@@ -1889,7 +1979,7 @@
       "pitch_random": 0.0,
       "max_distance": 6.0,
       "noise_loudness": 0.0,
-      "trigger": "Loop. (1) `dormant`: fixed point 0.4 m inside `door_cellar` on the cellar_stairs side, 0.3 m above the floor, -6 dB, from level start until the bank is smashed. (2) `inspect` sub-step: on the stalker's head while it stands at a hiding spot, 0 dB, 0.6 s fade in, 0.8 s fade out. Its bus is outside World, so the hiding muffle never dulls it."
+      "trigger": "Loop. (1) `dormant`: fixed point 0.3 m above `stair_top_point` (just inside `door_cellar` on the stairs side; level_art C1), -4 dB, from level start until the bank is smashed; heard dulled through the padlocked door, within about 1.5 m of it. (2) `inspect` sub-step: on the stalker's head while it stands at a hiding spot, 0 dB, 0.6 s fade in, 0.8 s fade out. Its bus is outside World, so the hiding muffle never dulls it."
     },
     {
       "id": "stalker_stir_01",
@@ -1907,7 +1997,7 @@
       "pitch_random": 0.06,
       "max_distance": 40.0,
       "noise_loudness": 0.0,
-      "trigger": "S1 while the stalker is `dormant`: any player noise of loudness 0.30 or more (cooldown 10 s), and once, forced, when `note_01` is closed (cue `s1_stir`). One random variation, positioned 1.6 m below the `door_cellar` doorway on the stairs side. Noise 0."
+      "trigger": "S1 while the stalker is `dormant`: any player noise of loudness 0.30 or more (cooldown 10 s), and once, forced, when `note_01` is closed (cue `s1_stir`). One random variation, positioned 1.4 m below `stair_top_point` (on the cellar level under the `door_cellar` doorway; level_art C1), so it arrives through the floor. Noise 0."
     },
     {
       "id": "stalker_stir_02",
@@ -1925,7 +2015,7 @@
       "pitch_random": 0.06,
       "max_distance": 40.0,
       "noise_loudness": 0.0,
-      "trigger": "S1 while the stalker is `dormant`: any player noise of loudness 0.30 or more (cooldown 10 s), and once, forced, when `note_01` is closed (cue `s1_stir`). One random variation, positioned 1.6 m below the `door_cellar` doorway on the stairs side. Noise 0."
+      "trigger": "S1 while the stalker is `dormant`: any player noise of loudness 0.30 or more (cooldown 10 s), and once, forced, when `note_01` is closed (cue `s1_stir`). One random variation, positioned 1.4 m below `stair_top_point` (on the cellar level under the `door_cellar` doorway; level_art C1), so it arrives through the floor. Noise 0."
     },
     {
       "id": "stalker_stir_03",
@@ -1943,7 +2033,7 @@
       "pitch_random": 0.06,
       "max_distance": 40.0,
       "noise_loudness": 0.0,
-      "trigger": "S1 while the stalker is `dormant`: any player noise of loudness 0.30 or more (cooldown 10 s), and once, forced, when `note_01` is closed (cue `s1_stir`). One random variation, positioned 1.6 m below the `door_cellar` doorway on the stairs side. Noise 0."
+      "trigger": "S1 while the stalker is `dormant`: any player noise of loudness 0.30 or more (cooldown 10 s), and once, forced, when `note_01` is closed (cue `s1_stir`). One random variation, positioned 1.4 m below `stair_top_point` (on the cellar level under the `door_cellar` doorway; level_art C1), so it arrives through the floor. Noise 0."
     },
     {
       "id": "stalker_click_01",
@@ -1982,24 +2072,6 @@
       "trigger": "`patrol`: every 4-8 s (every 3-6 s at menace 3) on the stalker; once on returning to `patrol` after `retreat`. Never during the `listen` sub-step or the S6 stair pause. Noise 0."
     },
     {
-      "id": "stalker_click_03",
-      "group": "stalker_click",
-      "category": "stalker",
-      "file": "res://assets/audio/sfx/stalker/stalker_click_03.wav",
-      "prompt": "Three slow hollow throat clicks, wet croak, inhuman",
-      "duration_seconds": 0.8,
-      "loop": false,
-      "prompt_influence": 0.4,
-      "priority": "P2",
-      "spatial": "3d",
-      "bus": "StalkerVoice",
-      "volume_db": -8.0,
-      "pitch_random": 0.1,
-      "max_distance": 18.0,
-      "noise_loudness": 0.0,
-      "trigger": "`patrol`: every 4-8 s (every 3-6 s at menace 3) on the stalker; once on returning to `patrol` after `retreat`. Never during the `listen` sub-step or the S6 stair pause. Noise 0."
-    },
-    {
       "id": "stalker_inhale_01",
       "group": "stalker_inhale",
       "category": "stalker",
@@ -2011,11 +2083,11 @@
       "priority": "P0",
       "spatial": "3d",
       "bus": "StalkerVoice",
-      "volume_db": -5.0,
+      "volume_db": -9.0,
       "pitch_random": 0.05,
-      "max_distance": 18.0,
+      "max_distance": 40.0,
       "noise_loudness": 0.0,
-      "trigger": "`listen` sub-step: 0.3 s after its footsteps stop dead. Also its first sound at S2 t = 7.0 s (cue `s2_emerged`), standing in the cellar doorway: +4 dB, pitch 0.85. Noise 0."
+      "trigger": "`listen` sub-step: 0.3 s after its footsteps stop dead. The S7 answer (3.0 s `listen` facing `door_front`): once at +6 dB, pitch 0.9. Its first sound at S2 t = 7.0 s (cue `s2_emerged`), standing in the cellar doorway: +10 dB, pitch 0.85. Noise 0."
     },
     {
       "id": "stalker_inhale_02",
@@ -2029,11 +2101,11 @@
       "priority": "P1",
       "spatial": "3d",
       "bus": "StalkerVoice",
-      "volume_db": -5.0,
+      "volume_db": -9.0,
       "pitch_random": 0.05,
-      "max_distance": 18.0,
+      "max_distance": 40.0,
       "noise_loudness": 0.0,
-      "trigger": "`listen` sub-step: 0.3 s after its footsteps stop dead. Also its first sound at S2 t = 7.0 s (cue `s2_emerged`), standing in the cellar doorway: +4 dB, pitch 0.85. Noise 0."
+      "trigger": "`listen` sub-step: 0.3 s after its footsteps stop dead. The S7 answer (3.0 s `listen` facing `door_front`): once at +6 dB, pitch 0.9. Its first sound at S2 t = 7.0 s (cue `s2_emerged`), standing in the cellar doorway: +10 dB, pitch 0.85. Noise 0."
     },
     {
       "id": "stalker_hiss_01",
@@ -2062,7 +2134,7 @@
       "duration_seconds": 2.0,
       "loop": false,
       "prompt_influence": 0.4,
-      "priority": "P1",
+      "priority": "P0",
       "spatial": "3d",
       "bus": "StalkerVoice",
       "volume_db": -10.0,
@@ -2123,7 +2195,7 @@
       "pitch_random": 0.1,
       "max_distance": 25.0,
       "noise_loudness": 0.0,
-      "trigger": "`chase`: every 1.6-2.6 s on the stalker while it runs. Noise 0."
+      "trigger": "`chase`: every 1.6-2.6 s on the stalker while it runs. Also once the moment it starts to tear open the player's hiding spot (`tear_started`). Noise 0."
     },
     {
       "id": "stalker_attack_01",
@@ -2141,7 +2213,7 @@
       "pitch_random": 0.04,
       "max_distance": 12.0,
       "noise_loudness": 0.0,
-      "trigger": "The stalker enters `attack` (start of the 0.6 s grab), on the stalker. Noise 0."
+      "trigger": "The stalker enters `attack` on a player in the open (start of the 0.6 s grab), on the stalker. On a hidden player: 0.80 s after `tear_started`, as its face comes in. Noise 0."
     },
     {
       "id": "stalker_stagger_01",
@@ -2177,7 +2249,7 @@
       "pitch_random": 0.04,
       "max_distance": 30.0,
       "noise_loudness": 0.0,
-      "trigger": "The stalker enters `retreat`: once, following it as it flees. Noise 0."
+      "trigger": "The stalker enters `retreat`: once, following it as it flees. While it cowers at the retreat point: every 6-10 s at -10 dB, pitch 0.85. Noise 0."
     },
     {
       "id": "stalker_joint_01",
@@ -2203,7 +2275,7 @@
       "category": "ambience",
       "file": "res://assets/audio/sfx/ambience/amb_rain_01.ogg",
       "prompt": "Steady heavy rain falling, constant even downpour",
-      "duration_seconds": 15.0,
+      "duration_seconds": 10.0,
       "loop": true,
       "prompt_influence": 0.5,
       "priority": "P0",
@@ -2220,8 +2292,8 @@
       "group": "amb_roomtone_house",
       "category": "ambience",
       "file": "res://assets/audio/sfx/ambience/amb_roomtone_house_01.ogg",
-      "prompt": "Quiet empty room tone inside an old house, very faint low air hum, still",
-      "duration_seconds": 12.0,
+      "prompt": "Quiet room tone inside an old house, very faint low air hum, still",
+      "duration_seconds": 8.0,
       "loop": true,
       "prompt_influence": 0.5,
       "priority": "P0",
@@ -2239,7 +2311,7 @@
       "category": "ambience",
       "file": "res://assets/audio/sfx/ambience/amb_roomtone_cellar_01.ogg",
       "prompt": "Deep low room tone of a stone cellar, hollow sub-bass air rumble, still",
-      "duration_seconds": 12.0,
+      "duration_seconds": 8.0,
       "loop": true,
       "prompt_influence": 0.5,
       "priority": "P0",
@@ -2293,7 +2365,7 @@
       "category": "ambience",
       "file": "res://assets/audio/sfx/ambience/amb_wind_chimney_01.ogg",
       "prompt": "Wind moaning down a chimney flue, low hollow howl rising and falling slowly",
-      "duration_seconds": 15.0,
+      "duration_seconds": 10.0,
       "loop": true,
       "prompt_influence": 0.5,
       "priority": "P1",
@@ -2311,7 +2383,7 @@
       "category": "ambience",
       "file": "res://assets/audio/sfx/ambience/amb_rain_window_01.ogg",
       "prompt": "Hard rain drumming on a glass window pane, sharp close patter, indoors",
-      "duration_seconds": 12.0,
+      "duration_seconds": 8.0,
       "loop": true,
       "prompt_influence": 0.5,
       "priority": "P1",
@@ -2321,7 +2393,7 @@
       "pitch_random": 0.0,
       "max_distance": 9.0,
       "noise_loudness": 0.0,
-      "trigger": "SfxEmitter3D loop at `window_utility` in `utility_room`, always on. Noise 0."
+      "trigger": "SfxEmitter3D loops, always on: `emit_utility_rain_window` on the glass of `window_utility`, and `emit_foyer_porch_rain` under the foyer ceiling at `door_front` at -6 dB (rain on the porch roof). Noise 0."
     },
     {
       "id": "fridge_shudder_01",
@@ -2332,7 +2404,7 @@
       "duration_seconds": 2.0,
       "loop": false,
       "prompt_influence": 0.5,
-      "priority": "P2",
+      "priority": "P1",
       "spatial": "3d",
       "bus": "Emitters",
       "volume_db": -8.0,
@@ -2372,25 +2444,7 @@
       "spatial": "3d",
       "bus": "Emitters",
       "volume_db": -14.0,
-      "pitch_random": 0.08,
-      "max_distance": 12.0,
-      "noise_loudness": 0.0,
-      "trigger": "SfxEmitter3D interval: the water heater in `utility_room` every 3-9 s; the furnace in `cellar` every 1.5-5 s. Noise 0."
-    },
-    {
-      "id": "metal_tick_02",
-      "group": "metal_tick",
-      "category": "ambience",
-      "file": "res://assets/audio/sfx/ambience/metal_tick_02.wav",
-      "prompt": "Sheet metal contracting, single dull tink, close",
-      "duration_seconds": 0.5,
-      "loop": false,
-      "prompt_influence": 0.6,
-      "priority": "P2",
-      "spatial": "3d",
-      "bus": "Emitters",
-      "volume_db": -14.0,
-      "pitch_random": 0.08,
+      "pitch_random": 0.12,
       "max_distance": 12.0,
       "noise_loudness": 0.0,
       "trigger": "SfxEmitter3D interval: the water heater in `utility_room` every 3-9 s; the furnace in `cellar` every 1.5-5 s. Noise 0."
@@ -2411,15 +2465,15 @@
       "pitch_random": 0.08,
       "max_distance": 9.0,
       "noise_loudness": 0.0,
-      "trigger": "SfxEmitter3D interval inside the wall of `bathroom`: every 14-40 s. Noise 0."
+      "trigger": "SfxEmitter3D interval at the west wall of `bathroom`, behind the basin (`emit_bathroom_pipes`): every 14-40 s. Noise 0."
     },
     {
       "id": "shutter_knock_01",
       "group": "shutter_knock",
       "category": "ambience",
       "file": "res://assets/audio/sfx/ambience/shutter_knock_01.wav",
-      "prompt": "Loose wooden window shutter knocking against a wall outside, single dull wood thump, muffled",
-      "duration_seconds": 1.0,
+      "prompt": "Loose wooden shutter rattling then knocking twice against a wall, wind-blown, muffled",
+      "duration_seconds": 1.5,
       "loop": false,
       "prompt_influence": 0.5,
       "priority": "P1",
@@ -2429,7 +2483,7 @@
       "pitch_random": 0.08,
       "max_distance": 10.0,
       "noise_loudness": 0.0,
-      "trigger": "SfxEmitter3D interval at the outside wall of `master_bedroom`: every 2-9 s. Noise 0."
+      "trigger": "SfxEmitter3D interval at the east wall of `master_bedroom`, by the window (`emit_master_shutter`): every 2-9 s. Noise 0."
     },
     {
       "id": "cellar_drip_01",
@@ -2447,7 +2501,7 @@
       "pitch_random": 0.06,
       "max_distance": 10.0,
       "noise_loudness": 0.0,
-      "trigger": "SfxEmitter3D interval near the stair foot in `cellar`: every 3-7 s. Noise 0."
+      "trigger": "SfxEmitter3D interval under the leaking pipe at the north wall of `cellar` (`emit_cellar_drip`, level_art C1): every 3-7 s. Noise 0."
     },
     {
       "id": "wind_boards_01",
@@ -2465,7 +2519,7 @@
       "pitch_random": 0.08,
       "max_distance": 10.0,
       "noise_loudness": 0.0,
-      "trigger": "SfxEmitter3D interval at `door_front` in `foyer`: every 5-12 s. Noise 0."
+      "trigger": "SfxEmitter3D interval at `door_front` in `foyer`: every 5-12 s; stops for good on cue `front_door_opened`. Noise 0."
     },
     {
       "id": "house_settle_01",
@@ -2483,14 +2537,14 @@
       "pitch_random": 0.1,
       "max_distance": 16.0,
       "noise_loudness": 0.0,
-      "trigger": "(1) Random one-shot every 18-45 s while the tension level is 0, at a ceiling-height random point of a room adjacent to the player's (rules in sound.md section 9.3). (2) Two SfxEmitter3D interval emitters in `hallway`, every 14-32 s at -4 dB. Noise 0."
+      "trigger": "(1) Random one-shot every 18-45 s while the tension level is 0, at a ceiling-height random point of a room adjacent to the player's (rules in sound.md section 9.3; never within 8 s after an S1 stir). (2) Two SfxEmitter3D interval emitters in `hallway`, every 14-32 s at -4 dB. Noise 0."
     },
     {
       "id": "house_settle_02",
       "group": "house_settle",
       "category": "ambience",
       "file": "res://assets/audio/sfx/ambience/house_settle_02.wav",
-      "prompt": "Single dull thump somewhere in an old house, distant, muffled",
+      "prompt": "Old roof timber cracking once, sharp dry wooden pop, distant",
       "duration_seconds": 1.5,
       "loop": false,
       "prompt_influence": 0.4,
@@ -2501,25 +2555,7 @@
       "pitch_random": 0.1,
       "max_distance": 16.0,
       "noise_loudness": 0.0,
-      "trigger": "(1) Random one-shot every 18-45 s while the tension level is 0, at a ceiling-height random point of a room adjacent to the player's (rules in sound.md section 9.3). (2) Two SfxEmitter3D interval emitters in `hallway`, every 14-32 s at -4 dB. Noise 0."
-    },
-    {
-      "id": "house_settle_03",
-      "group": "house_settle",
-      "category": "ambience",
-      "file": "res://assets/audio/sfx/ambience/house_settle_03.wav",
-      "prompt": "Dry wooden beam tick and short creak, distant, quiet",
-      "duration_seconds": 1.5,
-      "loop": false,
-      "prompt_influence": 0.4,
-      "priority": "P2",
-      "spatial": "3d",
-      "bus": "Emitters",
-      "volume_db": -10.0,
-      "pitch_random": 0.1,
-      "max_distance": 16.0,
-      "noise_loudness": 0.0,
-      "trigger": "(1) Random one-shot every 18-45 s while the tension level is 0, at a ceiling-height random point of a room adjacent to the player's (rules in sound.md section 9.3). (2) Two SfxEmitter3D interval emitters in `hallway`, every 14-32 s at -4 dB. Noise 0."
+      "trigger": "(1) Random one-shot every 18-45 s while the tension level is 0, at a ceiling-height random point of a room adjacent to the player's (rules in sound.md section 9.3; never within 8 s after an S1 stir). (2) Two SfxEmitter3D interval emitters in `hallway`, every 14-32 s at -4 dB. Noise 0."
     },
     {
       "id": "thunder_roll_01",
@@ -2534,25 +2570,7 @@
       "spatial": "2d",
       "bus": "Ambience",
       "volume_db": -6.0,
-      "pitch_random": 0.06,
-      "max_distance": 0.0,
-      "noise_loudness": 0.0,
-      "trigger": "Thunder: every 45-80 s while `playing`, 0.3 s after cue `thunder_incoming`; hearing radii are halved for its 4 s. Never between cues `s2_started` and `s2_emerged`. Non-positional. Noise 0."
-    },
-    {
-      "id": "thunder_roll_02",
-      "group": "thunder_roll",
-      "category": "ambience",
-      "file": "res://assets/audio/sfx/ambience/thunder_roll_02.wav",
-      "prompt": "Thunder rumbling far away, deep rolling boom, muffled by walls",
-      "duration_seconds": 4.0,
-      "loop": false,
-      "prompt_influence": 0.5,
-      "priority": "P2",
-      "spatial": "2d",
-      "bus": "Ambience",
-      "volume_db": -6.0,
-      "pitch_random": 0.06,
+      "pitch_random": 0.1,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
       "trigger": "Thunder: every 45-80 s while `playing`, 0.3 s after cue `thunder_incoming`; hearing radii are halved for its 4 s. Never between cues `s2_started` and `s2_emerged`. Non-positional. Noise 0."
@@ -2562,7 +2580,7 @@
       "group": "tension_low",
       "category": "tension",
       "file": "res://assets/audio/sfx/tension/tension_low_01.ogg",
-      "prompt": "Low dark drone with a slow pulsing throb, deep sub rumble, faint metallic resonance, no melody",
+      "prompt": "Low unpitched drone, slow pulsing sub-bass throb, faint metallic resonance, steady",
       "duration_seconds": 15.0,
       "loop": true,
       "prompt_influence": 0.4,
@@ -2580,7 +2598,7 @@
       "group": "tension_high",
       "category": "tension",
       "file": "res://assets/audio/sfx/tension/tension_high_01.ogg",
-      "prompt": "Harsh grinding metallic drone, dissonant scraping tremolo, intense, no melody",
+      "prompt": "Harsh grinding metallic drone, dissonant scraping tremolo, intense, steady",
       "duration_seconds": 12.0,
       "loop": true,
       "prompt_influence": 0.4,
@@ -2598,8 +2616,8 @@
       "group": "death_drone",
       "category": "tension",
       "file": "res://assets/audio/sfx/tension/death_drone_01.ogg",
-      "prompt": "Very low hollow drone, cold sub-bass hum, slow and empty, no melody",
-      "duration_seconds": 12.0,
+      "prompt": "Very low hollow wind-tunnel drone, slow beating sub-bass hum, steady",
+      "duration_seconds": 8.0,
       "loop": true,
       "prompt_influence": 0.4,
       "priority": "P0",
@@ -2616,7 +2634,7 @@
       "group": "sting_spotted",
       "category": "tension",
       "file": "res://assets/audio/sfx/tension/sting_spotted_01.wav",
-      "prompt": "Sudden harsh metallic screech hit, violent bowed-metal stab, sharp attack",
+      "prompt": "Sudden harsh metallic screech hit, violent scraped sheet metal stab, sharp attack",
       "duration_seconds": 2.0,
       "loop": false,
       "prompt_influence": 0.4,
@@ -2634,7 +2652,7 @@
       "group": "tension_swell",
       "category": "tension",
       "file": "res://assets/audio/sfx/tension/tension_swell_01.wav",
-      "prompt": "Slow rising bowed metal scrape, eerie dissonant swell, building",
+      "prompt": "Slow rising scraped sheet metal, dissonant swell, building",
       "duration_seconds": 4.0,
       "loop": false,
       "prompt_influence": 0.4,
@@ -2663,25 +2681,7 @@
       "pitch_random": 0.02,
       "max_distance": 0.0,
       "noise_loudness": 0.0,
-      "trigger": "Any menu button on the title, pause, options, death and escape screens; opening pause (pitch 0.8); each step of an options slider (-8 dB, pitch 1.3); tapping a pickup that cannot be carried (pitch 0.7). Non-positional, plays while paused. Noise 0."
-    },
-    {
-      "id": "ui_confirm_01",
-      "group": "ui_confirm",
-      "category": "ui",
-      "file": "res://assets/audio/sfx/ui/ui_confirm_01.wav",
-      "prompt": "Low soft thud, single deep muted knock on wood, dry",
-      "duration_seconds": 0.6,
-      "loop": false,
-      "prompt_influence": 0.5,
-      "priority": "P2",
-      "spatial": "2d",
-      "bus": "UI",
-      "volume_db": -2.0,
-      "pitch_random": 0.0,
-      "max_distance": 0.0,
-      "noise_loudness": 0.0,
-      "trigger": "Begin (title), Try again (death), Play again (escape). Non-positional, plays while paused. Noise 0."
+      "trigger": "Any menu button on the title, pause, options, death and escape screens; Begin, Try again and Play again at +3 dB, pitch 0.7; opening pause (pitch 0.8); each step of an options slider (-8 dB, pitch 1.3); tapping a pickup that cannot be carried, and a FLASHLIGHT hold reaching 0.5 s with no spare battery (pitch 0.7). Non-positional, plays while paused. Noise 0."
     },
     {
       "id": "ui_note_close_01",
