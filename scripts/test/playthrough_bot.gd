@@ -698,7 +698,7 @@ func _poll_battery() -> void:
 
 
 ## The audio director's tension key and layer targets, the heartbeat (in 10 bpm steps) and the
-## Ambience duck (in 6 dB steps), each logged when it changes.
+## Ambience duck (in 10 dB steps), each logged when it changes.
 func _poll_audio() -> void:
 	var runtime: AudioRuntime = Sfx.get_backend() as AudioRuntime
 	var director: AudioDirector = runtime.get_director() if runtime != null else null
@@ -730,7 +730,7 @@ func _poll_audio() -> void:
 					]
 				)
 			)
-	var duck: int = roundi(director.mixer.get_duck_db(&"Ambience") / 6.0)
+	var duck: int = roundi(director.mixer.get_duck_db(&"Ambience") / 10.0)
 	if duck != _duck_bucket:
 		_duck_bucket = duck
 		log_event("ambience duck %.0f dB" % director.mixer.get_duck_db(&"Ambience"))
