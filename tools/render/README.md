@@ -67,3 +67,22 @@ The harness turns off the project's `canvas_items` stretch on its own window
   that is ambient / player-glow tuning (LookSettings and the player), not a look-package value.
 - T3: torch hot spot on plaster at 3 m is about #BEB36E, not clipped. The door at 12 m is lit; the door
   at 18 m is still faintly visible (T3 wants nothing at 18 m) - torch / fog tuning, again outside look.
+
+## render_game.gd: frames of the whole game
+
+`render_game.gd` runs the real `scenes/main.tscn` (with the project's own stretch, so Main composes
+the 640 x 360 world view, post pass, HUD and screens as on the phone). It drives the game only
+through its API (Game, Controls, PlayerBase, StalkerBase, DoorBase, LightBase) and the tech.md 7
+debug starts (`after_breakout`, `armed`, `finale`). It saves 38 numbered moments: title, the start
+room with the torch off and on, the eleven rooms, the interactions, hiding, the stalker at 6 m and
+2 m, the attack, the pistol and the muzzle flash, the cellar and nest, the front door, the death and
+escape screens, pause, options and the play HUD at 1920 x 1080 and 1920 x 1440. For 3D frames it
+also saves the world view before the post pass, in `internal/`. Two harness liberties: the player is
+placed with `warp_to` instead of walking, and the stalker is frozen (process_mode DISABLED) while
+it is posed or parked out of the way. It takes about 4 to 5 minutes on lavapipe.
+
+```
+xvfb-run -a -s "-screen 0 1920x1440x24" godot --path projects/not-a-sound \
+    --rendering-driver vulkan --rendering-method mobile --resolution 1920x1080 --audio-driver Dummy \
+    --fixed-fps 60 -s res://tools/render/render_game.gd -- --out=/tmp/game_shots
+```
