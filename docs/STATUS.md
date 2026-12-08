@@ -31,7 +31,9 @@ passes its tests on the first night. Rest well.
 
 ## Where to start next time (most important first, from the two reviews)
 
-1. Torch-off darkness: rooms are 96-99 % black with the torch off (ART-01, ART-02).
+1. ~~Torch-off darkness (ART-01, ART-02)~~ - done: player glow 0.6 / 5 m / attenuation 0.5, not halved
+   when hiding. Start room torch-off went from 97.7 % to 57 % black. Cellar, under-bed and closet views
+   are still very dark; they need ART-03 (the hiding masks) and the stalker fixes.
 2. The stalker does not read: head shape, face seam, face pointing at the floor, pale parts not pale,
    attack framing (ART-04 to ART-09).
 3. HUD and tutorial text show through pause, options and the open note (ART-10); hiding masks lighter

@@ -93,10 +93,10 @@ far = 30.0
 
 [node name="Glow" type="OmniLight3D" parent="Head/Camera"]
 light_color = Color(0.352941, 0.415686, 0.509804, 1)
-light_energy = 0.12
+light_energy = 0.6
 light_specular = 0.0
-omni_range = 3.2
-omni_attenuation = 1.5
+omni_range = 5.0
+omni_attenuation = 0.5
 
 [node name="Viewmodel" type="Node3D" parent="Head/Camera"]
 script = ExtResource("3_viewmodel")

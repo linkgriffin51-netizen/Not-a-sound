@@ -771,8 +771,8 @@ func _test_hiding() -> void:
 		await wait_s(0.15)
 		check(entered.size() == 1 and spot.get_occupant() == _player, "10: %s entered" % kind)
 		_player.hiding_entered.disconnect(on_entered)
-		var expected_glow: float = _look.glow_energy * Settings.brightness * 0.5
-		check_near(_player.glow.light_energy, expected_glow, 0.0001, "10: %s glow halved" % kind)
+		var expected_glow: float = _look.glow_energy * Settings.brightness
+		check_near(_player.glow.light_energy, expected_glow, 0.0001, "10: %s glow kept" % kind)
 		var center: float = _player.get_view_center_yaw_deg()
 		Controls.add_look(Vector2(-100000.0, 0.0))
 		await wait_frames(2)

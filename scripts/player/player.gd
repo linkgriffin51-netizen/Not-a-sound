@@ -7,7 +7,7 @@ extends PlayerBase
 ## Look: degrees of turn per reference pixel of drag at sensitivity 1.0 (brief 5.1, tech.md 3.3).
 @export var look_deg_per_px: float = 0.18
 ## Glow energy factor while hiding (level_art B2.4: halved inside hiding spots).
-@export var glow_hiding_factor: float = 0.5
+@export var glow_hiding_factor: float = 1.0
 
 ## Horizontal velocity the movement asked for this frame, before move_and_slide (the bump rule).
 var intended_velocity: Vector3 = Vector3.ZERO

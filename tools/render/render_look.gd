@@ -211,9 +211,10 @@ func _build_world() -> void:
 	w.add_child(_cam)
 	_glow = OmniLight3D.new()
 	_glow.light_color = Color("5a6a82")
-	_glow.light_energy = 0.12
-	_glow.omni_range = 3.2
-	_glow.omni_attenuation = 1.5
+	var look: Resource = load("res://assets/look/look.tres")
+	_glow.light_energy = float(look.get("glow_energy"))
+	_glow.omni_range = float(look.get("glow_range"))
+	_glow.omni_attenuation = 0.5  # player.tscn Head/Camera/Glow
 	_glow.light_specular = 0.0
 	_cam.add_child(_glow)
 	_torch = SpotLight3D.new()
