@@ -416,6 +416,71 @@ func leave_spot() -> void:
 	await bot.wait_s(0.2)
 
 
+## Path length (m) from the player to the stalker over the navigation map (INF without one).
+func stalker_path_m() -> float:
+	if Game.player == null or stalker() == null:
+		return INF
+	var path: PackedVector3Array = bot.path_between(
+		Game.player.global_position, stalker().global_position
+	)
+	return bot.path_length(path) if path.size() > 1 else INF
+
+
+## Waits at `spot_id` the way a careful player does: in the spot whenever the stalker comes within
+## `near_m` of path or into the spot's room, out again once it is `far_m` away, until `done` is true
+## with the bot outside the spot (or `limit_s` passes). Returns whether `done` came true.
+func lie_low(
+	spot_id: StringName, done: Callable, limit_s: float, near_m: float = 9.0, far_m: float = 13.0
+) -> bool:
+	var spot: HidingSpotBase = Level.get_by_id(spot_id) as HidingSpotBase
+	var p: PlayerBase = Game.player
+	if _flat(p.global_position, spot.get_exit_position()) > 0.3:
+		if not await bot.approach(spot, spot.room_id, spot.get_exit_position()):
+			return false
+	var t_end: float = bot.clock_s + limit_s
+	while bot.clock_s < t_end and Game.is_playing():
+		var hidden: bool = p.is_hiding()
+		if not hidden and bool(done.call()):
+			return true
+		var path_m: float = stalker_path_m()
+		var room: StringName = Level.room_at(stalker().global_position)
+		if not hidden and (path_m < near_m or room == spot.room_id):
+			bot.log_event("TEST: it comes near (%.1f m of path): the bot hides" % path_m)
+			await hide_in(spot_id, false)
+		elif hidden and path_m >= far_m and room != spot.room_id:
+			bot.log_event("TEST: it has gone (%.1f m of path): the bot comes out" % path_m)
+			await leave_spot()
+		await bot.wait_s(0.25)
+	return not p.is_hiding() and bool(done.call())
+
+
+## The hallway walked quietly: round the creaky boards and the glass (level_art A5.5), torch off.
+## `west` = toward the kitchen; the points run between x `from_x` and `to_x`.
+func hallway_points(from_x: float, to_x: float) -> Array[Vector3]:
+	var all: Array[Vector3] = [
+		Vector3(5.6, 0, 3.7),
+		Vector3(6.0, 0, 4.2),
+		Vector3(7.0, 0, 4.2),
+		Vector3(9.0, 0, 3.2),
+		Vector3(10.0, 0, 3.2),
+		Vector3(11.2, 0, 4.2),
+		Vector3(13.0, 0, 4.2),
+		Vector3(13.4, 0, 3.2),
+		Vector3(14.4, 0, 3.2),
+		Vector3(15.1, 0, 4.2),
+		Vector3(16.1, 0, 4.2),
+	]
+	var out: Array[Vector3] = []
+	var lo: float = minf(from_x, to_x)
+	var hi: float = maxf(from_x, to_x)
+	for point: Vector3 in all:
+		if point.x >= lo - 0.01 and point.x <= hi + 0.01:
+			out.append(point)
+	if from_x > to_x:
+		out.reverse()
+	return out
+
+
 func torch(on: bool) -> void:
 	if Game.player.get_flag(Ids.PFLAG_FLASHLIGHT_ON) != on:
 		await bot.press(Ids.ACT_FLASHLIGHT)
@@ -810,23 +875,29 @@ func _case_heard() -> void:
 	if not await open_door(&"door_child_bedroom", &"child_bedroom"):
 		return
 	var spot: HidingSpotBase = Level.get_by_id(&"hide_hall_closet") as HidingSpotBase
-	if not await bot.walk_to(Vector3(13.6, 0, 3.4)):
-		return
-	await bot.face_point(Vector3(10.0, 0, 3.4))
-	# Out of sight and not too near before the noise: not in the hallway or the foyer.
-	var out_of_sight: Callable = func() -> bool:
+	# Lie low in the child's room until it is far off, then cross quietly to the hall closet and lie
+	# low there until it is far again and out of the hallway and foyer.
+	var far: Callable = func() -> bool:
 		var room: StringName = Level.room_at(stalker().global_position)
 		return (
 			room != &"hallway"
 			and room != &"foyer"
 			and stalker().get_state() == Ids.STALKER_PATROL
-			and bot.stalker_distance() >= 7.0
+			and stalker_path_m() >= 12.0
 		)
-	var ready: bool = await bot.wait_until(out_of_sight, 120.0)
-	check(ready, "it is out of sight for the noise")
+	check(await lie_low(&"hide_child_closet", far, 240.0), "it goes far off (child's room)")
+	if not await bot.walk_points(hallway_points(16.1, 11.2)):
+		return
+	check(await lie_low(&"hide_hall_closet", far, 240.0), "it goes far off (hall closet)")
+	if not await bot.walk_points([Vector3(11.2, 0, 4.2), Vector3(13.3, 0, 4.2)] as Array[Vector3]):
+		return
+	await bot.face_point(Vector3(10.0, 0, 3.4))
+	check(bool(far.call()), "it is out of sight for the noise")
 	var t0: float = bot.clock_s
 	bot.log_event("TEST: the noise - a sprint over the hallway glass")
-	await bot.walk_points([Vector3(11.2, 0, 3.4)] as Array[Vector3], &"sprint", 0.3)
+	await bot.walk_points(
+		[Vector3(13.0, 0, 3.4), Vector3(11.2, 0, 3.4)] as Array[Vector3], &"sprint", 0.3
+	)
 	c.expect_noise(t0, &"footstep_debris", 0.864, 3.0, "the glass sprinted over (house-wide)")
 	var t_heard: float = event_time(t0, "stalker investigate")
 	check(is_finite(t_heard), "it investigates the house-wide noise")
@@ -895,18 +966,32 @@ func _mean_speed(t0: float, t1: float) -> float:
 func _case_seen() -> void:
 	if not await start_preset(&"after_breakout"):
 		return
-	await torch(true)
+	await torch(false)
 	if not await open_door(&"door_child_bedroom", &"child_bedroom"):
 		return
 	var spot: HidingSpotBase = Level.get_by_id(&"hide_hall_closet") as HidingSpotBase
+	var far: Callable = func() -> bool:
+		var room: StringName = Level.room_at(stalker().global_position)
+		return room != &"hallway" and stalker_path_m() >= 12.0
+	check(await lie_low(&"hide_child_closet", far, 240.0), "it goes far off (child's room)")
+	if not await bot.walk_points(hallway_points(16.1, 11.2)):
+		return
 	if not await bot.approach(spot, &"hallway", spot.get_exit_position()):
 		return
-	await torch(true)
+	# Torch off until it is in view down the hallway, then on: it senses the light at up to 14 m.
 	var senses: StalkerSenses = stalker().senses
+	var in_view: Callable = func() -> bool:
+		var d: float = bot.stalker_distance()
+		return senses.can_see_player_line(Game.player) and d <= 12.0 and d >= 4.0
+	var seen: bool = await bot.wait_until(in_view, 240.0)
+	check(seen, "it comes into view down the hallway")
+	if not seen:
+		return
+	await torch(true)
 	var sensed: bool = await bot.wait_until(
-		func() -> bool: return Game.run_time_s - senses.last_sensed_time_s < 0.05, 150.0
+		func() -> bool: return Game.run_time_s - senses.last_sensed_time_s < 0.05, 3.0
 	)
-	check(sensed, "it comes close enough to sense the torch")
+	check(sensed, "it senses the torch")
 	if not sensed:
 		return
 	bot.log_event(
@@ -1174,7 +1259,7 @@ func retry_by_touch() -> void:
 		return
 	c.expect_sound(t0, &"ui_tap", 0.2, "TRY AGAIN knocks (ui_tap)")
 	var t_run: float = bot.clock_s
-	await bot.wait_s(2.0)
+	await bot.wait_s(5.0)
 	check_fresh_run(t_run)
 
 
