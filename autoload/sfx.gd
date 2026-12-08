@@ -39,6 +39,9 @@ func has_group(group: StringName) -> bool:
 	return _groups.has(group)
 
 
+## Every group of the manifest (and registered clips), sorted. Note: this name shadows the native
+## Node.get_groups() on purpose (tech.md 3.7 fixes the API); GDScript calls on `Sfx` reach this one.
+@warning_ignore("native_method_override")
 func get_groups() -> Array[StringName]:
 	var result: Array[StringName] = []
 	for group: StringName in _groups.keys():
