@@ -61,7 +61,8 @@ const STRIP_OFFSET_M: float = 0.11  # from the wall's centre line to the floor j
 @export var chase_shove_pitch: float = 0.9
 @export var chase_splinter_db: float = -3.0
 
-var _moving: bool = false
+var _moving: bool = false  # the leaf is swinging
+var _unlocking: bool = false  # the key is turning (the leaf stays shut)
 var _serial: int = 0
 var _tween: Tween = null
 var _strip_light: LightBase = null
@@ -106,7 +107,7 @@ func get_prompt(_actor: PlayerBase) -> String:
 
 
 func can_interact(_actor: PlayerBase) -> bool:
-	return enabled and not _moving and get_state() != Ids.DOOR_BROKEN
+	return enabled and not _moving and not _unlocking and get_state() != Ids.DOOR_BROKEN
 
 
 func interact(actor: PlayerBase, mode: StringName) -> void:
@@ -124,7 +125,7 @@ func interact(actor: PlayerBase, mode: StringName) -> void:
 
 
 func is_moving() -> bool:
-	return _moving
+	return _moving or _unlocking
 
 
 ## The stalker's blow lands: open at once (sight and sound open now), the leaf swings in 0.3 s.
@@ -154,6 +155,7 @@ func break_open() -> void:
 	if _tween != null:
 		_tween.kill()
 	_moving = false
+	_unlocking = false
 	super()
 	_leaf.visible = false
 	_update_collision()
@@ -173,7 +175,7 @@ func get_leaf_center() -> Vector3:
 func _try_locked() -> void:
 	if required_key != &"" and Inventory.has_item(required_key):
 		_serial += 1
-		_moving = true
+		_unlocking = true
 		_noise(sfx_unlock, 0.0, 1.0)
 		_later(unlock_s, _on_unlocked.bind(_serial))
 		return
@@ -191,7 +193,9 @@ func _swing_open(quick: bool) -> void:
 	if quick:
 		_layer(sfx_latch, quick_open_latch_db, quick_open_latch_pitch)
 		_noise(sfx_open_quick, 0.0, creak_pitch)
-		_later(quick_s, _play_layer.bind(serial, sfx_stop, quick_open_stop_db, quick_open_stop_pitch))
+		_later(
+			quick_s, _play_layer.bind(serial, sfx_stop, quick_open_stop_db, quick_open_stop_pitch)
+		)
 	else:
 		_layer(sfx_latch, slow_open_latch_db, slow_open_latch_pitch)
 		_later(slow_open_creak_at_s, _play_noise.bind(serial, sfx_open_slow, 0.0, creak_pitch))
@@ -241,7 +245,7 @@ func _on_shove_done(serial: int) -> void:
 func _on_unlocked(serial: int) -> void:
 	if serial != _serial:
 		return
-	_moving = false
+	_unlocking = false
 	set_state(Ids.DOOR_CLOSED)
 	if unlock_flag != &"":
 		Game.set_flag(unlock_flag, true)

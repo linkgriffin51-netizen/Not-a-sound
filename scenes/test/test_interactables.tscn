@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/test/test_interactables.gd" id="1_test"]
+
+[node name="TestInteractables" type="Node"]
+script = ExtResource("1_test")
+test_name = "test_interactables"
+timeout_s = 150.0

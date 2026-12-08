@@ -1,0 +1,270 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/ceiling_bulb.gd" id="1_ceiling_bulb"]
+[ext_resource type="Material" path="res://assets/materials/flat_bulb_off.tres" id="2_flat_bulb_of"]
+[ext_resource type="Material" path="res://assets/materials/flat_soot.tres" id="3_flat_soot"]
+[ext_resource type="Material" path="res://assets/materials/appliance_white.tres" id="4_appliance_wh"]
+[ext_resource type="Material" path="res://assets/materials/fabric_curtain.tres" id="5_fabric_curta"]
+[ext_resource type="Material" path="res://assets/materials/paper_note.tres" id="6_paper_note"]
+[ext_resource type="Material" path="res://assets/materials/flat_green.tres" id="7_flat_green"]
+[ext_resource type="PackedScene" path="res://scenes/fx/bulb_specks.tscn" id="8_bulb_specks"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.035
+height = 0.07
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_flat_bulb_of")
+top_radius = 0.012
+bottom_radius = 0.018
+height = 0.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("3_flat_soot")
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.2
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = ExtResource("4_appliance_wh")
+top_radius = 0.03
+bottom_radius = 0.17
+height = 0.12
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+material = ExtResource("4_appliance_wh")
+radius = 0.15
+height = 0.12
+radial_segments = 8
+rings = 3
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = ExtResource("3_flat_soot")
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.25
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.18, 0.012, 0.012)
+material = ExtResource("3_flat_soot")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+material = ExtResource("5_fabric_curta")
+top_radius = 0.03
+bottom_radius = 0.07
+height = 0.08
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.65, 0.03, 0.06)
+material = ExtResource("4_appliance_wh")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_10"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.6
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.06, 0.03, 0.03)
+material = ExtResource("2_flat_bulb_of")
+
+[sub_resource type="SphereMesh" id="SphereMesh_12"]
+material = ExtResource("6_paper_note")
+radius = 0.18
+height = 0.3
+radial_segments = 8
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_13"]
+material = ExtResource("5_fabric_curta")
+top_radius = 0.1
+bottom_radius = 0.16
+height = 0.14
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_14"]
+material = ExtResource("7_flat_green")
+top_radius = 0.03
+bottom_radius = 0.14
+height = 0.1
+radial_segments = 8
+rings = 1
+
+[node name="CeilingBulb" type="Node3D"]
+script = ExtResource("1_ceiling_bulb")
+
+[node name="Fixture" type="Node3D" parent="."]
+
+[node name="cone_shade" type="Node3D" parent="Fixture"]
+
+[node name="Cord" type="MeshInstance3D" parent="Fixture/cone_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Shade" type="MeshInstance3D" parent="Fixture/cone_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Bulb" type="MeshInstance3D" parent="Fixture/cone_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Stub" type="MeshInstance3D" parent="Fixture/cone_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+mesh = SubResource("CylinderMesh_2")
+visible = false
+
+[node name="glass_dome" type="Node3D" parent="Fixture"]
+visible = false
+
+[node name="Dome" type="MeshInstance3D" parent="Fixture/glass_dome"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0.1, 0)
+mesh = SubResource("SphereMesh_5")
+
+[node name="Bulb" type="MeshInstance3D" parent="Fixture/glass_dome"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Stub" type="MeshInstance3D" parent="Fixture/glass_dome"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("CylinderMesh_2")
+visible = false
+
+[node name="three_arm" type="Node3D" parent="Fixture"]
+visible = false
+
+[node name="Stem" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_6")
+
+[node name="Arm1" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Shade1" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, -0.04, 0)
+mesh = SubResource("CylinderMesh_8")
+
+[node name="Arm2" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -0.045, 0, -0.077942)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Shade2" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.04, -0.155885)
+mesh = SubResource("CylinderMesh_8")
+
+[node name="Arm3" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(-0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, -0.5, -0.045, 0, 0.077942)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Bulb" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.03, 0.155885)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Stub" type="MeshInstance3D" parent="Fixture/three_arm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.01, 0.155885)
+mesh = SubResource("CylinderMesh_2")
+visible = false
+
+[node name="bare_tube" type="Node3D" parent="Fixture"]
+visible = false
+
+[node name="Mount" type="MeshInstance3D" parent="Fixture/bare_tube"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Bulb" type="MeshInstance3D" parent="Fixture/bare_tube"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_10")
+
+[node name="Stub" type="MeshInstance3D" parent="Fixture/bare_tube"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.05, 0)
+mesh = SubResource("BoxMesh_11")
+visible = false
+
+[node name="paper_globe" type="Node3D" parent="Fixture"]
+visible = false
+
+[node name="Cord" type="MeshInstance3D" parent="Fixture/paper_globe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Globe" type="MeshInstance3D" parent="Fixture/paper_globe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SphereMesh_12")
+
+[node name="Bulb" type="MeshInstance3D" parent="Fixture/paper_globe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Stub" type="MeshInstance3D" parent="Fixture/paper_globe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+mesh = SubResource("CylinderMesh_2")
+visible = false
+
+[node name="fringed_shade" type="Node3D" parent="Fixture"]
+visible = false
+
+[node name="Cord" type="MeshInstance3D" parent="Fixture/fringed_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Shade" type="MeshInstance3D" parent="Fixture/fringed_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("CylinderMesh_13")
+
+[node name="Bulb" type="MeshInstance3D" parent="Fixture/fringed_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Stub" type="MeshInstance3D" parent="Fixture/fringed_shade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("CylinderMesh_2")
+visible = false
+
+[node name="green_pendant" type="Node3D" parent="Fixture"]
+visible = false
+
+[node name="Cord" type="MeshInstance3D" parent="Fixture/green_pendant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Shade" type="MeshInstance3D" parent="Fixture/green_pendant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+mesh = SubResource("CylinderMesh_14")
+
+[node name="Bulb" type="MeshInstance3D" parent="Fixture/green_pendant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("SphereMesh_1")
+
+[node name="Stub" type="MeshInstance3D" parent="Fixture/green_pendant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("CylinderMesh_2")
+visible = false
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+light_color = Color(1, 0.788235, 0.541176, 1)
+light_energy = 1.4
+shadow_enabled = false
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="Specks" parent="." instance=ExtResource("8_bulb_specks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)

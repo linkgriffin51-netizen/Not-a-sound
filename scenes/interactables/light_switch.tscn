@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/light_switch.gd" id="1_light_switch"]
+[ext_resource type="Material" path="res://assets/materials/light_switch.tres" id="2_light_switch"]
+[ext_resource type="Material" path="res://assets/materials/flat_soot.tres" id="3_flat_soot"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.07, 0.11, 0.015)
+material = ExtResource("2_light_switch")
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.015, 0.03, 0.012)
+material = ExtResource("3_flat_soot")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.1, 0.14, 0.04)
+
+[node name="LightSwitch" type="Node3D"]
+script = ExtResource("1_light_switch")
+interactable_type = &"light_switch"
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0075)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Nub" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, 0, 0, -0.015)
+
+[node name="Mesh" type="MeshInstance3D" parent="Nub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, -0.006)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02)
+shape = SubResource("BoxShape3D_3")

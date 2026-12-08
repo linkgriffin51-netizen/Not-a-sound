@@ -1,0 +1,104 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hiding_spot"]
+[ext_resource type="Material" path="res://assets/materials/closet_body.tres" id="2_closet_body"]
+[ext_resource type="Material" path="res://assets/materials/closet_slats.tres" id="3_closet_slats"]
+[ext_resource type="Material" path="res://assets/materials/pickup_atlas.tres" id="4_pickup_atlas"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.9, 2.05, 0.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.9, 2.05, 0.03)
+material = ExtResource("2_closet_body")
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.03, 2.05, 0.65)
+material = ExtResource("2_closet_body")
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.03, 2.05, 0.65)
+material = ExtResource("2_closet_body")
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.9, 0.03, 0.65)
+material = ExtResource("2_closet_body")
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.9, 2.05, 0.03)
+material = ExtResource("3_closet_slats")
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.03, 0.03, 0.03)
+material = ExtResource("4_pickup_atlas")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(0.9, 2.05, 0.04)
+
+[node name="HidingCloset" type="Node3D"]
+script = ExtResource("1_hiding_spot")
+interactable_type = &"hiding_spot"
+kind = "closet"
+size = Vector3(0.9, 2.05, 0.65)
+view_anchor_offset = Vector3(0, 1.55, 0.35)
+exit_offset = Vector3(0, 0, -0.5)
+inspect_offset = Vector3(0, 0, -0.5)
+
+[node name="Shell" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.325)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Back" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.65)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Left" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.025, 0.325)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Right" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.025, 0.325)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Top" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.035, 0.325)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Front" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -0.015)
+
+[node name="Door" type="MeshInstance3D" parent="Front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.025, 0)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Knob" type="MeshInstance3D" parent="Front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81, 1, -0.03)
+mesh = SubResource("BoxMesh_7")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 0.5)
+
+[node name="Hitbox" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, -0.03)
+shape = SubResource("BoxShape3D_8")
+
+[node name="Focus" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+
+[node name="ViewAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0.35)
+
+[node name="PeekAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+
+[node name="InspectPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)

@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/pickup.gd" id="1_pickup"]
+[ext_resource type="Material" path="res://assets/materials/pickup_atlas.tres" id="2_pickup_atlas"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.82, 0.08, 0.08)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = ExtResource("2_pickup_atlas")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.75
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.06, 0.012, 0.024)
+material = ExtResource("2_pickup_atlas")
+
+[node name="PickupCrowbar" type="Node3D"]
+script = ExtResource("1_pickup")
+interactable_type = &"pickup"
+item_id = &"crowbar"
+amount = 1
+sfx_pickup = &"pickup_crowbar"
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylinderMesh_2")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)
+
+[node name="Claw" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.819152, -0.573576, 0, 0.573576, 0.819152, 0, 0, 0, 1, 0.39, 0.02, 0)
+mesh = SubResource("BoxMesh_3")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)

@@ -1,0 +1,108 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/breakable.gd" id="1_breakable"]
+[ext_resource type="Material" path="res://assets/materials/piggy_bank.tres" id="2_piggy_bank"]
+[ext_resource type="PackedScene" path="res://scenes/fx/bank_shards.tscn" id="3_bank_shards"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.11, 0.09, 0.14)
+material = ExtResource("2_piggy_bank")
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.025, 0.03, 0.025)
+material = ExtResource("2_piggy_bank")
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.05, 0.04, 0.02)
+material = ExtResource("2_piggy_bank")
+
+[sub_resource type="PrismMesh" id="PrismMesh_4"]
+material = ExtResource("2_piggy_bank")
+size = Vector3(0.03, 0.03, 0.008)
+
+[sub_resource type="PrismMesh" id="PrismMesh_5"]
+material = ExtResource("2_piggy_bank")
+size = Vector3(0.04, 0.03, 0.006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.14, 0.15, 0.2)
+
+[node name="PiggyBank" type="Node3D"]
+script = ExtResource("1_breakable")
+instance_id = &"piggy_bank"
+interactable_type = &"breakable"
+
+[node name="Bank" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Leg1" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0.015, -0.045)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Leg2" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0.015, -0.045)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Leg3" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0.015, 0.045)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Leg4" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0.015, 0.045)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Snout" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, -0.08)
+mesh = SubResource("BoxMesh_3")
+
+[node name="EarL" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.135, -0.045)
+mesh = SubResource("PrismMesh_4")
+
+[node name="EarR" type="MeshInstance3D" parent="Bank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.135, -0.045)
+mesh = SubResource("PrismMesh_4")
+
+[node name="ShardPieces" type="Node3D" parent="."]
+visible = false
+
+[node name="Shelf1" type="MeshInstance3D" parent="ShardPieces"]
+transform = Transform3D(0.939693, -0.34202, 0, 0, 0, 1, -0.34202, -0.939693, 0, -0.03, 0.004, -0.02)
+mesh = SubResource("PrismMesh_5")
+
+[node name="Shelf2" type="MeshInstance3D" parent="ShardPieces"]
+transform = Transform3D(-0.34202, -0.939693, 0, 0, 0, 1, -0.939693, 0.34202, 0, 0.04, 0.004, 0.03)
+mesh = SubResource("PrismMesh_5")
+
+[node name="Shelf3" type="MeshInstance3D" parent="ShardPieces"]
+transform = Transform3D(0.5, 0.866025, 0, 0, 0, 1, 0.866025, -0.5, 0, 0, 0.004, 0.05)
+mesh = SubResource("PrismMesh_5")
+
+[node name="Floor" type="Node3D" parent="ShardPieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.27, 0)
+
+[node name="Floor1" type="MeshInstance3D" parent="ShardPieces/Floor"]
+transform = Transform3D(0.766044, -0.642788, 0, 0, 0, 1, -0.642788, -0.766044, 0, -0.12, 0.004, 0.07)
+mesh = SubResource("PrismMesh_5")
+
+[node name="Floor2" type="MeshInstance3D" parent="ShardPieces/Floor"]
+transform = Transform3D(0.866025, 0.5, 0, 0, 0, 1, 0.5, -0.866025, 0, 0.05, 0.004, 0.1)
+mesh = SubResource("PrismMesh_5")
+
+[node name="Floor3" type="MeshInstance3D" parent="ShardPieces/Floor"]
+transform = Transform3D(0.258819, -0.965926, 0, 0, 0, 1, -0.965926, -0.258819, 0, 0.15, 0.004, 0.08)
+mesh = SubResource("PrismMesh_5")
+
+[node name="Shards" parent="." instance=ExtResource("3_bank_shards")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+shape = SubResource("BoxShape3D_6")

@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/inspect_prop.gd" id="1_inspect_prop"]
+[ext_resource type="Material" path="res://assets/materials/trim_wood.tres" id="2_trim_wood"]
+[ext_resource type="Material" path="res://assets/materials/window_glass.tres" id="3_window_glass"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.06, 1, 0.1)
+material = ExtResource("2_trim_wood")
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(1.02, 0.06, 0.1)
+material = ExtResource("2_trim_wood")
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.06, 0.04, 0.16)
+material = ExtResource("2_trim_wood")
+
+[sub_resource type="QuadMesh" id="QuadMesh_4"]
+material = ExtResource("3_window_glass")
+size = Vector2(0.84, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.9, 0.04, 0.04)
+material = ExtResource("2_trim_wood")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.9, 1, 0.08)
+
+[node name="InspectWindow" type="Node3D"]
+script = ExtResource("1_inspect_prop")
+instance_id = &"window_utility"
+interactable_type = &"inspect"
+thought_id = &"think_window"
+sfx_inspect = &"window_rattle"
+inspect_loudness = 0.2
+rattle_offset = Vector3(0, 0.01, 0)
+rattle_count = 3
+rattle_s = 0.5
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="Left" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0, 0.05)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Right" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0, 0.05)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Head" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0.05)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Sill" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52, 0.02)
+mesh = SubResource("BoxMesh_3")
+
+[node name="UpperSash" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.07)
+
+[node name="Glass" type="MeshInstance3D" parent="UpperSash"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+mesh = SubResource("QuadMesh_4")
+
+[node name="Rail" type="MeshInstance3D" parent="UpperSash"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Rattle" type="Node3D" parent="."]
+transform = Transform3D(0.99863, -0.052336, 0, 0.052336, 0.99863, 0, 0, 0, 1, 0, -0.25, 0.03)
+
+[node name="Glass" type="MeshInstance3D" parent="Rattle"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+mesh = SubResource("QuadMesh_4")
+
+[node name="RailTop" type="MeshInstance3D" parent="Rattle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="RailBottom" type="MeshInstance3D" parent="Rattle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23, 0)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
+shape = SubResource("BoxShape3D_6")
+
+[node name="Focus" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)

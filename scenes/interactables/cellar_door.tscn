@@ -1,0 +1,131 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/cellar_door.gd" id="1_cellar_door"]
+[ext_resource type="Material" path="res://assets/materials/furniture_wood.tres" id="2_furniture_wo"]
+[ext_resource type="Material" path="res://assets/materials/door_cellar.tres" id="3_door_cellar"]
+[ext_resource type="Material" path="res://assets/materials/pickup_atlas.tres" id="4_pickup_atlas"]
+[ext_resource type="PackedScene" path="res://scenes/fx/ceiling_dust.tscn" id="5_ceiling_dust"]
+[ext_resource type="PackedScene" path="res://scenes/fx/splinter_burst.tscn" id="6_splinter_bur"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.88, 2.01, 0.048)
+material = ExtResource("2_furniture_wo")
+
+[sub_resource type="QuadMesh" id="QuadMesh_2"]
+material = ExtResource("3_door_cellar")
+size = Vector2(0.9, 2.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.9, 2.05, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.12, 0.04, 0.01)
+material = ExtResource("4_pickup_atlas")
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.04, 0.03, 0.008)
+material = ExtResource("4_pickup_atlas")
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.06, 0.08, 0.03)
+material = ExtResource("4_pickup_atlas")
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.12, 2.03, 0.05)
+material = ExtResource("2_furniture_wo")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8"]
+material = ExtResource("3_door_cellar")
+size = Vector2(0.45, 0.85)
+
+[node name="CellarDoor" type="Node3D"]
+script = ExtResource("1_cellar_door")
+interactable_type = &"cellar_door"
+room_a = &"kitchen"
+room_b = &"cellar_stairs"
+initial_state = "locked"
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 0)
+
+[node name="Leaf" type="AnimatableBody3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0)
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Body" type="MeshInstance3D" parent="Hinge/Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+mesh = SubResource("BoxMesh_1")
+
+[node name="LeafFace" type="MeshInstance3D" parent="Hinge/Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.026)
+mesh = SubResource("QuadMesh_2")
+instance_shader_parameters/uv_rect = Vector4(0, 0, 0.5, 1)
+
+[node name="LeafSplit" type="MeshInstance3D" parent="Hinge/Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.027)
+mesh = SubResource("QuadMesh_2")
+visible = false
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 1)
+
+[node name="LeafBack" type="MeshInstance3D" parent="Hinge/Leaf"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.025, -0.026)
+mesh = SubResource("QuadMesh_2")
+instance_shader_parameters/uv_rect = Vector4(0, 0, 0.5, 1)
+
+[node name="Shape" type="CollisionShape3D" parent="Hinge/Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Focus" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.15, 0.06)
+
+[node name="Hasp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.17, 0.03)
+mesh = SubResource("BoxMesh_4")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)
+
+[node name="Padlock" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 1.16, 0.045)
+
+[node name="Shackle" type="MeshInstance3D" parent="Padlock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+mesh = SubResource("BoxMesh_5")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)
+
+[node name="Lock" type="MeshInstance3D" parent="Padlock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+mesh = SubResource("BoxMesh_6")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)
+
+[node name="Broken" type="Node3D" parent="."]
+visible = false
+
+[node name="JambStrip" type="MeshInstance3D" parent="Broken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 1.015, 0)
+mesh = SubResource("BoxMesh_7")
+
+[node name="PieceA" type="MeshInstance3D" parent="Broken"]
+transform = Transform3D(-0.422618, 0, 0.906308, 0, 1, 0, -0.906308, 0, -0.422618, 0, 0.02, 0.65)
+mesh = SubResource("PlaneMesh_8")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 1)
+
+[node name="PieceB" type="MeshInstance3D" parent="Broken"]
+transform = Transform3D(0.642788, 0, 0.766044, 0, 1, 0, -0.766044, 0, 0.642788, 0, 0.025, 1.05)
+mesh = SubResource("PlaneMesh_8")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 1)
+
+[node name="FallenPadlock" type="Node3D" parent="Broken"]
+transform = Transform3D(0.866025, 0.5, 0, 0, 0, -1, -0.5, 0.866025, 0, 0.11, 0.03, 2.5)
+
+[node name="Lock" type="MeshInstance3D" parent="Broken/FallenPadlock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_6")
+instance_shader_parameters/uv_rect = Vector4(0, 0.5, 0.5, 0.5)
+
+[node name="Dust" parent="." instance=ExtResource("5_ceiling_dust")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0.15)
+
+[node name="Splinters" parent="." instance=ExtResource("6_splinter_bur")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, 0.1)

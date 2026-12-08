@@ -1,0 +1,73 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hiding_spot"]
+[ext_resource type="Material" path="res://assets/materials/fabric_bed.tres" id="2_fabric_bed"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.9, 0.25, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(1.9, 0.25, 0.9)
+material = ExtResource("2_fabric_bed")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(1.9, 0.32, 0.04)
+
+[node name="HidingUnderBed" type="Node3D"]
+script = ExtResource("1_hiding_spot")
+interactable_type = &"hiding_spot"
+kind = "under_bed"
+size = Vector3(1.9, 0.32, 0.9)
+view_anchor_offset = Vector3(0, 0.25, 0.2)
+exit_offset = Vector3(0, 0, -0.45)
+inspect_offset = Vector3(0, 0, -0.45)
+shell_visible = false
+noise_loudness = 0.05
+sfx_door = &"under_bed_slide"
+exit_pitch = 1.08
+enter_cloth_at_s = -1.0
+sfx_enter_shut = &""
+enter_shut_at_s = -1.0
+sfx_exit_shut = &""
+exit_shut_at_s = -1.0
+sfx_peek = &"cloth_rustle"
+peek_db = 2.0
+peek_end_db = -4.0
+peek_end_pitch = 1.0
+sfx_tear = &""
+sfx_tear_layer = &""
+
+[node name="Shell" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, 0.45)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Top" type="MeshInstance3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, 0.45)
+mesh = SubResource("BoxMesh_2")
+
+[node name="Hitbox" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -0.03)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Focus" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+
+[node name="ViewAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.2)
+
+[node name="PeekAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+
+[node name="InspectPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)

@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/pickup.gd" id="1_pickup"]
+[ext_resource type="Material" path="res://assets/materials/fabric_bed.tres" id="2_fabric_bed"]
+[ext_resource type="Material" path="res://assets/materials/pickup_atlas.tres" id="3_pickup_atlas"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.14, 0.05, 0.1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2"]
+material = ExtResource("2_fabric_bed")
+size = Vector2(0.09, 0.07)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = ExtResource("3_pickup_atlas")
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.06, 0.03, 0.04)
+material = ExtResource("3_pickup_atlas")
+
+[node name="PickupAmmo" type="Node3D"]
+script = ExtResource("1_pickup")
+interactable_type = &"pickup"
+item_id = &"ammo"
+amount = 2
+sfx_pickup = &"pickup_ammo"
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Cloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+mesh = SubResource("PlaneMesh_2")
+
+[node name="RoundA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.984808, 0.173648, 1, 0, 0, 0, 0.173648, 0.984808, 0, 0.007, -0.012)
+mesh = SubResource("CylinderMesh_3")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 0.5)
+
+[node name="RoundB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.965926, -0.258819, 1, 0, 0, 0, -0.258819, 0.965926, 0.005, 0.007, 0.012)
+mesh = SubResource("CylinderMesh_3")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 0.5)
+
+[node name="Box" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, 0.06, 0.015, 0)
+mesh = SubResource("BoxMesh_4")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0.5, 0.5, 0.5)
