@@ -174,6 +174,8 @@ func _runtime_expected() -> Dictionary:
 			"ui_note_close": _fallback("note_pickup", 0, 1),
 			"wood_splinter": _fallback("door_shove", -3, 1),
 			"board_drop": _fallback("drawer_shut", 0, 0.7),
+			"door_locked_rattle": _fallback("door_latch", 8, 0.85),  # sound.md F4
+			"ear_ring": _fallback("breath_pressure", -6, 1.5),  # sound.md F4
 		},
 		"near_boost_db":
 		{

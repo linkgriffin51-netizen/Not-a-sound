@@ -307,6 +307,7 @@ func _end_inspect() -> void:
 	stalker.set_inspected_spot(null)
 	stalker.visual.set_head(&"scan")
 	var audio: StalkerAudio = stalker.audio
+	audio.end_inspect()
 	# sound.md 8.1 inspect: the close breath goes out in 0.8 s, the rattle comes back.
 	audio.set_breath(audio.sfx_breath_move, audio.breath_search_db, -1.0, audio.breath_close_out_s)
 	if _s3 and _spot == _s3_spot and not _s3_ended:

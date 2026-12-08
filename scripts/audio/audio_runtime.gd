@@ -147,7 +147,7 @@ var hidden_cutoff_hz: Dictionary = {&"closet": 1400.0, &"locker": 1100.0, &"unde
 ]
 ## Room layers that stay on the escape screen, glided to their dB (group -> dB; sound.md 9.5).
 @export var escape_layers: Dictionary = {&"amb_rain": 0.0}
-## A group whose files are all missing -> what plays instead, one level deep (sound.md 13).
+## A group whose files are all missing -> what plays instead, one level deep (sound.md 13 and F4).
 @export var fallback_groups: Dictionary = {
 	&"pickup_ammo": {"group": &"pickup_battery", "volume_db": 0.0, "pitch": 1.0},
 	&"pickup_pistol": {"group": &"pickup_battery", "volume_db": 0.0, "pitch": 1.0},
@@ -157,6 +157,8 @@ var hidden_cutoff_hz: Dictionary = {&"closet": 1400.0, &"locker": 1100.0, &"unde
 	&"ui_note_close": {"group": &"note_pickup", "volume_db": 0.0, "pitch": 1.0},
 	&"wood_splinter": {"group": &"door_shove", "volume_db": -3.0, "pitch": 1.0},
 	&"board_drop": {"group": &"drawer_shut", "volume_db": 0.0, "pitch": 0.7},
+	&"door_locked_rattle": {"group": &"door_latch", "volume_db": 8.0, "pitch": 0.85},
+	&"ear_ring": {"group": &"breath_pressure", "volume_db": -6.0, "pitch": 1.5},
 }
 ## Near-field boost per bus for each 3D voice's max_db; twins use their bus's value (sound.md 1).
 @export var near_boost_db: Dictionary = {

@@ -304,6 +304,7 @@ func check_house(tag: String) -> void:
 	_check_back_door(tag)
 	_check_front_door_parts(tag)
 	_check_door_leaves(tag)
+	_check_prompts(tag)
 	var dust: GeometryInstance3D = (
 		Game.player.get_node_or_null(BEAM_DUST_PATH) as GeometryInstance3D
 	)
@@ -311,6 +312,20 @@ func check_house(tag: String) -> void:
 		dust != null and dust.layers == Ids.render_bit(Ids.RENDER_DYNAMIC),
 		tag + "BeamDust on render layer 1 (particles, tech.md 1 / 3.9)"
 	)
+
+
+## ui meets interactables: the HUD picks INTERACT's icon by prompt text, so every prompt an interactable
+## of the house shows must be one of GameText.PROMPTS exactly.
+func _check_prompts(tag: String) -> void:
+	var known: Array = GameText.PROMPTS.values()
+	var odd: Array[String] = []
+	var interactables: Array[Interactable] = Level.get_interactables()
+	for item: Interactable in interactables:
+		var prompt: String = item.get_prompt(Game.player)
+		if prompt != "" and not known.has(prompt):
+			odd.append("%s: %s" % [item.instance_id, prompt])
+	t.check(interactables.size() > 40, tag + "interactables registered (%d)" % interactables.size())
+	t.check_eq(odd, [] as Array[String], tag + "every prompt is a GameText.PROMPTS text")
 
 
 func _check_room_ids(tag: String) -> void:
@@ -539,6 +554,75 @@ func check_same_world(tag: String, expected: Dictionary) -> void:
 	)
 	t.check_eq(pistol().call(&"get_state"), &"absent", tag + "pistol absent again")
 	_check_no_orphan_voices(tag)
+
+
+## Step 8 "emitters running again, rain bus reset", as absolute values: the 16 emitters of sound.md 9.2
+## run, every loop emitter within range of the listener has a voice that is really playing (not one a
+## full pool refused), and the Rain bus is back at sound.md 1's 0 dB and 1800 Hz (sound.md 9.5 reset).
+func check_run_audio(tag: String) -> void:
+	var emitters: Array[Node] = t.get_tree().get_nodes_in_group(&"sfx_emitters")
+	t.check_eq(emitters.size(), 16, tag + "16 room emitters (sound.md 9.2)")
+	var idle: Array[String] = []
+	var silent: Array[String] = []
+	var sounding: int = 0
+	for node: Node in emitters:
+		var emitter: SfxEmitter3D = node as SfxEmitter3D
+		if not emitter.is_running():
+			idle.append(String(emitter.name))
+			continue
+		if emitter.mode != "loop" or not bool(emitter.call(&"_listener_in_range")):
+			continue
+		if Sfx.is_playing(int(emitter.get(&"_handle"))):
+			sounding += 1
+		else:
+			silent.append(String(emitter.name))
+	t.check_eq(idle, [] as Array[String], tag + "every emitter running")
+	t.check_eq(silent, [] as Array[String], tag + "every loop emitter in range has a playing voice")
+	t.check(sounding > 0, tag + "loop emitters near the player sound (%d)" % sounding)
+	var rain: int = AudioServer.get_bus_index(&"Rain")
+	t.check(rain >= 0, tag + "Rain bus exists")
+	if rain < 0:
+		return
+	t.check_near(AudioServer.get_bus_volume_db(rain), 0.0, 0.01, tag + "Rain bus reset to 0 dB")
+	var filter: AudioEffectLowPassFilter = null
+	for i: int in AudioServer.get_bus_effect_count(rain):
+		if filter == null:
+			filter = AudioServer.get_bus_effect(rain, i) as AudioEffectLowPassFilter
+	t.check(
+		filter != null and absf(filter.cutoff_hz - 1800.0) < 1.0,
+		tag + "Rain low-pass reset to 1800 Hz (got %s)" % (filter.cutoff_hz if filter else -1.0)
+	)
+
+
+## Live voices that are not fading out, as "group@bus", sorted.
+func live_voices() -> Array[String]:
+	var result: Array[String] = []
+	var runtime: AudioRuntime = Sfx.get_backend() as AudioRuntime
+	if runtime == null:
+		return result
+	for handle: int in runtime.get_voice_handles():
+		var voice: SfxVoice = runtime.get_voice(handle)
+		if voice != null and not voice.stopping:
+			result.append("%s@%s" % [voice.clip.group, voice.bus])
+	result.sort()
+	return result
+
+
+## Ground rule 8 / tech.md 4.6 on what is already sounding, not only on what starts: after the death
+## cut nothing at all is live; after the escape fade only the escape layers (sound.md 9.5) are.
+func check_live_voices(tag: String, escaped: bool) -> void:
+	var runtime: AudioRuntime = Sfx.get_backend() as AudioRuntime
+	t.check(runtime != null, tag + "the audio runtime is the backend")
+	if runtime == null:
+		return
+	var wrong: Array[String] = []
+	for voice: String in live_voices():
+		var group: StringName = StringName(voice.get_slice("@", 0))
+		if not escaped or not runtime.escape_layers.has(group):
+			wrong.append(voice)
+	t.check_eq(wrong, [] as Array[String], tag + "nothing else is still sounding")
+	if escaped:
+		t.check(live_voices().size() > 0, tag + "the escape rain plays on (%s)" % [live_voices()])
 
 
 ## Nothing of a freed level still sounds: every live voice that follows a node follows a live one.

@@ -16,6 +16,7 @@ func run_all() -> void:
 	await _item_11()
 	await _item_12()
 	await _item_12_later()
+	await _item_12_cut()
 	await _item_13()
 	await _item_14()
 	await _item_15()
@@ -360,6 +361,35 @@ func _item_12_later() -> void:
 	_eq(_state(), Ids.STALKER_ATTACK, "12 a gasp in the room it searches -> attack {spot}")
 	await _until(func() -> bool: return Game.state == Ids.STATE_DEAD, 3.0)
 	_eq(Game.death_cause, Ids.DEATH_HEARD_BREATH, "12 gasp: heard_breath")
+
+
+## sound.md 8.1: an inspect that runs has its palm on the closet door 0.6 s in; one cut short at 0.3 s
+## (here by an investigate order) leaves no palm pending (nor the weight shift, by the same tag).
+func _item_12_cut() -> void:
+	var s: Stalker = await _s3_start()
+	_player().set_flag(Ids.PFLAG_HOLDING_BREATH, true)
+	await _until(func() -> bool: return s.get_sub_step() == &"inspect", 10.0)
+	var start: float = _clock()
+	await t.wait_s(1.0)
+	_eq(_groups_since(start).count(&"closet_door"), 1, "12 inspect: the palm on the closet door")
+	s.force_state(Ids.STALKER_SEARCH, {"room": Ids.ROOM_LIVING_ROOM, "priority_spot": t.spot})
+	await _until(func() -> bool: return s.get_sub_step() == &"inspect", 10.0)
+	start = _clock()
+	await t.wait_s(0.3)
+	s.force_state(Ids.STALKER_INVESTIGATE, {"target": Vector3(13.0, 0.0, 3.0)})
+	await t.wait_s(2.0)
+	_eq(_groups_since(start).count(&"closet_door"), 0, "12 inspect cut short: no palm afterwards")
+	_check(s.get_sub_step() != &"inspect", "12 inspect cut short: the inspect is over")
+	_eq(Game.state, Ids.STATE_PLAYING, "12 inspect cut short: the player lives")
+	_player().set_flag(Ids.PFLAG_HOLDING_BREATH, false)
+
+
+func _groups_since(since: float) -> Array[StringName]:
+	var groups: Array[StringName] = []
+	for item: Dictionary in t.sounds:
+		if float(item["t"]) >= since:
+			groups.append(item["group"])
+	return groups
 
 
 # --- 13. Menace 3: the horseshoe and the answer ---

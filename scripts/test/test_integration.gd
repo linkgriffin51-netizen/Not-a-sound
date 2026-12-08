@@ -87,12 +87,60 @@ func _play_loop(n: int) -> bool:
 	NoiseBus.emit_noise(player.get_feet_position(), 0.35, player, &"test_stir")
 	await _wait_until(func() -> bool: return _cues.has(&"s1_stir"), 2.0)
 	check(_cues.has(&"s1_stir"), tag + "a 0.35 noise stirs the dormant stalker")
+	if n == 1:
+		await _walk_the_house(tag)
 	await _world.gun_cycle(tag, _played)
 	if not await _smash_bank(tag, player, stalker):
 		return false
 	if not await _die(tag, player, stalker):
 		return false
 	return await _second_life(tag, n)
+
+
+## Player meets level: real floors give the footsteps of brief 6.3, a creaky board adds its creak, and
+## the cellar's dark_zone puts the torch out and gives it back on the way out (brief S5).
+func _walk_the_house(tag: String) -> void:
+	var player: PlayerBase = Game.player
+	_heard.clear()
+	NoiseBus.noise_emitted.connect(_on_noise_emitted)
+	player.warp_to(Vector3(8.3, 0.0, 4.0), -90.0)  # hallway (wood), creaky_hall_2 ahead at x 9.5
+	await wait_frames(2)
+	Controls.set_move(Vector2(0.0, 1.0))
+	await wait_s(1.2)
+	Controls.set_move(Vector2.ZERO)
+	await wait_s(0.5)
+	NoiseBus.noise_emitted.disconnect(_on_noise_emitted)
+	var steps: Array[float] = []
+	var creaks: Array[float] = []
+	for event: NoiseEvent in _heard:
+		if event.tag == &"footstep_wood":
+			steps.append(snappedf(event.loudness, 0.001))
+		elif event.tag == &"creak_board":
+			creaks.append(snappedf(event.loudness, 0.001))
+	check(steps.size() >= 2, tag + "walk: footsteps on the hallway's wood (%s)" % [_heard_tags()])
+	check(steps.all(func(v: float) -> bool: return is_equal_approx(v, 0.16)), tag + "walk: 0.16")
+	check_eq(creaks, [0.3] as Array[float], tag + "walk: creaky_hall_2 creaks once at 0.30")
+	var light: Array[StringName] = []
+	var on_thought: Callable = func(id: StringName, _text: String) -> void: light.append(id)
+	Game.thought_shown.connect(on_thought)
+	check(player.get_flag(Ids.PFLAG_FLASHLIGHT_ON), tag + "dark zone: the torch shines before")
+	player.warp_to(Level.get_point(&"stair_foot_point").global_position, 90.0)
+	await wait_s(1.0)
+	check(
+		not player.get_flag(Ids.PFLAG_FLASHLIGHT_ON), tag + "dark zone: the cellar kills the torch"
+	)
+	check(light.has(&"think_dark_zone"), tag + "dark zone: think_dark_zone shown")
+	player.warp_to(Level.get_point(&"patrol_kitchen_1").global_position, 0.0)
+	await wait_s(1.0)
+	Game.thought_shown.disconnect(on_thought)
+	check(player.get_flag(Ids.PFLAG_FLASHLIGHT_ON), tag + "dark zone: it relights on the way out")
+
+
+func _heard_tags() -> Array[String]:
+	var tags: Array[String] = []
+	for event: NoiseEvent in _heard:
+		tags.append("%s %.3f" % [event.tag, event.loudness])
+	return tags
 
 
 ## The title, its cover, then BEGIN as the player presses it; the run comes up in play mode.
@@ -116,8 +164,15 @@ func _title_then_begin(tag: String) -> bool:
 	if not _check_level_ready(tag):
 		return false
 	_world.check_play_mode(tag)
+	_heard.clear()
+	NoiseBus.noise_emitted.connect(_on_noise_emitted)
 	await wait_s(0.5)
+	NoiseBus.noise_emitted.disconnect(_on_noise_emitted)
 	_check_sash(tag)
+	check_eq(
+		_heard_tags(), [] as Array[String], tag + "the sash makes no noise event (brief 13 B3.5)"
+	)
+	_world.check_run_audio(tag)
 	if _first_world.is_empty():
 		_first_world = _world.snapshot()
 	else:
@@ -178,7 +233,13 @@ func _smash_bank(tag: String, player: PlayerBase, stalker: StalkerBase) -> bool:
 		if cue in S2_CUES:
 			order.append(cue)
 	check_eq(order, S2_CUES, tag + "breakout cues in order")
+	check(
+		not _cues.has(&"s1_stir"), tag + "the smash itself does not stir it (S1 ignores the bank)"
+	)
 	check_eq(_played.count(&"cellar_blow"), 2, tag + "each blow heard once")
+	check_eq(_played.count(&"wood_splinter"), 1, tag + "the second blow splits the wood once")
+	check_eq(_played.count(&"cellar_door_burst"), 1, tag + "the third blow bursts the door once")
+	check_eq(_played.count(&"padlock_skitter"), 1, tag + "the padlock skitters once")
 	check_eq(cellar_door.get_state(), Ids.DOOR_BROKEN, tag + "cellar door broken")
 	check(_world.door_in_way(cellar_door) == null, tag + "the broken cellar door is not in the way")
 	check(Game.get_flag(Ids.FLAG_STALKER_RELEASED) == true, tag + "stalker released")
@@ -214,6 +275,7 @@ func _die(tag: String, player: PlayerBase, stalker: StalkerBase) -> bool:
 	check(Game.death_cause in Ids.DEATH_CAUSES, tag + "death has a cause (%s)" % Game.death_cause)
 	_world.check_gun_agrees(tag, "dead")
 	await wait_s(Balance.DEATH_CUT_S + 0.2)
+	_world.check_live_voices(tag + "dead: ", false)
 	await _check_silence(tag + "dead: ", 3.0)
 	var death: Node = _world.screens().get_node(^"Death")
 	await _wait_until(func() -> bool: return bool(death.call(&"are_buttons_shown")), 6.0)
@@ -237,6 +299,7 @@ func _die(tag: String, player: PlayerBase, stalker: StalkerBase) -> bool:
 	_played_at.clear()
 	await wait_s(0.5)
 	_check_sash(tag + "retry: ")
+	_world.check_run_audio(tag + "retry: ")
 	_world.check_same_world(tag + "retry: ", _first_world)
 	return true
 
@@ -265,9 +328,11 @@ func _second_life(tag: String, n: int) -> bool:
 	await _shove_utility_door(tag)
 	if not await _hide_through_search(tag):
 		return false
+	await _shoot_the_stalker(tag)
 	if not await _escape(tag, n):
 		return false
 	await _check_silence(tag + "escaped: ", 1.5)
+	_world.check_live_voices(tag + "escaped: ", true)
 	var escape: Node = _world.screens().get_node(^"Escape")
 	await _wait_until(func() -> bool: return bool(escape.call(&"are_buttons_shown")), 8.0)
 	var title: Button = escape.call(&"get_title_button") as Button
@@ -352,6 +417,43 @@ func _hide_through_search(tag: String) -> bool:
 	player.exit_hiding()
 	await _wait_until(func() -> bool: return not player.is_hiding(), 5.0)
 	return Game.state == Ids.STATE_PLAYING
+
+
+## Gun meets stalker in the real house: the pistol (through Controls) hits the loose stalker 6 m down
+## the hallway; it hears the shot first, then reels (stagger 2.5 s) and flees (retreat), brief 6.6.
+func _shoot_the_stalker(tag: String) -> void:
+	var player: PlayerBase = Game.player
+	var stalker: StalkerBase = Game.stalker
+	var gun: Node3D = _world.pistol()
+	Inventory.add_item(Ids.ITEM_PISTOL)
+	Inventory.add_item(Ids.ITEM_AMMO, 2)
+	stalker.global_position = Level.get_point(&"nest_point").global_position
+	stalker.force_state(Ids.STALKER_PATROL)
+	player.warp_to(Vector3(8.5, 0.0, 3.5), -90.0)  # hallway, facing +X along it
+	await wait_frames(2)
+	await _world.tap(Ids.ACT_PISTOL)
+	await wait_s(0.6)
+	check_eq(gun.call(&"get_state"), &"ready", tag + "shot: the pistol is drawn")
+	stalker.global_position = Vector3(14.5, 0.0, 3.5)
+	stalker.force_state(Ids.STALKER_PATROL)
+	_heard.clear()
+	var hits: Array[int] = []
+	var on_hit: Callable = func(count: int) -> void: hits.append(count)
+	stalker.was_hit.connect(on_hit)
+	stalker.heard_noise.connect(_on_heard)
+	await wait_frames(1)
+	await _world.tap(Ids.ACT_FIRE)
+	stalker.heard_noise.disconnect(_on_heard)
+	check_eq(hits.size(), 1, tag + "shot: the stalker 6 m ahead is hit once")
+	var shot_heard: bool = _heard.any(func(e: NoiseEvent) -> bool: return e.tag == &"pistol_shot")
+	check(shot_heard, tag + "shot: it hears the pistol_shot noise")
+	check_eq(stalker.get_state(), Ids.STALKER_STAGGER, tag + "shot: it reels (stagger)")
+	await wait_s(2.7)
+	stalker.was_hit.disconnect(on_hit)
+	check_eq(stalker.get_state(), Ids.STALKER_RETREAT, tag + "shot: then it flees (retreat)")
+	check_eq(Game.state, Ids.STATE_PLAYING, tag + "shot: the player lives")
+	await _world.tap(Ids.ACT_PISTOL)
+	await wait_s(0.5)
 
 
 ## The finale through the interactable API, then out through the exit trigger. Pass 2 fires a shot

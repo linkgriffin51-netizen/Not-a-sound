@@ -7,6 +7,9 @@ extends Node3D
 
 signal step_taken(left: bool)
 
+## Tag of the inspect's delayed sounds (the palm on the door, the weight shift).
+const INSPECT_TAG: StringName = &"inspect"
+
 # Hooks (sound.md Appendix A, stalker / audio).
 @export var sfxp_footstep: StringName = &"stalker_step_"
 @export var sfx_creak_board: StringName = &"creak_board"
@@ -224,9 +227,16 @@ func play_at(
 	return Sfx.play(group, position, volume_db, pitch)
 
 
-## Runs `call` after `seconds` unless it is halted first (pausable).
-func later(seconds: float, call: Callable) -> void:
-	_pending.append({"left": seconds, "call": call})
+## Runs `call` after `seconds` unless it is halted first (pausable). `tag` lets cancel_later drop it.
+func later(seconds: float, call: Callable, tag: StringName = &"") -> void:
+	_pending.append({"left": seconds, "call": call, "tag": tag})
+
+
+## Drops the pending sounds of one tag (an inspect cut short must not palm a door it has left).
+func cancel_later(tag: StringName) -> void:
+	for i: int in range(_pending.size() - 1, -1, -1):
+		if StringName(_pending[i].get("tag", &"")) == tag:
+			_pending.remove_at(i)
 
 
 ## Listen sub-step and the S7 answer (sound.md 8.1): joint now, the long inhale 0.3 s in.
@@ -258,13 +268,22 @@ func play_inspect(spot: HidingSpotBase, inspect_s: float) -> void:
 		var kind: StringName = StringName(spot.kind)
 		if kind == Ids.HIDE_CLOSET:
 			later(
-				palm_delay_s, _palm.bind(spot, sfx_palm_closet, palm_closet_db, palm_closet_pitch)
+				palm_delay_s,
+				_palm.bind(spot, sfx_palm_closet, palm_closet_db, palm_closet_pitch),
+				INSPECT_TAG
 			)
 		elif kind == Ids.HIDE_LOCKER:
 			later(
-				palm_delay_s, _palm.bind(spot, sfx_palm_locker, palm_locker_db, palm_locker_pitch)
+				palm_delay_s,
+				_palm.bind(spot, sfx_palm_locker, palm_locker_db, palm_locker_pitch),
+				INSPECT_TAG
 			)
-	later(inspect_s * 0.5, step_in_place.bind(inspect_shift_db, inspect_shift_pitch))
+	later(inspect_s * 0.5, step_in_place.bind(inspect_shift_db, inspect_shift_pitch), INSPECT_TAG)
+
+
+## An inspect that ends (on time, or cut short by a shot, a noise or a kill) leaves nothing pending.
+func end_inspect() -> void:
+	cancel_later(INSPECT_TAG)
 
 
 ## Hidden kill (sound.md 7.3): snarl at T 0, the close breath out, under a bed two steps, attack at 0.8.

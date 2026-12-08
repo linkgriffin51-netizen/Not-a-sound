@@ -40,7 +40,7 @@
   There is a `pause_here` helper.
 
 ## Known gaps / unverified
-- Delayed audio items (palm, weight shift) are not cancelled if an inspect ends early.
+- (Fixed in integration: an inspect that ends early drops its pending palm and weight shift.)
 - `_has_mesh` checks for nav regions, not polygon count.
 - A lure arrival calls `burst()` directly.
 - The P1 doorway head-dip is not implemented.
