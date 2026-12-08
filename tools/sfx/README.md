@@ -1,6 +1,7 @@
 # sfx_pipeline.py - sound-effect delivery for Not a Sound
 
-Implements `docs/specs/sound.md` Appendix C as amended by Appendix E (rules E1.1-E1.6, treatments T1-T8). It needs Python 3, NumPy and `ffmpeg`/`ffprobe` with
+Implements `docs/specs/sound.md` Appendix C as amended by Appendix E (rules E1.1-E1.6, treatments T1-T8) and
+Appendix F (rules F1.1, F1.2, ring acceptance R1-R6, treatments T2b, T9-T12). It needs Python 3, NumPy and `ffmpeg`/`ffprobe` with
 libvorbis. It never generates anything and never spends credits. You generate with the ElevenLabs
 tools, then record each result here. Never edit `assets/audio/sfx_manifest.json`.
 
@@ -97,10 +98,14 @@ Loop seam (E1.2): per channel, the sample step and slope step at the seam must s
 within 3 dB; crossfades 80, 100, 120, 160 ms, first pass wins; same check after the OGG round trip.
 `seam_tries[].channels[]` stores the step, slope, both percentiles and limits.
 
-One-shots (E1.5, E1.6): trim threshold `min(-50 dBFS, raw peak - 30 dB)`; cue groups (`CUE_GROUPS` plus all
-single-hit groups) start 10 ms before the first onset with a 5 ms raised-cosine fade-in and must have
-their first onset at 0.015 s or earlier; other one-shots keep at most 2 ms of lead, faded in; every
-one-shot ends in a 20 ms raised-cosine fade-out.
+One-shots (E1.5, E1.6 as amended by F1.1): trim threshold `min(-50 dBFS, raw peak - 30 dB)`; cue groups
+(`CUE_GROUPS` plus all single-hit groups) are high-passed first, the first onset is measured on that
+signal, and the file starts exactly four envelope hops (440 samples) before the onset frame with a 5 ms
+raised-cosine fade-in; then onset count and tail, peak -3 dBFS, no second high-pass. The first onset of the
+file as written must be at 0.015 s or earlier; if not, the start moves later by (onset - 0.010 s) in whole
+hops, at most twice. Other one-shots keep at most 2 ms of lead, faded in; every one-shot ends in a 20 ms
+raised-cosine fade-out. `--params '{"cue_cut": "E1.6"}'` remakes the superseded E1.6 cut (only for the F1.2
+comparison with an earlier E1.6 result).
 
 ## Appendix E pass (rulings, staged delivery)
 
@@ -134,6 +139,26 @@ Acceptance keys (`--accept`, measured on the decoded output): `onsets`, `attacks
 `body_share_min_db`, `env_after_max` {after_s, max_db}, `dynamic_min_db`, `no_frame_below` {from, to, db},
 `ring_fade` {window_s, min_db}, `tail_m30` (E4.1), `rms_swing_min_db` (+ `rms_swing_win_s`).
 
+## Appendix F pass (`--pass last_gaps`)
+
+Same commands as the Appendix E pass; attempts carry `"pass": "last_gaps"` and `status` prints the credits
+of each pass.
+
+- F1.2 replacement rule: `process` accepts a staged cue candidate whose only failed acceptance is the first
+  onset when the game file's first onset is later than 0.015 s and the candidate is at least 0.010 s
+  earlier; its reason then reads `E1.6 not met: first onset X s`, and `status` keeps listing it.
+- Treatments: `T9` rattle assembly (`--from A B`), `T2b` rattle cut (at most three attacks), `T10` ring
+  reverse, `T11` struck ring cut, `T12` synthesised ring (`derive` without `--from`; no raw, no credits;
+  `status` lists it as "synthesised - tell the owner"). T10-T12 use 30 ms fade-in / 150 ms fade-out.
+- T8 once when only the named acceptances fail: `--params '{"t8_if_only_fail": ["ring_fade", "block_rise_max"]}'`
+  (the E4.6 form `t8_if_only_ring_fade_fails` still works).
+- New acceptance keys: `first_attack_loudest`, `env_window_drop` {ref, win, min_db, max_db},
+  `split_xcorr_max` {at_s, max}, `block_rise_max` {block_s, from_i, max_db} (R4), `whine` {band, fp_min_hz,
+  ratio, min_db} (R5, on the averaged spectrum of E1.3). R1-R6 together:
+  `{"onsets": 1, "first_onset_max_s": 0.030, "no_frame_below": {"from": 0.05, "to": 1.0, "db": -30},
+  "ring_fade": {"window_s": 0.3, "min_db": 10}, "block_rise_max": {"block_s": 0.25, "from_i": 3, "max_db": 2.0},
+  "whine": {"band": [1500, 16000], "fp_min_hz": 3000, "ratio": 1.19, "min_db": -3.0}, "duration_s": [2.0, 3.0]}`
+
 ## Re-downloading a clip later
 
 Raw files and urls expire, but the ledger holds `flow_id` and `session_id` for every attempt:
@@ -147,7 +172,7 @@ Raw files and urls expire, but the ledger holds `flow_id` and `session_id` for e
 
 - `T selftest`: unit tests on synthetic NumPy signals (trim, onset counting, second-onset cut, tail cut,
   crossfade, seam check, normalising, correlation, centroid, drone, group checks), and for every Appendix E
-  rule and treatment one signal it must pass and one it must still reject; reopen and promote.
+  and Appendix F rule and treatment one signal it must pass and one it must still reject; reopen and promote.
 - Real file, no credits: the ledger
   `/tmp/claude-0/s/197205128542/scratchpad/sfx_selftest/ledger_selftest.json` was made with
   `init --manifest <test manifest> --out-root <scratch> --raw-dir <scratch>`. Its outputs go to scratch, not to the game.

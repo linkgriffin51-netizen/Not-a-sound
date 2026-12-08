@@ -69,7 +69,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/drawer_slide_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -145,7 +145,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/drawer_yank_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -221,7 +221,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/drawer_shut_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -393,7 +393,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/cabinet_open_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -560,6 +560,105 @@
       }
      },
      "closed": "2026-12-08T10:05:38+00:00 not promoted: acceptance: first_onset_max_s 0.02"
+    },
+    {
+     "n": 3,
+     "recorded_at": "2026-12-08T18:03:28+00:00",
+     "pass": "last_gaps",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "jAEFg1AQZNRu0UxIWBQo"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/cabinet_snap_01__jAEFg1AQZNRu0UxIWBQo.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "F2 cabinet_snap_01 a+b: re-process attempt 1 jAEFg1AQZNRu0UxIWBQo under F1.1 (game file 0.07 s); F1.2"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T18:03:28+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -2.4976,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.1592,
+      "raw_duration_s": 0.8,
+      "cue_rule": "F1.1",
+      "hp_onset_s": 0.1685,
+      "cue_tries": [
+       {
+        "start_s": 0.1585,
+        "first_onset_s": 0.01
+       }
+      ],
+      "lead_removed_s": 0.1585,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0009,
+      "end_db_before_fade": -51.1981,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "F2 cabinet_snap_01 a+b: re-process attempt 1 jAEFg1AQZNRu0UxIWBQo under F1.1 (game file 0.07 s); F1.2"
+      },
+      "measure": {
+       "duration_s": 0.4814,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -25.6853,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 4671.6463,
+       "loud100_centroid_hz": 4722.8414,
+       "above_m20_run_s": 0.055,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0125
+       ],
+       "loudest_attack_s": 0.0125,
+       "env_max_s": 0.015,
+       "env_max_minus_median_db": 32.854
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.4814
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/cabinet_snap_01__a3.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/cabinet_snap_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T18:17:48+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4671.6463
+      }
+     },
+     "promoted_at": "2026-12-08T18:03:55+00:00"
     }
    ]
   },
@@ -729,7 +828,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/light_switch_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -902,7 +1001,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/bulb_flicker_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -979,7 +1078,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/bulb_burst_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1155,7 +1254,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_battery_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1332,7 +1431,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_ammo_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1501,7 +1600,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_pistol_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1578,7 +1677,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_key_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1654,7 +1753,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_crowbar_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1827,7 +1926,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/note_pickup_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1997,7 +2096,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/bank_smash_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2074,7 +2173,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/key_drop_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2243,7 +2342,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/closet_door_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2412,7 +2511,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/locker_door_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2585,7 +2684,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/under_bed_slide_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2759,7 +2858,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/peek_creak_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2932,7 +3031,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/wood_splinter_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3009,7 +3108,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_creak_slow_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3186,7 +3285,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_creak_slow_02.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3362,7 +3461,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_creak_fast_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3535,7 +3634,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_latch_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3704,7 +3803,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_slam_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3719,9 +3818,9 @@
    "id": "door_locked_rattle_01",
    "node_id": "AdXJiChTcOSDyMXdlsYQ",
    "flow_id": "N9OHm16N9aUjxZVZFEo5",
-   "status": "left_out",
-   "verdict": "reroll",
-   "reason": "acceptance: attacks 1",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
    "attempts": [
     {
      "n": 1,
@@ -4343,6 +4442,220 @@
       }
      },
      "closed": "2026-12-08T15:26:01+00:00 not promoted: acceptance: attacks 1"
+    },
+    {
+     "n": 8,
+     "recorded_at": "2026-12-08T18:03:15+00:00",
+     "pass": "last_gaps",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       6,
+       7
+      ],
+      "generation_ids": [
+       "8sKWtbB5zKNJSNoppgnJ",
+       "eOB69fMHVAm5tUVa47mt"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_locked_rattle_01__8sKWtbB5zKNJSNoppgnJ.mp3",
+     "plan": {
+      "treatment": "T9",
+      "params": {},
+      "accept": {
+       "attacks": [
+        2,
+        2
+       ],
+       "attack_times": {
+        "times": [
+         0.01,
+         0.31
+        ],
+        "tol": 0.015
+       },
+       "first_attack_max_s": 0.015,
+       "first_attack_loudest": true,
+       "first_onset_max_s": 0.015,
+       "duration_s": [
+        0.55,
+        0.8
+       ],
+       "env_window_drop": {
+        "ref": [
+         0.0,
+         0.16
+        ],
+        "win": [
+         0.29,
+         0.45
+        ],
+        "min_db": 1.0,
+        "max_db": 6.0
+       },
+       "split_xcorr_max": {
+        "at_s": 0.29,
+        "max": 0.9
+       }
+      },
+      "ruling": "F2 door_locked_rattle_01 route b: T9 from attempt 6 8sKWtbB5zKNJSNoppgnJ (A) and attempt 7 eOB69fMHVAm5tUVa47mt (B); report 'assembled from two generated takes'"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T18:03:16+00:00",
+      "kind": "oneshot",
+      "treatment": "T9",
+      "notes": [],
+      "raw_peak_dbfs": -7.53,
+      "raw_peak_b_dbfs": -9.5263,
+      "part_a": {
+       "raw_peak_dbfs": -7.53,
+       "trim_dbfs": -50.0,
+       "end_trimmed_s": 0.0185,
+       "raw_duration_s": 1.0,
+       "notes": [],
+       "attack_times_s": [
+        0.09
+       ],
+       "start_s": 0.0798
+      },
+      "part_b": {
+       "raw_peak_dbfs": -9.5263,
+       "trim_dbfs": -50.0,
+       "end_trimmed_s": 0.0,
+       "raw_duration_s": 1.0,
+       "notes": [],
+       "attack_times_s": [
+        0.0875
+       ],
+       "start_s": 0.0773
+      },
+      "tail_removed_s": 0.0472,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "T9",
+       "params": {},
+       "accept": {
+        "attacks": [
+         2,
+         2
+        ],
+        "attack_times": {
+         "times": [
+          0.01,
+          0.31
+         ],
+         "tol": 0.015
+        },
+        "first_attack_max_s": 0.015,
+        "first_attack_loudest": true,
+        "first_onset_max_s": 0.015,
+        "duration_s": [
+         0.55,
+         0.8
+        ],
+        "env_window_drop": {
+         "ref": [
+          0.0,
+          0.16
+         ],
+         "win": [
+          0.29,
+          0.45
+         ],
+         "min_db": 1.0,
+         "max_db": 6.0
+        },
+        "split_xcorr_max": {
+         "at_s": 0.29,
+         "max": 0.9
+        }
+       },
+       "ruling": "F2 door_locked_rattle_01 route b: T9 from attempt 6 8sKWtbB5zKNJSNoppgnJ (A) and attempt 7 eOB69fMHVAm5tUVa47mt (B); report 'assembled from two generated takes'"
+      },
+      "measure": {
+       "duration_s": 0.6336,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -26.3735,
+       "onsets": 2,
+       "onset_times_s": [
+        0.0,
+        0.3025
+       ],
+       "centroid_hz": 4491.2467,
+       "loud100_centroid_hz": 4517.0062,
+       "above_m20_run_s": 0.0325,
+       "attacks": 2,
+       "attack_times_s": [
+        0.01,
+        0.315
+       ],
+       "loudest_attack_s": 0.01,
+       "env_max_s": 0.0175,
+       "env_max_minus_median_db": 22.508
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.6336
+      },
+      "accept": {
+       "attacks": {
+        "value": 2,
+        "ok": true
+       },
+       "attack_times": {
+        "value": [
+         0.01,
+         0.315
+        ],
+        "ok": true
+       },
+       "first_attack_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "duration_s": {
+        "value": 0.6336,
+        "ok": true
+       },
+       "first_onset_max_s": {
+        "value": 0.0,
+        "ok": true
+       },
+       "first_attack_loudest": {
+        "value": 0.01,
+        "ok": true
+       },
+       "env_window_drop": {
+        "value": 3.0509,
+        "ok": true
+       },
+       "split_xcorr_max": {
+        "value": 0.1463,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/door_locked_rattle_01__a8.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_locked_rattle_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T18:17:48+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4491.2467,
+       "attacks": 2
+      }
+     },
+     "promoted_at": "2026-12-08T18:03:55+00:00"
     }
    ],
    "reopened": [
@@ -4357,6 +4670,18 @@
       "left_out_by_hand": null,
       "left_out_at": "2026-12-08T05:10:55+00:00"
      }
+    },
+    {
+     "at": "2026-12-08T18:03:15+00:00",
+     "ruling": "Appendix F F2 door_locked_rattle_01 (b, then c, then f)",
+     "attempts_before": 7,
+     "was": {
+      "status": "left_out",
+      "verdict": "reroll",
+      "reason": "acceptance: attacks 1",
+      "left_out_by_hand": "2026-12-08T15:26:02+00:00 Appendix E E2: attempt 3 with T2 (1 attack), attempt 1 with T2 (1 attack on the delivered file), P12 x2 with T2 (1 attack each) all fail E1.4 count 2-3; left out (section 13)",
+      "left_out_at": "2026-12-08T15:26:02+00:00"
+     }
     }
    ],
    "pass_nodes": {
@@ -4365,9 +4690,7 @@
      "flow_id": "N9OHm16N9aUjxZVZFEo5",
      "at": "2026-12-08T15:25:02+00:00"
     }
-   },
-   "left_out_by_hand": "2026-12-08T15:26:02+00:00 Appendix E E2: attempt 3 with T2 (1 attack), attempt 1 with T2 (1 attack on the delivered file), P12 x2 with T2 (1 attack each) all fail E1.4 count 2-3; left out (section 13)",
-   "left_out_at": "2026-12-08T15:26:02+00:00"
+   }
   },
   {
    "id": "padlock_rattle_01",
@@ -4435,7 +4758,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/padlock_rattle_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -4511,7 +4834,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_unlock_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -4677,6 +5000,113 @@
       }
      },
      "closed": "2026-12-08T10:05:38+00:00 not promoted: acceptance: first_onset_max_s 0.0175"
+    },
+    {
+     "n": 3,
+     "recorded_at": "2026-12-08T18:03:27+00:00",
+     "pass": "last_gaps",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "frQGTzOM1gL2RdOBHL3Z"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_shove_01__frQGTzOM1gL2RdOBHL3Z.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "onsets": 1
+      },
+      "ruling": "F2 door_shove_01 a+b: re-process attempt 1 frQGTzOM1gL2RdOBHL3Z under F1.1 (game file 0.28 s); F1.2"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T18:03:29+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 0.1174,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 1.7339,
+      "raw_duration_s": 3.0,
+      "cue_rule": "F1.1",
+      "hp_onset_s": 0.4441,
+      "cue_tries": [
+       {
+        "start_s": 0.4341,
+        "first_onset_s": 0.01
+       }
+      ],
+      "lead_removed_s": 0.4341,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0114,
+      "end_db_before_fade": -65.0089,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "onsets": 1
+       },
+       "ruling": "F2 door_shove_01 a+b: re-process attempt 1 frQGTzOM1gL2RdOBHL3Z under F1.1 (game file 0.28 s); F1.2"
+      },
+      "measure": {
+       "duration_s": 0.8206,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.6648,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 1897.9868,
+       "loud100_centroid_hz": 2072.6496,
+       "above_m20_run_s": 0.0875,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0125
+       ],
+       "loudest_attack_s": 0.0125,
+       "env_max_s": 0.0175,
+       "env_max_minus_median_db": 40.7469
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.8206
+      },
+      "accept": {
+       "onsets": {
+        "value": 1,
+        "ok": true
+       },
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/door_shove_01__a3.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_shove_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T18:17:48+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 1897.9868
+      }
+     },
+     "promoted_at": "2026-12-08T18:03:55+00:00"
     }
    ]
   },
@@ -4838,7 +5268,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/cellar_blow_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5011,7 +5441,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/cellar_door_burst_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5189,7 +5619,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/padlock_skitter_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5266,7 +5696,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_pry_start_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5343,7 +5773,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_pry_strain_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5518,7 +5948,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_break_free_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5690,7 +6120,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_break_free_02.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5862,7 +6292,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_drop_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -5939,7 +6369,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/deadbolt_turn_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -6015,7 +6445,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/front_door_drag_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -6187,7 +6617,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/escape_door_creak_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -6358,7 +6788,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/window_rattle_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T15:26:16+00:00",
+      "checked_at": "2026-12-08T18:17:48+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -6370,6 +6800,6 @@
    ]
   }
  ],
- "updated_at": "2026-12-08T15:26:16+00:00",
+ "updated_at": "2026-12-08T18:17:48+00:00",
  "flow_id": "eMg5v2WSZTf12ucJrLOI"
 }

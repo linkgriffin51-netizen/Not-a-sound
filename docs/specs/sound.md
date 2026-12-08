@@ -950,7 +950,7 @@ go last: the feet are what the player listens to all game.
 
 | Order | Cut | Saves | Fallback |
 |---|---|---|---|
-| 1 | P2 (4 clips): `ear_ring`, `tension_swell`, `player_startle`, `stalker_joint` | 84 | nothing plays (the group is missing, `Sfx` skips it); duck D2 stays |
+| 1 | P2 (4 clips): `ear_ring`, `tension_swell`, `player_startle`, `stalker_joint` | 84 | nothing plays (the group is missing, `Sfx` skips it); duck D2 stays (for `ear_ring`: superseded by Appendix F, F4) |
 | 2 | Thunder (`thunder_roll_01`) - the brief marks the thunder mask P1 | 40 | no thunder, no mask (tech 4.10) |
 | 3 | P1 variations of sounds that keep a P0 clip, not footsteps (12 clips): `door_creak_slow_02`, `board_break_free_02`, `pistol_shot_02`, `pant_winded_02`, `breath_fear_02`, `breath_fear_03`, `stalker_stir_02`, `stalker_stir_03`, `stalker_click_02`, `stalker_inhale_02`, `stalker_shriek_02`, `house_settle_02` | 302 | `pitch_random` carries the variety |
 | 4 | P1 texture (10 clips): `amb_wind_chimney`, `amb_rain_window`, `wind_boards`, `shutter_knock`, `pipes_knock`, `cellar_drip`, `tap_drip`, `metal_tick`, `house_settle_01`, `fridge_shudder` | 318 | rooms keep their bed only; raise `amb_rain` 4 dB in `utility_room` and `foyer` |
@@ -959,7 +959,7 @@ go last: the feet are what the player listens to all game.
 | never | the 90 P0 clips (2,092 credits) | - | every row of brief 6.3, six surfaces for both walkers (three carpet steps for the stalker: the first hide), both stalker breath loops, breath pressure and release, the padlock, the hand drag, both tension loops, the death drone and the beds |
 
 **`fallback_groups`** (tech 4.1 export; a group whose files are all missing -> what plays instead, one
-level deep):
+level deep) (superseded by Appendix F, F4):
 
 | Missing group | Plays instead | Level / pitch |
 |---|---|---|
@@ -1197,7 +1197,7 @@ Order of work: 1. implement E1; 2. re-process and re-check the delivered clips (
 existing attempts (E2, kinds a and b; no credits); 4. generate (kind c), P0 before P1 before P2;
 5. run the group checks over everything. **Replacement rule for the whole pass:** a new or re-processed
 file replaces a game file only if it passes every check that applies to it; until then the current game
-file stays and the clip is reported (E5.4). Where a kind-c ruling names a prompt, the coder first writes it
+file stays and the clip is reported (E5.4). (superseded by Appendix F, F1.2) Where a kind-c ruling names a prompt, the coder first writes it
 into that clip's `prompt` in the manifest, character for character; `duration_seconds`, `prompt_influence`
 and `loop` stay as they are for every clip in this appendix.
 
@@ -1272,7 +1272,8 @@ still catches: encoder padding and silence, exactly as before for every raw loud
 Re-process: E4.1.
 
 **E1.6 Cue clips start on their sound** (replaces one-shot step 1). For the cue groups listed here the file
-starts 10 ms before the clip's first onset, measured on the trimmed raw, with a 5 ms raised-cosine fade-in;
+starts 10 ms before the clip's first onset, measured on the trimmed raw, with a 5 ms raised-cosine fade-in
+(superseded by Appendix F, F1.1);
 everything earlier is discarded (by the definition of an onset it lies at least 30 dB under the clip's
 peak). Acceptance: the first onset of the delivered file is at 0.015 s or earlier. All other one-shots keep
 step 1 as written, with the E1.5 threshold. Cue groups: every single-hit group of step 2, and `bank_smash`,
@@ -1301,7 +1302,7 @@ Kinds: a = amended check, b = existing attempt with a fixed treatment (no credit
 | `stalker_step_tile_02` | c | Prompt P2, then normal steps | as `tile_01` | 3 (2.0 each) | T6; then left out |
 | `stalker_step_concrete_01` | c | Prompt P3, then normal steps | E1.1 (player concrete median est. 254 Hz); one onset; correlation below 0.9 | 3 (2.0 each) | T6; then left out, concrete keeps `_02` |
 | `stalker_step_concrete_03` | c | Prompt P4, then normal steps | as `concrete_01` | 3 (2.0 each) | T6; then left out |
-| `door_locked_rattle_01` | a + b | Attempt 3 `XdCxF5rRqtv5qmow4Pqz` with treatment T2 | E1.4 count 2 or 3; first attack at 0.015 s or earlier; start of the loudest attack at 0.35 s or earlier; duration 0.40-1.00 s | 0 new | attempt 1 `Y5ZhVoofhf0Qf5ZGp7cU` with T2 (loudest attack allowed up to 0.60 s); then c with prompt P12, 2 attempts (3.33 each), T2; then left out (section 13) |
+| `door_locked_rattle_01` | a + b | Attempt 3 `XdCxF5rRqtv5qmow4Pqz` with treatment T2 | E1.4 count 2 or 3; first attack at 0.015 s or earlier; start of the loudest attack at 0.35 s or earlier; duration 0.40-1.00 s | 0 new | attempt 1 `Y5ZhVoofhf0Qf5ZGp7cU` with T2 (loudest attack allowed up to 0.60 s); then c with prompt P12, 2 attempts (3.33 each), T2; then left out (section 13) (superseded by Appendix F, F2) |
 | `pipes_knock_01` | a + b | Assemble with treatment T3 from attempts 2 `W4422cUVtbUnfjLXVyIN` and 1 `lR6aJhMGKtkLBLyKzZIw` | E1.4 count 3, attacks at 0.000, 0.360 and 0.680 s (+/- 0.010); duration 1.30-1.80 s; the ambience rule of Appendix C (2 or more attacks) | 0 new | left out; section 13 row 4 |
 | `flashlight_stutter_01` | c then b | Prompt P6; every attempt gets treatment T4 | Appendix C: above -20 dB for less than 80 ms (unchanged); one onset; envelope maximum within the first 15 ms of the file; raw sample peak at or above -30 dBFS | 3 (1.67 each) | T4 on old attempt 1 `fheGtFYpriRSWKshbGq2`, accepted on the Appendix C rule alone |
 | `breath_fear_02` | b | Attempt 3 `vJxw9Qx0reKhtKCB7IMl` with treatment T1, then normal steps | voice rule unchanged: centroid 0.7-1.4 times the median of the nine; air ratio `10 * log10(E(8000-16000) / E(500-8000))` between -24 and -12 dB (the delivered breath clips: -23.5 to -12.7) | 0 new | T1 with -12 dB in place of -9 dB; then c with prompt P13, 2 attempts (6.67 each), no treatment; then left out, the group keeps `_01` and `_03` |
@@ -1510,7 +1511,7 @@ is a pass) and `death_drone_01` (14.84 dB). No file changes.
 | `metal_tick_01` | b | the tick is followed by 0.45 s of noise only 8-16 dB under it (raw peak -37 dBFS); the heater and the furnace would puff with every tick | treatment T5 on its raw attempt | one onset; duration 0.085-0.095 s; envelope 50 ms after its maximum at or below -12 dB | 0 new | keep the current file, report it |
 | `casing_soft_01` | c | no tap: over the whole 0.36 s the level stays within 12 dB of its maximum (raw peak -36 dBFS) | prompt P7, normal steps | one onset; envelope maximum minus envelope median of the file >= 15 dB; raw peak at or above -30 dBFS | 3 (1.67 each) | remove the file: section 13 plays `casing_hard` at -6 dB |
 | `footstep_tile_03` | c | two events: a tap at 0-20 ms, a dip of 25 dB, then a louder scrape from 0.08 to 0.42 s; one step in three on tile would sound double | prompt P8, normal steps | one onset and E1.4 count 1; correlation below 0.9 with the other tile clips | 3 (1.67 each) | remove the file: tile keeps `_01` and `_02` |
-| `ear_ring_01` | c | four bursts with gaps down to -54 dB (onsets at 0.005, 0.085, 0.58, 1.06 s), not one fading tone | prompt P9, normal steps; if only the last condition fails, apply T8 and measure again | one onset; no envelope frame below -30 dB between 0.05 and 1.00 s; the last 0.3 s at least 10 dB under the first 0.3 s (RMS) | 2 (10.0 each) | remove the file: section 13 row 1, nothing plays and duck D2 stays |
+| `ear_ring_01` | c | four bursts with gaps down to -54 dB (onsets at 0.005, 0.085, 0.58, 1.06 s), not one fading tone | prompt P9, normal steps; if only the last condition fails, apply T8 and measure again | one onset; no envelope frame below -30 dB between 0.05 and 1.00 s; the last 0.3 s at least 10 dB under the first 0.3 s (RMS) | 2 (10.0 each) | remove the file: section 13 row 1, nothing plays and duck D2 stays (superseded by Appendix F, F2) |
 
 **Examined, no ruling** (nothing measured against them): `heartbeat_01` (one thump; the bump at +0.13 s
 is 18-22 dB down in the raw as well, so nothing was lost, and the spec allows one); `casing_hard_01` (three
@@ -1539,3 +1540,260 @@ steps 14.0, door rattle 6.7, `breath_fear_02` 13.3, `tension_high_01` 80.0, brea
 failed re-checks about 14) the pass reaches about 255, under the 500 limit. Stop rules: generation in this
 pass ends when its ledger reaches 450 credits, and nothing starts with the account below 3,100. Sound
 effects model only; never a music model.
+
+---
+
+## Appendix F - rulings on the last open sounds
+
+148 of 150 clips are in the game. This appendix rules on the two that are not (`door_locked_rattle_01`,
+`ear_ring_01`), on the two cue clips whose E4.2 re-process was rejected and whose late file is still in the
+game (`door_shove_01`, `cabinet_snap_01`), and records two examinations that end without a ruling. As in
+Appendix E the figures quoted as evidence are ffmpeg measurements of the raw downloads and of the delivered
+files ("est."); **the tool's own measurement decides every acceptance**, and nothing here needs ears.
+Attempt numbers are the ledger's `n`.
+
+Routes: a = amended check; b = existing material with a fixed treatment (no credits); c = new prompt;
+d = synthesised by the tool from tones (last resort; the report must say "synthesised - tell the owner");
+f = deliberate fallback (a `fallback_groups` row, F4). Every row of F2 ends in one of two named states: **a
+delivered file** or **the fallback row of F4**. No branch ends in silence.
+
+Order of work: 1. add the two new rows of F4 to the `fallback_groups` export - no audio work, and from that
+moment neither group is silent and the strict audit has no "silent" line for them, whatever happens below;
+2. implement F1 and the treatments of F3; 3. the a and b routes of F2 (no credits); 4. generate only where
+a row sends you there; 5. `check` over everything, then the strict audit. A route that fails its acceptance
+is closed in the ledger with its measurements (`rejected` for b and d, `reroll` for c), changes no game
+file, and the next route of its row starts at once. Nothing in a row is left to choose.
+
+### F1. Amended rules
+
+Envelope, onset, attack and `E(a-b)` are those of Appendix C step 2 and of E1. One envelope hop is 110
+samples at 44.1 kHz (2.5 ms).
+
+**F1.1 Cue cut after the high-pass** (replaces, in E1.6, the words "measured on the trimmed raw" and the
+place of the cut; the list of cue groups, the 5 ms fade-in and the acceptance stay as they are). For a clip
+of a cue group the steps run in this order:
+
+1. decode and trim (E1.5);
+2. `highpass=f=30` on the whole trimmed signal;
+3. envelope and first onset of that high-passed signal;
+4. the file starts exactly four envelope hops (440 samples, 9.98 ms) before the first sample of the onset
+   frame - at sample 0 if the onset comes earlier than that - with the 5 ms raised-cosine fade-in;
+5. steps 2 and 3 of Appendix C (onset count, tail) with the E1.5 fade-out;
+6. peak-normalise to -3 dBFS. The high-pass of step 4 of Appendix C is not applied a second time.
+
+Acceptance, unchanged: the first onset of the delivered file, measured on the file as written, is at
+0.015 s or earlier. If it is later, cut the same high-passed signal again with the start moved later by
+(measured first onset - 0.010 s), rounded down to whole hops, and measure again; at most two such
+corrections, then the attempt fails.
+
+Why the old rule misjudges: E1.6 placed the cut on the un-filtered signal and judged the file after the
+high-pass, so the two measurements were made on different signals, and on envelope frames one sample apart
+(the 441 samples of "10 ms" are not a whole number of hops). `door_shove_01` (est., 5 ms frames every
+2.5 ms, dB re peak): un-filtered, the frames from 0.435 to 0.445 s read -30.4, -29.1, -30.5, -27.0, -16.5;
+the high-pass raises the sample peak by 0.96 dB and takes the rumble out of the lead, the same frames then
+read -32.1, -30.8, -33.0, -28.3, -19.2, and the first frame above -30 dB comes 5 to 7.5 ms later. The cut
+was placed 10 ms before a crossing that the delivered file does not have. `cabinet_snap_01`: for 17 ms
+before the snap a precursor sits at -30.3 to -32.7 dB, within 0.3 dB of the threshold; it counted as the
+onset on one frame grid and not on the other. Under the replacement rule both rejections kept the old
+files in the game: 0.28 s late in place of 0.0175 s, and 0.07 s in place of 0.020 s. What the rule still
+catches: any lead-in before the sound - the limit is still 0.015 s, on the delivered file. Because the cut
+is now a whole number of hops before the measured frame, the frames of the delivered file are the frames
+that were measured, and the onset lands at 0.010 s. Used for `door_shove_01` and `cabinet_snap_01` now and
+for every cue clip processed from here on; cue clips already delivered with a first onset at 0.015 s or
+earlier are not re-processed. Treatments T9, T2b, T10 and T11 use the same order: high-pass, measure, cut a
+whole number of hops before the frame, no second high-pass.
+
+**F1.2 Replacement rule** (replaces the replacement rule at the top of Appendix E; this is the rule in
+full). A new or re-processed file replaces a game file only if it passes every check that applies to it;
+until then the current game file stays and the clip is reported (E5.4). One exception: for a clip of a cue
+group whose game file has its first onset later than 0.015 s, a candidate that passes every other check
+that applies to it, and whose first onset is at least 0.010 s earlier than the game file's, replaces the
+game file although it misses 0.015 s. The clip is then reported as "E1.6 not met: first onset X s" and
+stays on the report until a file passes. Why the old rule misjudges: it compared a candidate with the limit
+only, never with the file it would replace, so a candidate 2.5 ms over the limit lost to a file 265 ms over
+it. What it still catches: a candidate that is no better, or that fails anything else. The limit is not
+moved and the miss stays on the report.
+
+### F2. The rulings
+
+| Clip | Routes in order | Exact instruction | Acceptance (tool's measurement, on the delivered file) | Attempts allowed | Final state if all fail |
+|---|---|---|---|---|---|
+| `door_locked_rattle_01` | b, then c, then f | b: treatment T9, assembled from attempt 6 `8sKWtbB5zKNJSNoppgnJ` and attempt 7 `eOB69fMHVAm5tUVa47mt`. If T9 is rejected - c: write prompt P16 into the manifest and set `duration_seconds` to 1.5 (`prompt_influence` stays 0.5); every attempt gets treatment T2b | b: E1.4 count 2, attacks at 0.010 and 0.310 s (+/- 0.015); the first attack is at 0.015 s or earlier and is the loudest; first onset at 0.015 s or earlier; duration 0.55-0.80 s; the envelope maximum between 0.290 and 0.450 s is 1.0 to 6.0 dB under the envelope maximum between 0 and 0.160 s; the correlation between the samples before 0.290 s and the samples from 0.290 s on is below 0.9 (the tool's normalised cross-correlation maximum, as for variations). c: E1.4 count 2 or 3; first attack and first onset at 0.015 s or earlier; start of the loudest attack at 0.35 s or earlier; duration 0.40-1.00 s; raw sample peak at or above -30 dBFS | b: 0 new. c: 2 (5.0 each) | f: the F4 row plays (`door_latch`, +8 dB, pitch 0.85); the clip stays `left_out` and is reported "fallback by ruling F2" |
+| `ear_ring_01` | b, b, c, d, then f | b: treatment T10 on attempt 3 `o4DJohpv72N5AZBfpKqR`. If rejected - b: T10 on attempt 2 `jBIMhSHJoUP5znvo3Cvl`. If rejected - c: write prompt P15 into the manifest (`duration_seconds` 3.0 and `prompt_influence` 0.5 stay); every attempt gets treatment T11. If both fail - d: treatment T12, reported "synthesised - tell the owner" | every route: R1 to R6 of F3. c also: raw sample peak at or above -30 dBFS | b: 0 new. c: 2 (10.0 each). d: 0 new | f: the F4 row plays (`breath_pressure`, -6 dB, pitch 1.5), duck D2 unchanged; the clip stays `left_out` and is reported "fallback by ruling F2" |
+| `door_shove_01` | a + b | re-process attempt 1 `frQGTzOM1gL2RdOBHL3Z` under F1.1; everything else as the normal steps for a single-hit cue clip | first onset at 0.015 s or earlier (est. 0.010); exactly one onset; every check the clip passed before | 0 new | a delivered file in every case. F1.2: of the F1.1 result and the E1.6 result (ledger attempt 2, first onset 0.0175 s; made again if its staged file is gone) the one with the earlier first onset replaces the game file, reported "E1.6 not met: first onset X s". If neither passes its other checks the current file (0.28 s) stays and is reported |
+| `cabinet_snap_01` | a + b | re-process attempt 1 `jAEFg1AQZNRu0UxIWBQo` under F1.1; everything else as the normal steps for a cue clip | first onset at 0.015 s or earlier (est. 0.010); every check the clip passed before | 0 new | a delivered file in every case. F1.2 as for `door_shove_01` (E1.6 result: ledger attempt 2, 0.020 s; current file: 0.07 s) |
+| `tension_high_01` | none | no action (F5) | - | 0 | the delivered loop stays |
+| `door_creak_slow_01`, `stalker_hiss_01`, `stalker_step_concrete_02`, `pickup_key_01` | none | no action (F5) | - | 0 | the delivered files stay |
+
+Why each holds up on headphones:
+
+- `door_locked_rattle_01`: every sound in it is a generated clack of this very prompt; the gesture (a double
+  clack 70 ms apart, the second 3 dB down) is copied from the model's own attempt 3; the second try is
+  neither a copy nor a pitched copy of the first (opposite re-tuning, other spacing, other balance); and
+  the tap is answered by the loudest clack within 20 ms.
+- `ear_ring_01`: a steady whine has no direction in time. Played backwards it is the same whine and only
+  its level curve turns round, so the model's 2 s swell becomes the fade the prompt asked for: at level
+  within 0.2 s, held for a second, 8 dB down at 1.6 s, gone by 2.5 s - the release time of duck D2.
+- `door_shove_01`, `cabinet_snap_01`: the same takes that are in the game now, minus a lead that lies 30 dB
+  or more under the hit. The bang moves 0.27 s (the snap 0.06 s) earlier: onto the door's movement and
+  onto the creak layered with it (4.1), which is what makes a shove a location tell.
+
+### F3. Treatments and prompts
+
+**T9 rattle assembly** (`door_locked_rattle_01`, route b). Parts: `A` = attempt 6 `8sKWtbB5zKNJSNoppgnJ`,
+`B` = attempt 7 `eOB69fMHVAm5tUVa47mt`. Each is decoded to mono, trimmed (E1.5), high-passed at 30 Hz,
+started four envelope hops (440 samples) before the frame of its first attack (E1.4, measured on that
+high-passed signal; at sample 0 if earlier), cut to a total length of 0.300 s with a 5 ms raised-cosine
+fade-in and an 80 ms raised-cosine fade-out, and peak-normalised to 0 dBFS. `A2` = `A` resampled to play
+at 1.05 speed (5 % higher and shorter); `B2` = `B` resampled to play at 0.95 speed (5 % lower and longer);
+resampling as in T3. Mix
+
+`y(t) = A(t) + 0.708 * B(t - 0.070) + 0.708 * A2(t - 0.300) + 0.501 * B2(t - 0.365)`
+
+then step 3 and peak-normalisation to -3 dBFS (no second high-pass). The report lists the clip as
+"assembled from two generated takes". What it is: two tries of the handle, each a double clack (the handle
+against its stop, then the latch against the strike plate), the second try 3 dB down, a little quicker
+(65 ms) and with its two elements re-tuned in opposite directions. E1.4 counts each double as one attack
+(its second clack starts inside the 120 ms of rule iii), so the count is 2 and E1.4 stays as written.
+
+Where the numbers come from (est.): the model made this double itself once, in attempt 3 - two clacks at
+0.510 and 0.579 s, the second 3 dB under the first, behind 0.2 s of fumbling that would put the loud part
+0.2 s after the tap. `A` and `B` are each one clean clack: 5 ms RMS maximum 11 dB under the sample peak,
+19 to 20 dB down 75 ms after the maximum, raw peaks -7.5 and -9.5 dBFS (the two loudest of the five
+attempts); with their levels matched, their energy in six bands from 30 Hz to 16 kHz agrees within 3.5 dB:
+the same hardware struck twice. A dry run of the mix with these parts gives attacks at 0.010 and 0.3125 s,
+the second try 3 dB under the first, the floor before it at -50 dB, and an end near 0.65 s.
+
+**T2b rattle cut, at most three attacks** (`door_locked_rattle_01`, route c only). On the trimmed,
+high-passed raw: attacks (E1.4) at `a1 < a2 < ...`. Kept: the attacks that start within 0.58 s of `a1`, at
+most the first three. Start four envelope hops before the frame of `a1` with a 5 ms raised-cosine fade-in.
+End 0.42 s after the start of the last kept attack - or 10 ms before the start of the next attack that is
+not kept, or at the end of the raw, whichever comes first - with an 80 ms raised-cosine fade-out.
+Peak-normalise to -3 dBFS.
+
+**T10 ring reverse** (`ear_ring_01`, route b). Decode the attempt to mono; trim (E1.5); reverse the order
+of the samples; high-pass at 30 Hz; `k` = the first envelope frame of that signal at -18 dB or more; start
+four envelope hops before frame `k` (at sample 0 if earlier) with a 30 ms raised-cosine fade-in; step 3;
+a 150 ms raised-cosine fade-out in place of the 20 ms one; peak-normalise to -3 dBFS. No T8: the take's
+own curve is the fade. The report lists the clip as "generated take, reversed in time". Evidence (est.,
+attempt 3, forward): a band of noise 1 kHz wide around 10.3 kHz that rises from -54 dB at 0.4 s to a
+plateau of -11 dB from 2.0 to 2.75 s, with no 5 ms frame of the plateau below -21 dB; attempt 2 is the
+same shape. Both failed E4.6 for the right reason - they are swells - and nothing but their direction is
+wrong. Reversed and cut (est., attempt 3): lowest frame between 0.05 and 1.00 s about -24 dB; 0.25 s
+blocks -14.6, -11.0, -11.0, -11.7, -13.9, -15.0, -19.5, then about -28, -36, -46; out-of-band energy 12 dB
+under the whine; length about 2.5 s.
+
+**Ring acceptance R1-R6** (every route of `ear_ring_01`; replaces the three conditions of its E4.6 row -
+R2 and R3 are those conditions unchanged, R1 is stricter, R4 to R6 are added, nothing is relaxed):
+
+- R1 exactly one onset, at 0.030 s or earlier;
+- R2 no envelope frame below -30 dB between 0.05 and 1.00 s;
+- R3 the last 0.3 s at least 10 dB under the first 0.3 s (RMS);
+- R4 it fades and never swells: `r[i]` = RMS in dB of the i-th consecutive 0.25 s block (i from 0; an
+  incomplete last block is ignored); `r[i] <= r[i-1] + 2.0 dB` for every i >= 3;
+- R5 it is a whine: on the averaged magnitude spectrum of E1.3 (8192-point Hann frames, 50 % overlap),
+  `f_p` = the frequency of the largest bin between 1500 and 16000 Hz; `f_p >= 3000 Hz` and
+  `10 * log10(E(f_p / 1.19 - f_p * 1.19) / E(100-16000)) >= -3.0 dB`;
+- R6 duration 2.00-3.00 s.
+
+**T11 struck ring cut** (`ear_ring_01`, route c only). Decode to mono; trim (E1.5); high-pass at 30 Hz;
+start 40 ms after the first sample of the first onset frame (the strike itself is left out) with a 30 ms
+raised-cosine fade-in; if more than 2.60 s is left, cut at 2.60 s; step 3; a 150 ms raised-cosine fade-out
+in place of the 20 ms one; peak-normalise to -3 dBFS. If R3 or R4 are the only conditions that fail, apply
+T8 once and measure again.
+
+**T12 synthesised ring** (`ear_ring_01`, route d only; the one sound in this game that a plain decaying
+tone can honestly be). 44.1 kHz, mono, 2.500 s:
+
+`s(t) = sin(2 * pi * 6180 * t) + 0.25 * sin(2 * pi * 6040 * t) + 0.25 * sin(2 * pi * 6330 * t)`
+
+multiplied by a gain that is 0 dB up to 0.40 s and falls linearly in dB to -40 dB at 2.50 s; then a 30 ms
+raised-cosine fade-in and a 150 ms raised-cosine fade-out; peak-normalised to -3 dBFS; 16-bit WAV at the
+manifest path. It meets R1 to R6 by construction (R2: about -19 dB at 1.00 s). The ledger records it as an
+attempt without a generation id and the report lists the clip as **"synthesised - tell the owner"**.
+
+Prompts. Used only if the F2 row sends you there. What the ledger adds to the wording rules of E3: a count
+with a plural noun returns one hit ("two quick loud metal clacks" twice, "three dull metallic clunks"
+three times); what returned separate hits was an object loose in its frame and a verb that repeats -
+`window_rattle_01` ("rattled in its frame ... dull wood knocks": three knocks 135 and 195 ms apart in a
+1.0 s clip) and `shutter_knock_01` ("knocking twice against a wall": two knocks 0.33 s apart). A sound
+described as "fading" comes back as a level ramp in either direction (P9 swelled twice); a struck object
+can only decay.
+
+P15 `ear_ring_01` - a struck source instead of a "fading" one; no "ear", no "tinnitus" (beeps), no
+"continuous ... fading out" (swells); no size word ("small" is one of E3's level words):
+
+```
+Steel tuning fork struck once, one thin pure high-pitched ringing tone, long slow decay, close-mic, dry
+```
+
+P16 `door_locked_rattle_01` - built like the window prompt: the door loose in its frame, a verb that
+repeats, no count before a plural noun; 1.5 s instead of 1.0 s because no rattle attempt began before
+0.19 s and none had room for a second shake:
+
+```
+Locked wooden door pulled hard and rattled in its frame, metal latch knocking twice against the strike plate, close-mic, dry
+```
+
+### F4. `fallback_groups` in full
+
+The export of the audio backend holds these rows (the table of section 13 plus two; tech.md 4.1 carries a
+copy of the table, which gains the same two rows - an ask to the Technical Director of the B2.13 kind).
+The two new rows are standing rows like the other eight: `Sfx` uses a row only while every file of the
+group is missing, so a delivered file silences its row again. The noise event of a fallback keeps the
+loudness of the missing group (0.30 for the rattle).
+
+| Missing group | Plays instead | Level / pitch |
+|---|---|---|
+| `pickup_ammo`, `pickup_pistol` | `pickup_battery` | 0 dB |
+| `casing_soft` | `casing_hard` | -6 dB |
+| `stalker_attack`, `stalker_retreat` | `stalker_shriek` | 0 dB |
+| `ui_note_close` | `note_pickup` | 0 dB |
+| `wood_splinter` (a closet torn open, the second cellar blow, a door burst in a chase) | `door_shove` | -3 dB |
+| `board_drop` | `drawer_shut` | pitch 0.7 |
+| `door_locked_rattle` (new) | `door_latch` | +8 dB, pitch 0.85 |
+| `ear_ring` (new) | `breath_pressure` | -6 dB, pitch 1.5 |
+
+- `door_locked_rattle` -> `door_latch`: the handle of these very doors turned against a lock - one hard
+  latch clack. +8 dB puts it at the -8 dB of the 0.30 row (`door_latch` is a -16 dB clip); pitch 0.85
+  makes it the heavier turn of a handle that does not give; the back door (caller pitch 0.8) lands at 0.68.
+  Never `padlock_rattle`, although it shares the brief's row: every rattle of 0.30 can earn an S1 stir, and
+  the stir plays `padlock_rattle` from the cellar door 0.35 s later (8.2) - the same recording twice within
+  half a second is heard as an echo.
+- `ear_ring` -> `breath_pressure`: the only other inner-ear sound in the game, on the same bus (`Body`,
+  2D) and at the same clip level (-14 dB). At pitch 1.5 it lasts 1.9 s and ends inside the 2.9 s of duck
+  D2. It can not collide with its own use: the pistol is holstered in every hiding spot (4.7), and breath
+  is only held there. This row replaces "nothing plays" of the cut order for `ear_ring` only; the other
+  three P2 groups have their files and keep their line.
+
+### F5. Examined, no ruling
+
+**`tension_high_01`, delivered 4 dB under the loop level target: no action.** RMS is the wrong yardstick
+for a signal whose energy sits where the ear is most sensitive. ffmpeg `ebur128`, integrated: -19.0 LUFS
+for `tension_high_01` (RMS -24.3 dBFS, peaks at the -6 dBFS limit), against -23.5 LUFS for `tension_low_01`
+(RMS -20.0) and -19.9 to -21.1 LUFS for the four loops that sit on the -20 dBFS target (both room tones,
+fridge, furnace). At the chase targets of section 10 (L2 -5 dB, L1 -14 dB) the grind lands at -24.0 LUFS,
+13.5 LU over the drone under it: the game's use does not suffer, and raising it would need a limiter on
+its peaks. E5.3 stands; `layer_targets` stays the owner's tunable.
+
+**The four clips the tool left out of E4.1 (`door_creak_slow_01`, `stalker_hiss_01`,
+`stalker_step_concrete_02`, `pickup_key_01`): no action.** The lists differed because I summed the two
+channels at 0.5 each and the tool's decode sums them at 0.707, so its raw peaks read 3.0 dB higher than
+mine: -19.7, -19.3, -18.0 and -17.6 dBFS. E4.1 said the tool's measurement decides, and it was right to:
+for a raw peak of -20 dBFS or louder E1.5 gives -50 dBFS, the old threshold, so a re-process would change
+nothing but the end fade, which these files have. Measured on the delivered files (est.): the last frame
+before the fade-out lies 38, 34, 41 and 37 dB under the peak (limit of E4.1: 30), and the first onsets
+are at 0.000, 0.0375, 0.000 and 0.000 s (`stalker_hiss_01` is not a cue clip).
+
+**For the owner's ears** (on the phone, in Xogot; nothing here blocks the build): the locked door reads as
+two tries of one handle, not as someone knocking; the ring after a shot is a thin whine near 10 kHz that
+fades as the house comes back - if it is too high to be heard on the phone speaker, say so: a slower copy
+of the same take is one more tool step and costs nothing.
+
+### F6. Credits
+
+Expected spend: **0 credits**. Every row starts with a route that costs nothing and is expected to pass.
+If every c branch is taken: `door_locked_rattle_01` 2 x 5.0 = 10.0 and `ear_ring_01` 2 x 10.0 = 20.0,
+together **30.0** at most, a tenth of the 300 credits this pass may spend. Stop rules: generation in this
+pass ends when it has spent 300 credits, and nothing starts with the account below 3,100 (about 6,079
+remain). Sound effects model only (`eleven_text_to_sound_v3`); never a music model.
