@@ -1538,3 +1538,111 @@ Every other id in this document is the brief's and is used exactly as written th
 14. **UI (B6).** Brief v1.1 touch layout; ammo text left of FIRE; stamina arc inside the SPRINT ring; HOLD
     BREATH pulse only from the S3 prompt to the end of that inspection; vertical anchoring for taller
     screens; hiding overlays replace the spot's own front; two bottom text lines lifted above y 1000.
+
+---
+
+# First review of the joined game - rulings
+
+Written after the first review of the joined game (`docs/reviews/qa1_art.md`, findings ART-01 to ART-18).
+Everything above stays as the record of what was first asked. **Where a ruling below differs from the text
+above, the ruling wins.** Each one names the lines it replaces and the finding that explains why.
+
+## R1. Player glow and test T1 (replaces the "Player glow" row and the T1 row of B2.4; ART-01, ART-02)
+
+The first values (energy 0.12, range 3.2 m, attenuation 1.5, halved in hiding spots) could not meet T1:
+everything past 1 m fell under the smallest step the renderer keeps.
+
+| Item | Value |
+|---|---|
+| Player glow * | OmniLight on the camera: colour #5A6A82, **energy 0.6, range 5.0 m, attenuation 0.5**, no shadow, no specular. Always on. **Not halved inside hiding spots** (`glow_hiding_factor` 1.0): the mask restricts the view, the eyes do not close |
+| Brightness slider | 0.5-2.0. Multiplies ambient energy, player glow energy and title glow energy, and nothing else |
+| Title glow | Unchanged: 0.5, range 4.5, attenuation 1.5 |
+
+| Test | Must be true at brightness 1.0 |
+|---|---|
+| T1 Upstairs, torch off, unlit room | A plaster wall facing the camera has a mean luma (of 255) of 24-40 at 1 m, 14-26 at 2.5 m, 2 or less at 5 m and beyond. Door frames and pale furniture are readable out to 2.5 m; dark wood and dark cloth show as black shapes against the walls. A wall the player leans on (0.3 m) stays under luma 55. In the renderer's frames `02_start_torch_off` and `16_dark_room_torch_off` between 45 % and 92 % of the pixels are under 5 % luma |
+
+The earlier cap "a plaster wall 1 m away is no brighter than about #14171C" is withdrawn (the new figure is
+about #20242A). "At 4 m and beyond the screen is black" becomes 5 m.
+
+## R2. Test T3 (replaces the last clause of the T3 row of B2.4)
+
+"At 18 m nothing shows" is withdrawn: no sight line in the house is longer than 14 m. T3 is: the hot spot on
+plaster at 3 m is cream-white and not clipped; a door at 12 m is clearly lit.
+
+## R3. Internal resolution on taller screens (replaces "an iPad's taller canvas, 1920 x 1440, gives 640 x 480" in B2.1 row 1)
+
+The 3D world is always 360 rows. On a 1920 x 1440 screen that is 480 x 360, four device pixels to one. Accepted
+as built (frame 38).
+
+## R4. Hiding masks are true black (replaces "Ink" in the B6.6 table rows for `ui_slats_closet`, `ui_slats_locker`, `ui_underbed`; ART-03)
+
+Every texel of the three masks that is not fully clear is **#000000**. The two faint board lines of
+`ui_underbed` are #0A0C10. Ink (#050608) is lighter than the world's own black and made the mask glow.
+
+## R5. The stalker's head, seam and pale parts (replaces the `Head` and `Seam` rows of B3.2, "the head is an 8 x 5 sphere, scaled. About 420 triangles", the `stalker_skin_pale` row of B1 "x1.8", and "Stalker under 450" in the budgets; ART-04, ART-05, ART-07)
+
+| Item | Value |
+|---|---|
+| Head | Two domes on the `Head` pivot, each a hemisphere of radius 0.085 and dome height **0.105**, stretched 1.647 vertically: 0.17 wide, 0.28 high, 0.21 deep. Front dome (`stalker_face`) 10 segments x 5 rings; back dome (`stalker_skin`) 10 x 3. Ring counts are odd so that one ring lies on the join |
+| Seam | A pivot at the head's centre whose width scale the animation sets, holding two `flat_ink` boxes 0.004 x 0.072 x 0.012 that lie along the face's centre ridge: upper at (0, 0.0344, -0.0950) tilted +11.4 degrees about X, lower at (0, -0.0344, -0.0950) tilted -11.4. They stand 3 mm proud of the face. The seam is 0.14 long, centred on the face. Width 0.004 at rest, 0.03 in `run`, 0.05 in `attack_grab` and `tear_open`; the change is a snap |
+| `stalker_skin_pale` | The `stalker_face` texture with tint (0.63, 0.63, 0.63): dirty bone, about #7A766B in full light. Lit, never unshaded |
+| Budget | Stalker under **560** triangles |
+
+How it reads in the dark, with no glow of its own: the bone face, the pale hands, shins and feet, and a
+black body against walls the player glow now reaches. T5 stands as written.
+
+## R6. Where the face points (adds to the "Head" row of B3.3; replaces "head fixed on the player" in the `run` row; ART-06)
+
+The head no longer inherits the trunk's pitch. Each step the face's forward axis, measured in the world,
+points: in `run` and `attack_grab` straight at the player's camera, within 8 degrees; in `tear_open` and
+`inspect_bend` straight at the hidden camera of the spot; in `listen`, `breakout_stand`, `inspect_stand`
+and `shove_door` level; in `stand`, `walk`, `walk_alert`, `prowl` and `nest_paw` 10 degrees below level;
+in `flee`, `stagger`, `cower` and `sleep_curl` as keyed. The neck bends back at most 70 degrees from the
+chest line. Yaw ticking is unchanged.
+
+## R7. The grab and the death picture (replaces the `attack_grab` row of B3.3; ART-08, ART-09)
+
+For a standing victim 1.0 m in front of the root. Six keys of 0.1 s.
+
+| Time | Picture |
+|---|---|
+| 0.0 s | Seam snaps to 5 cm; the face locks on the camera |
+| 0.0-0.2 s | Trunk 15 degrees forward; arms reach straight at the victim at chest height |
+| 0.2-0.3 s | Trunk 22 degrees; elbows fold, forearms swing up |
+| 0.3-0.6 s | Trunk 30 degrees. Held: upper arms 34 degrees forward of straight down, elbows bent 131 degrees; both forearms upright 0.30-0.35 m in front of the lens and 0.21 m either side of it, palms at lens height, fingers up and splayed. Front of the face 0.35-0.45 m from the lens (the earlier 0.3 m is withdrawn) |
+| 0.6 s | Death; the pose holds |
+| 0.6-0.9 s | The camera is wrenched onto the centre of the visual head (the animated `Head` pivot, not a fixed marker) |
+| 0.9-1.5 s | Face centred, 45-60 % of the screen height, seam a black gap down its middle, a forearm and hand standing in each outer quarter. Then black |
+
+## R8. HUD under pause, options and notes (adds to the Pause and Options rows of B6.4 and to B6.5)
+
+While the game is `paused` or `reading`, no HUD element is drawn: status, objective, prompt, reticle, ammo,
+thought line, tutorial pill, stamina arc, breath ring. The hiding mask and the vignette stay (ART-10).
+
+## R9. Window boards (replaces "3-6 cm gaps between" in A3)
+
+Three or four planks of 0.15 spread evenly over the window's height; gaps up to 0.20 m. Accepted as built.
+
+## R10. Dust in the beam (replaces the "Dust in the beam" row of B4; ART-11)
+
+Twelve specks of 0.008 m, 25 % strength, born 1.0-3.0 m ahead of the lens and no further from the beam's
+axis than 0.30 of their depth; shown only while the torch gives light.
+
+## R11. Pistol rest pose and ammo text (replaces the "Rest pose" row of B5.1 and the position in the "Ammo" row of B6.2; ART-13, ART-14; after the first play-test, both together)
+
+Pistol: muzzle at (0.07, -0.06, 0.28), toed in 10 degrees, rolled 4 degrees inward, level. On screen the
+muzzle is about 60 % across and 66 % down and the fist shows from 86 % down. Ammo text: centred on
+(1400, 700), above the FIRE ring.
+
+## R12. Key icons (replaces "Key with a ribbon loop; key with a square tag" in B6.7; ART-15)
+
+`ui_icon_key_study`: open ring bow with a ribbon of two strokes 4 px wide, 20 px long.
+`ui_icon_key_front_door`: solid square bow 22 x 22 px with no hole, two teeth. Told apart by shape alone.
+
+## R13. Withdrawn and deferred
+
+The dazzle after a shot (B5.3, P2) is withdrawn. Not needed before the first play-test, then in this
+order: V2 scratch decals; skirting and door-face trims; the stalker's doorway head dip; deco; porch roof,
+posts and steps; kitchen tile band, window reveals, rain streaks on `window_utility` (ART-16).
+`wall_brick`: no fleck brighter than #8C8578 or larger than 2 x 2 texels (ART-17).
