@@ -3014,3 +3014,183 @@ base class changed, and no file moved between packages.
 
 The open points of section 11 are ruled on in brief.md section 13 (all accepted as implemented; the
 missing texts are given there).
+
+---
+
+# First review of the joined game - rulings
+
+Written after the first review of the joined game (`docs/reviews/qa1_tech.md`, findings TEC-01 to TEC-11).
+Everything above stays as the record of what was first asked. **Where a ruling below differs from the text
+above, the ruling wins.** Each one names the lines it replaces. T1 to T6 describe the game as it was built
+(the spec was stale); T7 to T13 are new rulings and name the finding that explains them.
+
+## T1. Scene and resource file formats (replaces "hand-written `format=3`, or saved by a headless builder scene" in ground rule 4 of section 0)
+
+Every hand-written `.tscn` and `.tres` is `format=3`: 188 of the 189 files. `scenes/level/house.tscn` is
+the one file the engine wrote, and Godot 4.4 gave it `format=4` because it stores its 168 merged mesh
+arrays as bytes. That header is correct and stays. Rules:
+
+- A file the engine saved keeps the header the engine wrote. Nobody changes it by hand.
+- `house.tscn` is changed only in the scene editor (Xogot or Godot), never as text. A save from the editor
+  is fine: the engine rewrites the file and keeps its ids.
+- The builder (`scenes/tools/build_house.tscn`) is not run again.
+- The project needs Godot 4.4 or later (`config/features`, the `.uid` files, format 4). Godot 4.3 and
+  later read format 4.
+
+## T2. File tree (adds to section 2; nothing is removed)
+
+Files that exist beyond the tree, all inside their package's folders:
+
+| Package | Files |
+|---|---|
+| foundation (tests) | `scripts/test/test_integration_world.gd`; `scripts/test/selftest/selftest_clean.gd`, `selftest_error_in_run.gd`, `selftest_error_in_helper.gd`, `selftest_error_in_game_code.gd` with their scenes in `scenes/test/selftest/` |
+| look | `scripts/tools/texture_painter.gd`, `texture_recipes_surfaces.gd`, `texture_recipes_props.gd`, `texture_recipes_ui.gd` |
+| audio_runtime | `scripts/test/test_audio_runtime_spec.gd` |
+| gun | `scripts/test/test_gun_player.gd` |
+| stalker | `scripts/test/test_stalker_cases.gd` |
+| level | `scripts/tools/house_builder.gd`, `scripts/tools/house_layout_items.gd`, `scripts/test/test_level_spec.gd` |
+| ui | `scripts/test/test_ui_screens.gd` |
+| tests and tools | `scripts/test/playthrough_bot.gd`, `test_playthrough_route.gd`, `test_playthrough_checks.gd`, `test_playthrough_body.gd`, `test_playthrough_encounters*.gd`; `scenes/test/test_playthrough_route.tscn`, `test_playthrough_encounters.tscn`; `tools/run_tests.sh`; `tools/render/` (frame renderers and their README); `tools/sfx/` (the sound pipeline) |
+
+`tools/` and `docs/` each hold a `.gdignore`: the engine does not import them.
+
+## T3. `Sfx`, `LookSettings`, `Main`, `Controls`, `Level` as built (adds to 3.3, 3.5, 3.7, 3.10, 3.12)
+
+- `Sfx.get_groups()` clashes with the engine's `Node.get_groups()`. It keeps its name; a normal call
+  returns the group names in no fixed order, `Sfx.call(&"get_groups")` returns them sorted.
+- `Sfx.set_backend(backend)` exists so a test can swap the backend. Game code never calls it.
+- `Sfx.set_volume(handle, v)` sets the voice's whole level (clip level plus offset), not an offset on top.
+- `LookSettings.load_or_default()` and `Main._last_globals` exist for tests that cannot read shader globals
+  back in a headless run.
+- Switching `Controls.enabled` off cancels every held action except `pause` and zeroes move and look.
+- `Level.can_stalker_reach()` returns true for an empty or unknown room id.
+- The surface shaders' texture uniform is named `albedo_texture`, and every surface shader holds a
+  `discard` for its alpha cut.
+
+## T4. `TestCase` and the test run (replaces `func run() -> void` and the paragraph "In `_ready`, headless: ..." of 3.11, and the per-suite command list as the way to run everything)
+
+- `func run() -> bool`: every override ends with `return true`. A run that stops early on a script error
+  returns false and the harness reports `TEST FAIL: run() did not reach its end`.
+- Order at the end of a headless run: free every child of the test scene, wait two frames, read this run's
+  engine log (`user://logs/godot.log`, or the path given with `--log-file`) and fail on every line that
+  holds `SCRIPT ERROR`, `ERROR:`, `Parse Error` or `SHADER ERROR`, then print `TEST PASS: <test_name>
+  (<n> checks)` or one `TEST FAIL: <label>` line per failure, then quit with 0 or 1. A log that cannot be
+  read is itself a failure. (The earlier text printed first and freed afterwards, and did not read the log.)
+- Four self-test scenes in `scenes/test/selftest/` prove the harness: one clean run, and an error in
+  `run()`, in a helper script and in game code, each of which must fail.
+- `tools/run_tests.sh <out_dir> [name]` is the one command for the whole run: the import, eleven test
+  scenes (foundation, look, audio_runtime, interactables, player, gun, stalker, level, ui, integration,
+  playthrough_route) and the four self-tests, 16 steps, each under `flock` and `timeout` with
+  `--fixed-fps 60`. It takes about two minutes on a desktop and needs Godot 4.4, `flock` and `timeout`.
+- No file under `scripts/test/` grows past 900 lines; a file that would is split into a second script of
+  check functions that take the `TestCase` (as `test_ui.gd` and `test_ui_screens.gd` are). gdlint's limit
+  is 1000. (TEC-07)
+
+## T5. `fallback_groups` default (replaces the paragraph "`fallback_groups` default ..." of 4.1; the last two rows are new since section 13, from sound.md F4)
+
+Ten rows, one level deep:
+
+| Group that may be cut | Plays instead | Level | Pitch |
+|---|---|---|---|
+| `pickup_ammo` | `pickup_battery` | 0 dB | 1.0 |
+| `pickup_pistol` | `pickup_battery` | 0 dB | 1.0 |
+| `casing_soft` | `casing_hard` | -6 dB | 1.0 |
+| `stalker_attack` | `stalker_shriek` | 0 dB | 1.0 |
+| `stalker_retreat` | `stalker_shriek` | 0 dB | 1.0 |
+| `ui_note_close` | `note_pickup` | 0 dB | 1.0 |
+| `wood_splinter` | `door_shove` | -3 dB | 1.0 |
+| `board_drop` | `drawer_shut` | 0 dB | 0.7 |
+| `door_locked_rattle` | `door_latch` | +8 dB | 0.85 |
+| `ear_ring` | `breath_pressure` | -6 dB | 1.5 |
+
+Any other cut group plays nothing; its noise event, if it has one, is still emitted.
+
+## T6. Stalker `state_changed` order, and what was not built (adds to 3.9 and 5.7)
+
+- `StalkerBase.state_changed(new, previous)` is emitted **before** the new state's `enter()` runs. A
+  handler must not call `force_state()` in the same call: the pending `enter()` would undo it. Use a
+  deferred call (`CONNECT_DEFERRED` or `call_deferred`). No game code does this today; a test did.
+- `StalkerAudio.end_inspect` exists. The stalker's tuning arrays are stored in `stalker.tscn`.
+- Not built, and no technical ruling is made on them here: the P2 torch dazzle, the P1 dressing, the
+  stalker's P1 head dip in doorways.
+
+## T7. The app losing focus (adds to 3.4; TEC-02)
+
+`Game` reacts to `NOTIFICATION_APPLICATION_FOCUS_OUT` and to `NOTIFICATION_APPLICATION_PAUSED`: if `state`
+is `playing` it calls `pause()`. In every other state nothing happens. Nothing happens on focus-in or
+resume: the game never resumes by itself. No signal and no public function is added.
+
+## T8. Options controls (adds to 5.8 and 10.8 test 14; TEC-01)
+
+The look-sensitivity adjuster is the first row of Options, reached from the title and from the pause
+screen: 0.5 to 2.0 in steps of 0.05, default 1.0, applied at once (`player.gd` reads
+`Settings.look_sensitivity` every physics frame) and saved in `user://settings.cfg`.
+
+- Every slider of Options takes touches in a rectangle at least 380 x 84 canvas px; every toggle in one at
+  least 84 x 84. What is drawn stays as level_art B6.4 says (2 px line, 28 px handle, 28 px box).
+- Every slider row has a `Label` named `Value` between its label and its slider: sensitivity and
+  brightness as `1.00x`, volume as `80 %`, following the handle while it is dragged.
+- Rule for every later menu: no control a thumb must hit is smaller than 84 x 84 canvas px, and at least
+  one test works each kind of control through an input event, not by setting its value.
+
+## T9. `Main`: debug start and the readout (adds to 3.10; replaces the sentence "`debug_start` is ignored when the house is loaded by `Main`, so it can never leak into the real game" of section 7 and the last sentence of step 11 in section 11; TEC-03, TEC-04)
+
+- `Main` exports `debug_start` (`@export_enum("start", "after_breakout", "armed", "finale")`, a `String`,
+  default `start`) and `show_perf: bool = false`.
+- When `debug_start` is not `start`, every run `Main` starts applies it: after the level is ready and
+  right after `Game.begin_play()`, `Main` calls the level root's `apply_debug_start()` if the root has it.
+- `scenes/main.tscn` holds `ScreenLayer/DebugLine` (a `Label` drawn above the screens: top centre, 12 px
+  from the top, small text at 60 % opacity, mouse filter ignore, processing always). It reads
+  `DEBUG START: <preset>` while a preset is active and, while `show_perf` is true,
+  `fps <n>  draws <world>+<shadow>  objects <n>` refreshed twice a second from `WorldViewport`'s render
+  info; both texts are joined by `  |  `. It is hidden when it has nothing to show.
+- The committed `main.tscn` has `debug_start` at `start` and `show_perf` off, and a test says so. That is
+  what now keeps a debug start out of the real game.
+- `HouseLevel.debug_start` is still ignored under `Main`. The direct run of `house.tscn` stays, as a
+  coder's sandbox only: it has the HUD but none of the screens, so a note or a pause cannot be left and
+  there is no death screen and no options. The owner reaches late content through `Main.debug_start`.
+
+## T10. The `finale` preset (replaces the `finale` row of the `debug_start` table in section 7; TEC-06)
+
+| `debug_start` | State it sets up |
+|---|---|
+| `finale` | `armed` plus: `crowbar`, flag `nest_return_done`; player in the foyer 1.5 m from `door_front`, facing it; **stalker in `patrol` at `nest_point`** (the cellar), where the real game has it after the crowbar scene. A player who does nothing is still alive 10 s later |
+
+## T11. Torch exports (adds to 5.3; TEC-05)
+
+`Flashlight` has `start_on: bool = true` (the torch is lit when a run begins) and
+`cast_shadow: bool = true` (the light casts a shadow exactly when it is true; the script no longer forces
+the shadow on).
+
+## T12. Performance budget (replaces the rows "3D resolution", "Draw calls in view" and "Mesh nodes in the house" of section 9 and its last sentence "If the frame rate is short ..."; TEC-04, TEC-08)
+
+| Item | Budget |
+|---|---|
+| 3D resolution | about 360 rows (`LookSettings.target_rows`, range 240-540); 270 and then 240 are the fallbacks. The 216 of the earlier text cannot be set |
+| Draw calls in view | at most 600 in the world pass in the worst view (one end of the hallway, looking along it, bulb and torch on), read on the phone with `Main.show_perf`. By count the build is at 450-600; the earlier 250 was never reachable without occlusion culling |
+| Mesh nodes | 625 `MeshInstance3D` visible at the start of a run, counting player, pistol and stalker (210 props, 167 shell pieces, 163 parts of interactables, 32 door parts, 33 stalker, 12 hazards, 7 player, 1 backdrop), 242 more hidden. Ceiling: 650 visible |
+| Run (re)start | under 1.5 s on the phone, judged by the owner. If it is slower, `Main` keeps the loaded house scene for as long as the app runs |
+
+Measured on the build machine: 8816 triangles in the level, navmesh bake about 20 ms (260 polygons),
+12.7 MiB of sound on disk, 15 light nodes with one shadow caster.
+
+If the frame rate is short on the owner's phone, one value at a time, in this order:
+
+1. `assets/look/look.tres`: `target_rows` 360 -> 270 (then 240). If the frame rate does not move, the
+   pixels are not the limit: put it back.
+2. `Flashlight` in `scenes/player/player.tscn`: `use_cookie` off.
+3. Root of `scenes/level/house.tscn`: `prop_cull_m` 0 -> 12. (The 24 of section 7 and level_art B2.2 does
+   nothing in a house 22 m long.)
+4. `Flashlight`: `cast_shadow` off.
+
+"P1 deco off" is withdrawn: no P1 dressing was built.
+
+## T13. What the owner's README holds (adds to 10.1; TEC-09)
+
+`README.md` is the owner's manual. Its sections, in order: what it is; open and play in Xogot; controls
+(touch, then keyboard); options (where they are and every row with its range); what to try first; debug
+starts (`Main.debug_start`, and the warning not to play `house.tscn` by itself); frame rate
+(`Main.show_perf` and the four steps of T12); where the numbers live (`look.tres`, the player's
+`look_deg_per_px`, the `Flashlight` exports, the touch layout exports, `stalker.tscn`,
+`audio_runtime.tscn`, `balance.gd`, `game_text.gd`); editing the house (T1); tests and CI (T4); export
+note, bus rebuild and layer tables. The full list of facts is in `docs/reviews/qa1_tech.md`, TEC-09.
