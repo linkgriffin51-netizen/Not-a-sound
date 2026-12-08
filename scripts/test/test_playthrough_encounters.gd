@@ -1,3 +1,4 @@
+class_name PlaythroughEncountersTest
 extends TestCase
 ## Playthrough, second half: the encounters (see PlaythroughBot for how the bot plays). Each case is a
 ## fresh run of the real game (main.tscn, the real house, the real unscripted stalker), begun from the
@@ -16,13 +17,15 @@ extends TestCase
 ##  7 way out   - from the finale start: three boards, the answer, hiding, the deadbolt, the drag, the
 ##                escape screen, back to the title by a touch
 ##  8 whole     - BEGIN to the escape in one run with the stalker loose
-## Cases 5-8 are in test_playthrough_encounters_late.gd (gdlint's file limit).
+## Cases 3-4 and the death checks are in test_playthrough_encounters_death.gd, cases 5-8 in
+## test_playthrough_encounters_late.gd (gdlint's file limit).
 ##
 ## Run: godot --headless --fixed-fps 60 --path P res://scenes/test/test_playthrough_encounters.tscn
 ##      [-- --log-dir=<dir>] [--case=<n>]
 
 const CHECKS: GDScript = preload("res://scripts/test/test_playthrough_checks.gd")
 const BODY: GDScript = preload("res://scripts/test/test_playthrough_body.gd")
+const DEATH: GDScript = preload("res://scripts/test/test_playthrough_encounters_death.gd")
 const LATE: GDScript = preload("res://scripts/test/test_playthrough_encounters_late.gd")
 const MAIN_SCENE: String = "res://scenes/main.tscn"
 const SEED: int = 20261208
@@ -71,6 +74,7 @@ var bot: PlaythroughBot = null
 var main: Main = null
 var c: RefCounted = null  # test_playthrough_checks.gd
 var body: RefCounted = null  # test_playthrough_body.gd
+var death: RefCounted = null  # test_playthrough_encounters_death.gd
 var late: RefCounted = null  # test_playthrough_encounters_late.gd
 ## The tutorial of S3 is shown once per app launch (tech.md 3.4): the case that saw it.
 var hold_breath_tutorial_case: int = 0
@@ -84,6 +88,7 @@ func run() -> bool:
 	var only: int = int(_arg("--case=")) if _arg("--case=") != "" else 0
 	main = (load(MAIN_SCENE) as PackedScene).instantiate() as Main
 	add_child(main)
+	death = DEATH.new(self)
 	late = LATE.new(self)
 	await _wait_title()
 	check_eq(Game.state, Ids.STATE_TITLE, "boot: main.tscn shows the title")
@@ -129,9 +134,9 @@ func _run_case(n: int) -> void:
 		2:
 			await _case_heard()
 		3:
-			await _case_seen()
+			await death.case_seen()
 		4:
-			await _case_caught()
+			await death.case_caught()
 		5:
 			await late.case_armed()
 		6:
@@ -481,6 +486,15 @@ func hallway_points(from_x: float, to_x: float) -> Array[Vector3]:
 	return out
 
 
+## The player is inside its 120 degree field (brief 6.4), whatever lies between.
+func facing_me() -> bool:
+	var to_player: Vector3 = Game.player.global_position - stalker().global_position
+	to_player.y = 0.0
+	if to_player.length() < 0.01:
+		return true
+	return rad_to_deg(stalker().get_facing().angle_to(to_player.normalized())) <= 60.0
+
+
 func torch(on: bool) -> void:
 	if Game.player.get_flag(Ids.PFLAG_FLASHLIGHT_ON) != on:
 		await bot.press(Ids.ACT_FLASHLIGHT)
@@ -493,23 +507,9 @@ func torch(on: bool) -> void:
 ## then S2 cue by cue (brief 2.6, sound.md 8.3, tech.md 5.7 breakout) and the first search, which is
 ## the S3 lesson in the bot's closet.
 func _case_waking() -> void:
-	if not await c.begin():
+	if not await _to_the_bank():
 		return
-	var t_run: float = bot.clock_s
-	await torch(true)
-	if not await open_door(&"door_utility", &"utility_room"):
-		return
-	if not await open_door(&"door_kitchen_hall", &"kitchen"):
-		return
-	if not await open_door(&"door_child_bedroom", &"hallway"):
-		return
-	_check_stirs(t_run, bot.clock_s)
-	if not await bot.walk_to(Vector3(17.6, 0, 4.0)):
-		return
-	await close_door(&"door_child_bedroom", &"child_bedroom")
 	var bank: Interactable = Level.get_by_id(&"piggy_bank") as Interactable
-	if not await bot.approach(bank, &"child_bedroom"):
-		return
 	c.expect_prompt(&"smash", "piggy_bank")
 	check_eq(stalker().get_state(), Ids.STALKER_DORMANT, "the thing is dormant before the bank")
 	var t_press: float = bot.clock_s
@@ -527,6 +527,27 @@ func _case_waking() -> void:
 	bot.log_event("TEST: inside hide_child_closet %.2f s after the smash" % inside_s)
 	check(inside_s < 7.0, "hidden before it emerges (%.2f s after the smash)" % inside_s)
 	await _s2_and_first_search(t0)
+
+
+## BEGIN, then through the utility room, kitchen and hallway to the bank (door shut behind it).
+func _to_the_bank() -> bool:
+	if not await c.begin():
+		return false
+	var t_run: float = bot.clock_s
+	await torch(true)
+	var ok: bool = await open_door(&"door_utility", &"utility_room")
+	if ok:
+		ok = await open_door(&"door_kitchen_hall", &"kitchen")
+	if ok:
+		ok = await open_door(&"door_child_bedroom", &"hallway")
+	_check_stirs(t_run, bot.clock_s)
+	if ok:
+		ok = await bot.walk_to(Vector3(17.6, 0, 4.0))
+	if not ok:
+		return false
+	await close_door(&"door_child_bedroom", &"child_bedroom")
+	var bank: Interactable = Level.get_by_id(&"piggy_bank") as Interactable
+	return await bot.approach(bank, &"child_bedroom")
 
 
 func _check_stirs(t_from: float, t_to: float) -> void:
@@ -868,15 +889,31 @@ func first_search_lesson(t_from: float, spot: HidingSpotBase, room: StringName) 
 ## after_breakout: the bot crosses to the hallway, waits until it is out of sight, sprints over the
 ## glass (house-wide), hides in the hall closet unseen; it comes at alert speed (feet, breath, tension,
 ## heartbeat), searches the hallway: the S3 lesson; it leaves.
+## Lie low in the child's room until it is far off, then cross quietly to the hall closet and lie
+## low there until it is far again and out of the hallway and foyer; then to the hallway glass.
+func _to_the_glass(far: Callable) -> bool:
+	await torch(false)
+	if not await open_door(&"door_child_bedroom", &"child_bedroom"):
+		return false
+	if not await lie_low(&"hide_child_closet", far, 240.0, 8.0, 10.0):
+		check(false, "it goes far off (child's room)")
+		return false
+	if not await bot.walk_points(hallway_points(16.1, 11.2)):
+		return false
+	if not await lie_low(&"hide_hall_closet", far, 300.0, 8.0, 10.0):
+		check(false, "it goes far off (hall closet)")
+		return false
+	var back: Array[Vector3] = [Vector3(11.2, 0, 4.2), Vector3(13.3, 0, 4.2)]
+	if not await bot.walk_points(back):
+		return false
+	await bot.face_point(Vector3(10.0, 0, 3.4))
+	return true
+
+
 func _case_heard() -> void:
 	if not await start_preset(&"after_breakout"):
 		return
-	await torch(false)
-	if not await open_door(&"door_child_bedroom", &"child_bedroom"):
-		return
 	var spot: HidingSpotBase = Level.get_by_id(&"hide_hall_closet") as HidingSpotBase
-	# Lie low in the child's room until it is far off, then cross quietly to the hall closet and lie
-	# low there until it is far again and out of the hallway and foyer.
 	var far: Callable = func() -> bool:
 		var room: StringName = Level.room_at(stalker().global_position)
 		return (
@@ -885,23 +922,18 @@ func _case_heard() -> void:
 			and stalker().get_state() == Ids.STALKER_PATROL
 			and stalker_path_m() >= 12.0
 		)
-	check(await lie_low(&"hide_child_closet", far, 240.0), "it goes far off (child's room)")
-	if not await bot.walk_points(hallway_points(16.1, 11.2)):
+	if not await _to_the_glass(far):
 		return
-	check(await lie_low(&"hide_hall_closet", far, 240.0), "it goes far off (hall closet)")
-	if not await bot.walk_points([Vector3(11.2, 0, 4.2), Vector3(13.3, 0, 4.2)] as Array[Vector3]):
-		return
-	await bot.face_point(Vector3(10.0, 0, 3.4))
-	check(bool(far.call()), "it is out of sight for the noise")
+	check(bool(far.call()), "it is out of sight and far off for the noise")
 	var t0: float = bot.clock_s
 	bot.log_event("TEST: the noise - a sprint over the hallway glass")
 	await bot.walk_points(
-		[Vector3(13.0, 0, 3.4), Vector3(11.2, 0, 3.4)] as Array[Vector3], &"sprint", 0.3
+		[Vector3(13.0, 0, 3.4), Vector3(10.75, 0, 3.4)] as Array[Vector3], &"sprint", 0.3
 	)
 	c.expect_noise(t0, &"footstep_debris", 0.864, 3.0, "the glass sprinted over (house-wide)")
 	var t_heard: float = event_time(t0, "stalker investigate")
 	check(is_finite(t_heard), "it investigates the house-wide noise")
-	if not await hide_in(&"hide_hall_closet"):
+	if not await hide_in(&"hide_hall_closet", false):
 		check(false, "the bot could not get into hide_hall_closet")
 		return
 	var t_in: float = bot.clock_s
@@ -914,20 +946,24 @@ func _case_heard() -> void:
 		"it did not see the bot go in"
 	)
 	# It comes: brisk feet from where it really is, the rattle, the tension, the heartbeat rising.
-	var t_arrive: Callable = func() -> bool: return is_finite(event_time(t0, "stalker search"))
-	var hearts: Array[float] = []
 	for i: int in 30:
-		if t_arrive.call():
+		if is_finite(event_time(t0, "stalker search")):
 			break
-		var beat: Dictionary = director().heartbeat.get_beat()
-		if not beat.is_empty():
-			hearts.append(float(beat["bpm"]))
 		await bot.wait_s(0.5)
 	var t_search: float = event_time(t0, "stalker search")
 	check(is_finite(t_search), "it arrives and searches")
+	await bot.wait_s(1.0)
+	# The bot's heartbeat lines (one per 10 bpm step) from the noise until it stands in the room.
+	var hearts: Array[float] = []
+	for e: Dictionary in bot.events:
+		var at: float = float(e["t"])
+		if at < t0 or at > t_search + 1.0 or not String(e["what"]).begins_with("heartbeat "):
+			continue
+		if String(e["what"]).contains(" bpm"):
+			hearts.append(float(String(e["what"]).get_slice(" ", 1)))
 	bot.log_event("TEST: heartbeat while it came: %s" % [hearts])
 	check(
-		hearts.size() >= 2 and hearts[hearts.size() - 1] > hearts[0],
+		hearts.size() >= 3 and hearts[hearts.size() - 1] > hearts[0] + 15.0,
 		"sound.md 7.2: the heartbeat quickens as it comes (%s)" % [hearts]
 	)
 	var investigate_speed: float = _mean_speed(t_heard + 1.0, t_search - 0.5)
@@ -957,401 +993,3 @@ func _mean_speed(t0: float, t1: float) -> float:
 		total += float(part.get_slice(", ", part.get_slice_count(", ") - 1))
 		count += 1
 	return total / count if count > 0 else 0.0
-
-
-# ------------------------------------------------------------------ case 3: seen going in
-## after_breakout: the bot waits at the hall closet with the torch on; the moment it is sensed it gets
-## in. Brief 6.7: it saw the bot go in - it walks straight to the spot and tears it open after 1.0 s
-## (sound.md 7.3 inside a spot), death `saw_hiding`.
-func _case_seen() -> void:
-	if not await start_preset(&"after_breakout"):
-		return
-	await torch(false)
-	if not await open_door(&"door_child_bedroom", &"child_bedroom"):
-		return
-	var spot: HidingSpotBase = Level.get_by_id(&"hide_hall_closet") as HidingSpotBase
-	var far: Callable = func() -> bool:
-		var room: StringName = Level.room_at(stalker().global_position)
-		return room != &"hallway" and stalker_path_m() >= 12.0
-	check(await lie_low(&"hide_child_closet", far, 240.0), "it goes far off (child's room)")
-	if not await bot.walk_points(hallway_points(16.1, 11.2)):
-		return
-	if not await bot.approach(spot, &"hallway", spot.get_exit_position()):
-		return
-	# Torch off until it is in view down the hallway, then on: it senses the light at up to 14 m.
-	var senses: StalkerSenses = stalker().senses
-	var in_view: Callable = func() -> bool:
-		var d: float = bot.stalker_distance()
-		return senses.can_see_player_line(Game.player) and d <= 12.0 and d >= 4.0
-	var seen: bool = await bot.wait_until(in_view, 240.0)
-	check(seen, "it comes into view down the hallway")
-	if not seen:
-		return
-	await torch(true)
-	var sensed: bool = await bot.wait_until(
-		func() -> bool: return Game.run_time_s - senses.last_sensed_time_s < 0.05, 3.0
-	)
-	check(sensed, "it senses the torch")
-	if not sensed:
-		return
-	bot.log_event(
-		(
-			"TEST: it senses the bot %.1f m away (%s); the bot gets in"
-			% [bot.stalker_distance(), stalker().get_state()]
-		)
-	)
-	await bot.interact(spot)
-	var t_in: float = INF
-	if await bot.wait_until(func() -> bool: return spot.get_occupant() == Game.player, 3.0):
-		t_in = bot.clock_s
-	var torn: bool = await bot.wait_until(
-		func() -> bool: return is_finite(event_time(t_in, "stalker attack")), 4.0
-	)
-	check(torn, "brief 6.7: it saw the bot go in -> attack on the spot")
-	var t_a: float = event_time(t_in - 0.2, "stalker attack")
-	check(t_a - t_in <= 0.05, "it acts on the entry at once")
-	await bot.wait_until(func() -> bool: return Game.state == Ids.STATE_DEAD, 15.0)
-	var t_d: float = event_time(t_a, "PLAYER DIED")
-	check_eq(Game.death_cause, Ids.DEATH_SAW_HIDING, "the cause is saw_hiding")
-	# The tear (sound.md 7.3 inside a hiding spot; T = tear_started).
-	var tear_t: float = t_d - 1.0
-	bot.log_event("TEST: tear at %.2f, death at %.2f" % [tear_t, t_d])
-	check(
-		_flat(stalker().global_position, spot.get_exit_position()) <= 0.8,
-		"it tore it open from the stand point"
-	)
-	expect_sound_once(
-		&"stalker_snarl",
-		tear_t,
-		0.05,
-		Vector3.INF,
-		0.0,
-		"7.3 T 0.00 its snarl",
-		Vector2(tear_t - 0.1, t_d)
-	)
-	expect_sound_once(
-		&"wood_splinter",
-		tear_t + 0.40,
-		0.05,
-		spot.global_position,
-		1.2,
-		"7.3 T 0.40 the closet torn",
-		Vector2(tear_t, t_d)
-	)
-	expect_sound_once(
-		&"breath_gasp",
-		tear_t + 0.55,
-		0.05,
-		Vector3.INF,
-		0.0,
-		"7.3 T 0.55 the gasp",
-		Vector2(tear_t, t_d)
-	)
-	check(
-		bot.noises_since(tear_t, &"breath_gasp").is_empty(),
-		"7.3: the gasp of the tear is no noise event"
-	)
-	expect_sound_once(
-		&"stalker_attack",
-		tear_t + 0.80,
-		0.05,
-		Vector3.INF,
-		0.0,
-		"7.3 T 0.80 its attack",
-		Vector2(tear_t, t_d)
-	)
-	await check_death(t_d, Ids.DEATH_SAW_HIDING)
-
-
-# ------------------------------------------------------------------ case 4: caught in the open
-## after_breakout: the bot stands just inside the child's room with the door open and the torch on,
-## looking out; when it gives chase the bot slams the door and backs off. Brief 6.1 chase (speed,
-## shriek, the door shoved through), 5.5 / sound.md 7.3 the death in the open, the death screen, the
-## silence, then RETRY by a touch: a clean new run.
-func _case_caught() -> void:
-	if not await start_preset(&"after_breakout"):
-		return
-	await torch(true)
-	if not await open_door(&"door_child_bedroom", &"child_bedroom"):
-		return
-	var door: DoorBase = Level.get_by_id(&"door_child_bedroom") as DoorBase
-	if not await bot.walk_to(Vector3(17.2, 0, 3.7)):
-		return
-	await bot.aim(door)
-	var chased: bool = await bot.wait_until(
-		func() -> bool: return stalker().get_state() == Ids.STALKER_CHASE, 180.0
-	)
-	check(chased, "it sees the light and gives chase")
-	if not chased:
-		return
-	var t_c: float = bot.clock_s
-	var d0: float = bot.stalker_distance()
-	bot.log_event("TEST: chase starts %.1f m away; the bot slams the door" % d0)
-	expect_sound_once(
-		&"stalker_shriek",
-		t_c,
-		0.05,
-		Vector3.INF,
-		0.0,
-		"8.1 chase: the shriek",
-		Vector2(t_c - 0.1, t_c + 0.1)
-	)
-	expect_sound_once(
-		&"sting_spotted",
-		t_c,
-		0.1,
-		Vector3.INF,
-		0.0,
-		"10 T1: the sting",
-		Vector2(t_c - 0.1, t_c + 0.2)
-	)
-	await bot.interact(door)
-	var slammed: bool = await bot.wait_until(
-		func() -> bool: return door.get_state() == Ids.DOOR_CLOSED, 1.5
-	)
-	check(slammed, "the bot slams the door in its face")
-	if slammed:
-		c.expect_event(t_c, &"door_slam", 0.55, 1.5, "the slam (EVENT 0.55)")
-	await bot.walk_to(Vector3(18.6, 0, 4.4))
-	await bot.face_point(door.get_doorway_position())
-	await bot.wait_until(func() -> bool: return Game.state == Ids.STATE_DEAD, 20.0)
-	var t_d: float = event_time(t_c, "PLAYER DIED")
-	check(is_finite(t_d), "it kills the player")
-	if not is_finite(t_d):
-		return
-	var t_open: float = event_time(t_c, "door door_child_bedroom open")
-	if slammed:
-		check(is_finite(t_open) and t_open < t_d, "brief 6.1: it bursts through the closed door")
-		expect_sound_once(
-			&"door_shove",
-			t_open,
-			1.0,
-			door.get_focus_position(),
-			1.5,
-			"8.1 chase: the shove",
-			Vector2(t_c + 0.4, t_d)
-		)
-		expect_sound_once(
-			&"wood_splinter",
-			t_open,
-			1.0,
-			door.get_focus_position(),
-			1.5,
-			"8.1 chase: splinters",
-			Vector2(t_c + 0.4, t_d)
-		)
-	var run_speed: float = _mean_speed(t_c + 0.5, minf(t_open, t_d) - 0.6)
-	bot.log_event("TEST: it ran at %.2f m/s" % run_speed)
-	check_near(run_speed, 4.2, 0.4, "brief 6.5: chase speed at menace 1")
-	check(
-		not sounds_in(&"stalker_snarl", t_c + 1.0, t_d).is_empty(),
-		"8.1 chase: it snarls as it runs"
-	)
-	check(
-		sounds_in(&"stalker_breath_rattle", t_c + 0.3, t_d).is_empty(), "8.1 chase: no breath loop"
-	)
-	expect_event_at("tension chase", t_c, 0.1, "sound.md 10: level 2 in the chase")
-	var t_a: float = event_time(t_c, "stalker attack")
-	check_near(t_d - t_a, 0.6, 0.05, "brief 5.5: the grab takes 0.6 s")
-	expect_sound_once(
-		&"stalker_attack",
-		t_a,
-		0.05,
-		Vector3.INF,
-		0.0,
-		"8.1: its attack at the grab",
-		Vector2(t_a - 0.1, t_d)
-	)
-	check(
-		_flat(stalker().global_position, Game.player.global_position) <= 1.3,
-		"it grabbed from within 1.2 m"
-	)
-	check_eq(Game.death_cause, Ids.DEATH_SAW_LIGHT, "the cause is saw_light (torch on)")
-	await check_death(t_d, Ids.DEATH_SAW_LIGHT)
-	await retry_by_touch()
-
-
-## Brief 5.5 / sound.md 7.3 / tech.md 3.4: the open-death sounds, the cut at 0.9 s, 2.0 s of total
-## silence, the line by cause, the time survived, the buttons at 4.4 s; no world sound after the cut.
-func check_death(t_d: float, cause: StringName) -> void:
-	var run_s: float = Game.run_time_s
-	await bot.wait_until(func() -> bool: return bot.clock_s >= t_d + 4.6, 6.0)
-	expect_sound_once(
-		&"stalker_shriek",
-		t_d,
-		0.05,
-		stalker().get_head_position(),
-		1.0,
-		"7.3 death 0.00 its shriek",
-		Vector2(t_d - 0.01, t_d + 1.0)
-	)
-	expect_sound_once(
-		&"flashlight_die",
-		t_d + 0.3,
-		0.05,
-		Vector3.INF,
-		0.0,
-		"7.3 death 0.30 the torch dies",
-		Vector2(t_d, t_d + 1.0)
-	)
-	expect_sound_once(
-		&"death_crack",
-		t_d + 0.55,
-		0.05,
-		Vector3.INF,
-		0.0,
-		"7.3 death 0.55 the crack",
-		Vector2(t_d, t_d + 1.0)
-	)
-	var after_cut: Array[String] = []
-	for s: Dictionary in bot.sounds_since(t_d + Balance.DEATH_CUT_S + 0.02):
-		if float(s["t"]) > t_d + 4.5:
-			continue
-		if s["group"] == &"death_drone":
-			continue
-		after_cut.append(
-			"%.2f %s%s" % [float(s["t"]) - t_d, s["group"], " (refused)" if s["blocked"] else ""]
-		)
-	check(
-		after_cut.is_empty(),
-		"ground rule 8: nothing is played after the cut (asked for: %s)" % [after_cut]
-	)
-	var drone: Array[Dictionary] = sounds_in(&"death_drone", t_d, t_d + 4.5)
-	check(
-		drone.size() == 1 and absf(float(drone[0]["t"]) - t_d - 2.9) <= 0.05,
-		"7.3: the death drone at 2.9 s"
-	)
-	var live: Array[String] = live_groups()
-	check(
-		live.size() == 1 and live[0] == "death_drone",
-		"after the cut only the death drone sounds (%s)" % [live]
-	)
-	var death: DeathScreen = c.screens().get_node(^"Death") as DeathScreen
-	check(death.is_visible_in_tree(), "the death screen shows")
-	check_eq(
-		death.get_line_text(),
-		GameText.get_text(GameText.DEATH_LINES, cause),
-		"the death line for %s" % cause
-	)
-	check_eq(
-		death.get_time_text(),
-		(
-			"%s %s"
-			% [GameText.get_text(GameText.SCREEN, &"time_survived"), DeathScreen.format_time(run_s)]
-		),
-		"the time survived"
-	)
-	check(death.are_buttons_shown(), "the buttons at 4.4 s")
-	bot.log_event('TEST: death screen "%s" / "%s"' % [death.get_line_text(), death.get_time_text()])
-
-
-## RETRY by a real touch on the button: a clean new run (brief 5.5 "full restart").
-func retry_by_touch() -> void:
-	var death: DeathScreen = c.screens().get_node(^"Death") as DeathScreen
-	var button: Button = death.get_try_again_button()
-	var t0: float = bot.clock_s
-	await bot.touch_screen(button.get_global_rect().get_center())
-	var ok: bool = await bot.wait_until(
-		func() -> bool: return Game.state == Ids.STATE_PLAYING, 30.0
-	)
-	check(ok, "TRY AGAIN by a touch starts a new run")
-	if not ok:
-		return
-	c.expect_sound(t0, &"ui_tap", 0.2, "TRY AGAIN knocks (ui_tap)")
-	var t_run: float = bot.clock_s
-	await bot.wait_s(5.0)
-	check_fresh_run(t_run)
-
-
-## Everything as at the start of a run (brief 2.3, 3.2, 6.4; tech.md 3.4 start_run).
-func check_fresh_run(t_run: float) -> void:
-	var p: PlayerBase = Game.player
-	for item: StringName in [
-		Ids.ITEM_BATTERY,
-		Ids.ITEM_AMMO,
-		Ids.ITEM_PISTOL,
-		Ids.ITEM_KEY_STUDY,
-		Ids.ITEM_KEY_FRONT_DOOR,
-		Ids.ITEM_CROWBAR
-	]:
-		check_eq(Inventory.count(item), 0, "new run: no %s" % item)
-	for flag: StringName in [
-		Ids.FLAG_BANK_SMASHED,
-		Ids.FLAG_STALKER_RELEASED,
-		Ids.FLAG_STUDY_UNLOCKED,
-		Ids.FLAG_HAS_PISTOL
-	]:
-		check(not bool(Game.get_flag(flag)), "new run: %s cleared" % flag)
-	check_eq(int(Game.get_flag(Ids.FLAG_BOARDS_LEFT, 3)), 3, "new run: three boards")
-	check_eq(Game.menace, 0, "new run: menace 0")
-	var doors: Dictionary = {
-		&"door_utility": Ids.DOOR_CLOSED,
-		&"door_kitchen_hall": Ids.DOOR_CLOSED,
-		&"door_child_bedroom": Ids.DOOR_CLOSED,
-		&"door_bathroom": Ids.DOOR_OPEN,
-		&"door_master_bedroom": Ids.DOOR_OPEN,
-		&"door_study": Ids.DOOR_LOCKED,
-		&"door_cellar": Ids.DOOR_LOCKED,
-		&"door_front": Ids.DOOR_LOCKED,
-	}
-	for id: StringName in doors.keys():
-		check_eq((Level.get_by_id(id) as DoorBase).get_state(), doors[id], "new run: %s" % id)
-	for light: LightBase in Level.get_lights():
-		var on: bool = (
-			light.instance_id == &"light_kitchen" or light.instance_id == &"light_hallway"
-		)
-		check_eq(
-			light.get_state(),
-			Ids.LIGHT_ON if on else Ids.LIGHT_OFF,
-			"new run: %s" % light.instance_id
-		)
-	for id: StringName in [
-		&"battery_01",
-		&"battery_02",
-		&"battery_03",
-		&"battery_04",
-		&"ammo_01",
-		&"ammo_02",
-		&"pistol",
-		&"key_front_door",
-		&"key_study",
-		&"crowbar",
-		&"note_01",
-		&"note_02",
-		&"note_03",
-		&"note_04",
-		&"note_05",
-		&"piggy_bank"
-	]:
-		check(Level.get_by_id(id) != null, "new run: %s is back" % id)
-	var s: Stalker = stalker()
-	check_eq(s.get_state(), Ids.STALKER_DORMANT, "new run: the stalker sleeps again")
-	check(
-		_flat(s.global_position, Level.get_point(&"nest_point").global_position) < 0.5,
-		"new run: at its nest"
-	)
-	check_eq(Level.player_room, &"utility_room", "new run: the player in utility_room")
-	check(p.get_flag(Ids.PFLAG_FLASHLIGHT_ON), "new run: the torch on")
-	check_near(p.get_battery_ratio(), 1.0, 0.02, "new run: the battery full")
-	check(not p.is_hiding() and p.get_movement_state() == Ids.MOVE_IDLE, "new run: standing")
-	for group: StringName in [&"amb_rain_window", &"metal_tick"]:
-		check(
-			not sounds_in(group, t_run - 0.5, bot.clock_s).is_empty(),
-			"new run: the emitter %s sounds" % group
-		)
-	var live: Array[String] = live_groups()
-	check(live.has("amb_rain_window"), "new run: the rain on the window is live (%s)" % [live])
-	check(live.has("stalker_breath_close"), "new run: its sleeping breath behind the cellar door")
-	var hud: Hud = c.hud()
-	check(not hud.status_panel.is_ammo_shown(), "new run: no ammo on the HUD")
-	check(not hud.touch_controls.is_lesson_pulsing(), "new run: HOLD BREATH not pulsing")
-	check_eq(
-		c.line_text(&"objective"),
-		GameText.get_text(GameText.OBJECTIVES, &"obj_start"),
-		"new run: obj_start"
-	)
-	check_eq(director().tension.get_level(), 0, "new run: no tension")
-	check(
-		not (c.screens().get_node(^"Death") as Control).is_visible_in_tree(),
-		"new run: the death screen is gone"
-	)

@@ -2,10 +2,10 @@ extends RefCounted
 ## Part two of test_playthrough_encounters.gd: cases 5-8 (the pistol, light, the way out, one whole
 ## game). `t` is the test (its checks carry the case's name, its helpers drive the bot).
 
-var t: TestCase = null
+var t: PlaythroughEncountersTest = null
 
 
-func _init(test: TestCase) -> void:
+func _init(test: PlaythroughEncountersTest) -> void:
 	t = test
 
 
