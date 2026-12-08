@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/fx_burst.gd" id="1_fx"]
+[ext_resource type="Material" path="res://assets/materials/rain_streak.tres" id="2_mat"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_speck"]
+material = ExtResource("2_mat")
+size = Vector2(0.25, 1)
+
+[node name="Rain" type="CPUParticles3D"]
+editor_description = "40 rain_streak quads falling 9 m/s through a 3.5 x 3 x 1.5 m box (level_art A3). The node sits at the TOP centre of the box; the quads face local +Z. Continuous; switched with `emitting` (House/Porch, P1)."
+cast_shadow = 0
+emitting = true
+amount = 40
+lifetime = 0.333333
+one_shot = false
+preprocess = 0.34
+explosiveness = 0.0
+mesh = SubResource("QuadMesh_speck")
+emission_shape = 3
+emission_box_extents = Vector3(1.75, 0, 0.75)
+direction = Vector3(0, -1, 0)
+spread = 0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 9.0
+initial_velocity_max = 9.0
+color = Color(1, 1, 1, 1)
+script = ExtResource("1_fx")

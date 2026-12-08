@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/post_retro.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "post_retro"
+shader = ExtResource("1_shader")
+shader_parameter/color_levels = 32
+shader_parameter/dither_strength = 1.0

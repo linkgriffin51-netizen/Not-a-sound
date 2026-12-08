@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/fx_burst.gd" id="1_fx"]
+[ext_resource type="Material" path="res://assets/materials/flat_speck.tres" id="2_mat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_speck"]
+material = ExtResource("2_mat")
+size = Vector3(0.015, 0.015, 0.015)
+
+[node name="BoardDust" type="CPUParticles3D"]
+editor_description = "8 pale specks and a 0.2 s puff at a nail end (front_door.tscn, two; each freed board)."
+cast_shadow = 0
+emitting = false
+amount = 8
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_speck")
+emission_shape = 1
+emission_sphere_radius = 0.03
+direction = Vector3(0, 0, 1)
+spread = 180
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 1.2
+color = Color(0.478431, 0.384314, 0.282353, 1)
+script = ExtResource("1_fx")

@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/fx_burst.gd" id="1_fx"]
+[ext_resource type="Material" path="res://assets/materials/flat_speck.tres" id="2_mat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_speck"]
+material = ExtResource("2_mat")
+size = Vector3(0.015, 0.015, 0.015)
+
+[node name="BeamDust" type="CPUParticles3D"]
+editor_description = "12 slow specks within 3 m ahead (local -Z) of the torch, continuous, at 25 % strength in the colour (player.tscn under the torch, P2). Switched with `emitting` by the player."
+cast_shadow = 0
+emitting = false
+amount = 12
+lifetime = 4
+one_shot = false
+explosiveness = 0.0
+mesh = SubResource("BoxMesh_speck")
+emission_shape = 4
+emission_points = PackedVector3Array(-0.176, -0.279, -2.092, -0.428, 0.029, -1.351, -0.442, 0.006, -0.497, -0.066, -0.344, -0.636, -0.075, 0.261, -0.722, -0.277, 0.102, -2.864, 0.077, -0.083, -2.938, -0.453, 0.287, -1.153, -0.356, -0.306, -1.202, 0.316, -0.255, -1.912, 0.139, -0.102, -1.824, -0.437, -0.352, -0.935)
+direction = Vector3(0, 1, 0)
+spread = 180
+gravity = Vector3(0, -0.01, 0)
+initial_velocity_min = 0.02
+initial_velocity_max = 0.06
+color = Color(0.25, 0.236275, 0.203922, 1)
+script = ExtResource("1_fx")

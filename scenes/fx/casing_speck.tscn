@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/fx_burst.gd" id="1_fx"]
+[ext_resource type="Material" path="res://assets/materials/flat_speck.tres" id="2_mat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_speck"]
+material = ExtResource("2_mat")
+size = Vector3(0.015, 0.015, 0.015)
+
+[node name="CasingSpeck" type="CPUParticles3D"]
+editor_description = "One brass speck arcing right (local +X) 0.3 s (pistol.tscn, each shot)."
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_speck")
+direction = Vector3(1, 0.8, 0)
+spread = 10
+gravity = Vector3(0, -9.8, 0)
+initial_velocity_min = 1.2
+initial_velocity_max = 1.6
+color = Color(0.721569, 0.588235, 0.227451, 1)
+script = ExtResource("1_fx")

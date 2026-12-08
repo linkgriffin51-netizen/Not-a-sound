@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/psx_unlit_blend.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "flat_spill"
+shader = ExtResource("1_shader")
+shader_parameter/tint = Color(1, 0.788235, 0.541176, 0.12)
+shader_parameter/uv_mode = 0
+shader_parameter/tiles_per_metre = 0.5
+shader_parameter/grime_amount = 0.0
+shader_parameter/grime_range = Vector2(0, 2.6)
+shader_parameter/alpha_cut = 0.0
+shader_parameter/snap_rows = 0.0
+shader_parameter/min_light = 0.0
