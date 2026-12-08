@@ -153,7 +153,9 @@ func _run_case(n: int) -> void:
 	Controls.release_all()
 	bot.stop()
 	bot.queue_free()
-	await wait_frames(2)
+	# Half a second before leaving for the title: a lightning flash in flight (0.24 s of timers)
+	# when the level is freed leaks its timer and the shared night materials at exit (bug report).
+	await wait_frames(30)
 	# Between cases (test setup, not play): back to the title so the next case starts clean.
 	if Game.state != Ids.STATE_TITLE:
 		Game.go_to_title()
@@ -439,7 +441,8 @@ func lie_low(
 ) -> bool:
 	var spot: HidingSpotBase = Level.get_by_id(spot_id) as HidingSpotBase
 	var p: PlayerBase = Game.player
-	if _flat(p.global_position, spot.get_exit_position()) > 0.3:
+	var inside: bool = spot.get_occupant() == p
+	if not inside and _flat(p.global_position, spot.get_exit_position()) > 0.3:
 		if not await bot.approach(spot, spot.room_id, spot.get_exit_position()):
 			return false
 	var t_end: float = bot.clock_s + limit_s

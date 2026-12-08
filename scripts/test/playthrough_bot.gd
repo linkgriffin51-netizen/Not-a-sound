@@ -780,10 +780,11 @@ func stalker_distance() -> float:
 	return _flat_distance(p.global_position, s.global_position)
 
 
-## The point of the stalker's body the bot aims a pistol at (its chest).
+## The point of the stalker's body the bot aims a pistol at: its chest, the 1.5 m aim point of
+## StalkerBase.AIM_HEIGHTS_M (close in, a point between them can be outside the 4 degree cone).
 func stalker_chest() -> Vector3:
 	var s: StalkerBase = Game.stalker
-	return s.global_position + Vector3.UP * 1.4 if s != null else Vector3.ZERO
+	return s.global_position + Vector3.UP * 1.5 if s != null else Vector3.ZERO
 
 
 ## Turns the view toward the stalker's chest until it is within `tolerance_deg` (or `limit_s`).
