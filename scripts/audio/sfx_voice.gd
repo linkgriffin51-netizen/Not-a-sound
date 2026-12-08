@@ -113,6 +113,18 @@ func is_paused() -> bool:
 	return bool(player.get(&"stream_paused")) or not player.can_process()
 
 
+## True when the voice no longer has a claim on its player: it is fading out (stopped by its owner, by
+## level_cleared or on leaving a run), or the node it follows is gone. Such a voice never blocks a new
+## request for a player of its pool (AudioRuntime._take_player).
+func is_releasable() -> bool:
+	if _finished or stopping:
+		return true
+	return (
+		_follows
+		and (target == null or not is_instance_valid(target) or not target.is_inside_tree())
+	)
+
+
 ## True for a stream shorter than SHORT_STREAM_S.
 func is_short() -> bool:
 	var stream: AudioStream = player.get(&"stream") as AudioStream if player != null else null

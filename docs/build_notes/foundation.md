@@ -23,3 +23,34 @@ Written after the package was built and independently verified (commit cb914db).
 
 - test_integration's stages after boot have never run; they need the other 8 packages' scenes and will probably need adjusting once those exist.
 - test_foundation.gd is exactly at gdlint's 1,000-line limit, so any new check means compacting something first.
+
+## Groundwork before integration
+
+- **Why.** A script error does not stop a GDScript test: the function it happens in is abandoned (it
+  returns the default of its return type) and its caller carries on, so the old harness could print
+  TEST PASS with checks skipped.
+- **TestCase now (scripts/test/test_case.gd).** `run()` returns `bool` and its last statement is
+  `return true` (an error in run() returns false -> `TEST FAIL: run() did not reach its end`). After
+  run() the harness frees the test's children, waits two frames, then reads this run's engine log
+  (`user://logs/godot.log`, or the `--log-file` path) and turns every line with `SCRIPT ERROR`,
+  `ERROR:`, `Parse Error` or `SHADER ERROR` into a `TEST FAIL` line (with its `at:` location). That
+  catches errors in awaited helpers, in part-two scripts and in game code the test drives. An
+  unreadable log is a failure too. Only then does it print `TEST PASS` / `TEST FAIL` and quit. The
+  sandbox (not headless) is unchanged. Expected failure paths must still use `push_warning`.
+- **Writing a test.** `extends TestCase`; `func run() -> bool:` ... `return true` at the end (an
+  early exit after a failed check also returns true). Nothing else changes: `check`, `check_eq`,
+  `check_near`, `wait_s`, `wait_frames`, `begin_test_run`.
+- **Harness self-test.** `scenes/test/selftest/` + `scripts/test/selftest/` (never real tests):
+  an error in run(), an error in an awaited helper after its first await, an error in game code called
+  by the test - all three must FAIL with exit 1 - and a clean run with a warning must PASS.
+- **Running tests.** `projects/not-a-sound/tools/run_tests.sh OUT_DIR [name]` from the repo root:
+  `--import`, the self-test, the nine package tests, test_integration last; each in the shared lock
+  and a timeout with `--fixed-fps 60` (`test_level` with `-- --strict`; the test has no lenient mode:
+  it always requires zero placeholders). It applies the full pass rule (exit 0, `TEST PASS`, no
+  failure string anywhere in the output, exit-time leak errors included), prints one line per step
+  and a verdict, and exits 0 only if all pass. `name` = `import`, `selftest` or a test id.
+- test_foundation.gd is still at exactly 1000 lines (its header comment was shortened by one line to
+  make room for `return true`).
+- At groundwork hand-over: the nine package tests and the self-test pass; test_integration fails in
+  pass 1 (stalker does not head for bank_point, no S3 cues, the exit trigger does not give `escaped`),
+  which is integration work.

@@ -59,3 +59,30 @@ Built, then independently verified and repaired. Specs in docs/specs stay the so
 - Not verifiable headless: audibility, the mix and the filters on the phone; the leave / run-start flow
   with the real `Main` and `house.tscn` (not built yet); settling and thunder in the real house;
   `Input.vibrate_handheld`.
+
+## Groundwork before integration
+
+- **Voices outliving the tree (fixed).** The engine shuts audio down without draining the playbacks
+  the audio thread still holds, and headless runs are faster than real time, so every voice still
+  sounding (or stopped moments before) at quit printed `ERROR: N resources still in use at exit`
+  (AudioStreamPlayback* and their streams). `AudioRuntime` now handles `NOTIFICATION_PREDELETE`
+  (the Sfx autoload frees it at teardown): `release_all_players()` stops every voice and pooled player
+  and blocks until `RELEASE_WAIT_MS` (150 ms) of real time has passed since the last player was
+  stopped, so the audio thread releases them. Nothing is waited for when nothing played lately.
+  `main.tscn --quit-after 600` and `house.tscn --quit-after 300` (both `--fixed-fps 60`) are clean,
+  5 runs out of 5 each; test_foundation's former exit-time error is gone as well.
+- **Fading voices blocking a new level (fixed).** `SfxVoice.is_releasable()`: a voice that is fading
+  out (`stopping`) or whose followed node is gone. When a pool has no free player, `_take_player`
+  first takes the player of the quietest releasable voice of that pool; only then do the sound.md
+  stealing rules apply among live voices (one-shots: oldest short, else oldest; live loops are never
+  stolen and a full loop pool still refuses). So the loops of a level freed and re-created in one
+  frame (Main on RETRY and on the way to the title) never refuse the new level's emitters or beds.
+- **New check** `check_level_recreate()` (test_audio_runtime_spec.gd, after the death-cut beds): a
+  level of 6 loop emitters, a loop following a node that is freed with the level, and 6 level-owned
+  bed loops is freed and re-created three times in a row while playing; every loop must be sounding
+  and not fading each time, and the director's room layers must keep playing. It fails on the old
+  runtime (11 Loops3D and 8 Loops2D refusals). test_audio_runtime: 882 checks.
+- test_level no longer needs its workarounds (`Sfx.stop_all(0.0)` after freeing each house, the
+  250 ms real-time wait before quitting); both are removed and the test passes clean.
+- Tests are written and run as foundation.md "Groundwork before integration" says
+  (`run() -> bool` ending in `return true`; `tools/run_tests.sh OUT_DIR [name]`).

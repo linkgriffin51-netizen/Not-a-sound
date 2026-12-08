@@ -65,7 +65,7 @@ var _silent: RecordingBackend = null
 var _spot_serial: int = 0
 
 
-func run() -> void:
+func run() -> bool:
 	_setup()
 	await _check_02_instantiate()
 	await _check_01_layout()
@@ -79,6 +79,7 @@ func run() -> void:
 	var part: RefCounted = SCREENS_PART.new()
 	await part.call(&"run_checks", self)
 	_teardown()
+	return true
 
 
 ## The real audio runtime is swapped for a silent SfxBackend: its director plays its own heartbeats

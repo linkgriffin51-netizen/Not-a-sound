@@ -230,7 +230,7 @@ const EFFECTS: Dictionary = {
 var _stage: Node3D = null
 
 
-func run() -> void:
+func run() -> bool:
 	_stage = Node3D.new()
 	_stage.name = "Stage"
 	add_child(_stage)
@@ -240,6 +240,7 @@ func run() -> void:
 	_check_uniforms()
 	await _check_on_screen()
 	await _check_effects()
+	return true
 
 
 ## 1 + 2: the generator's in-memory output equals the PNGs on disk (it is deterministic: one seeded

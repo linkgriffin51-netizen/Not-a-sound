@@ -63,7 +63,7 @@ var _old_backend: SfxBackend = null
 @onready var bank: Interactable = $PiggyBank as Interactable
 
 
-func run() -> void:
+func run() -> bool:
 	await _setup()
 	await _item_1()
 	await _item_2()
@@ -78,6 +78,7 @@ func run() -> void:
 	despawn()
 	Sfx.set_backend(_old_backend)
 	_recorder.free()  # taken out of Sfx's tree by set_backend, owned here
+	return true
 
 
 # --- harness ---

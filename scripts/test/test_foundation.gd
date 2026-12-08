@@ -1,7 +1,6 @@
 extends TestCase
-## Acceptance test of package `foundation` (tech.md 10.1). Items 1 (the --import and --quit-after runs)
-## are command-line checks; every other item is checked here, in the order 16, 2, 3, 17, 14, 12, 6, 11,
-## 4, 5, 7, 8, 9, 10, 15, 13 (Main last: it takes over the game flow).
+## Acceptance test of `foundation` (tech.md 10.1). Item 1 (--import, --quit-after) runs on the command
+## line; the rest are checked here in the order 16, 2, 3, 17, 14, 12, 6, 11, 4, 5, 7, 8, 9, 10, 15, 13 (Main last).
 
 
 ## A stand-in backend: names a fallback and records what it was asked to play.
@@ -73,7 +72,7 @@ const AUTOLOAD_API: Array[String] = [
 var _fixture: Node3D = null
 
 
-func run() -> void:
+func run() -> bool:
 	_fixture = Node3D.new()
 	_fixture.name = "Fixture"
 	add_child(_fixture)
@@ -93,6 +92,7 @@ func run() -> void:
 	await _check_probe()
 	await _check_emitter_and_fx()
 	await _check_main_sizing()
+	return true
 
 
 # 16. Headless canvas and frame watchdog.

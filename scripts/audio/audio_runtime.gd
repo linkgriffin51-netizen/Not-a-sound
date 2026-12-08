@@ -16,6 +16,10 @@ const ROOMS_AREA_MASK: int = 32
 ## Listener height above the player's feet (tech.md 4.5).
 const LISTENER_LIFT_M: float = 0.3
 const TAG_LAYER: StringName = &"layer"
+## Real time the audio thread needs to drop the playbacks of stopped players: a few mix steps of the
+## driver (about 23 ms each). The engine shuts audio down without draining them, so a playback still
+## queued when the app quits is reported as "resources still in use at exit".
+const RELEASE_WAIT_MS: int = 150
 
 @export_group("Buses")
 @export var world_bus: StringName = &"World"
@@ -173,6 +177,7 @@ var _next_order: int = 0
 var _gate: Gate = Gate.OPEN
 var _reclassify_left_s: float = RECLASSIFY_INTERVAL_S
 var _warned: Dictionary = {}
+var _last_release_ms: int = -RELEASE_WAIT_MS  # Time.get_ticks_msec() of the last player stopped
 
 @onready var _shots_3d: Node = $Shots3D
 @onready var _shots_2d: Node = $Shots2D
@@ -192,6 +197,14 @@ func _ready() -> void:
 	Level.player_room_changed.connect(_on_player_room_changed)
 	Level.level_cleared.connect(_on_level_cleared)
 	_director.setup(self)
+
+
+## The tree is being torn down (the app quits; the Sfx autoload frees its backend): stop every pooled
+## player while it still exists and give the audio thread the real time it needs to release the
+## playbacks, so no stream outlives its player.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		release_all_players()
 
 
 func _process(delta: float) -> void:
@@ -469,12 +482,23 @@ func _pool_for(looped: bool, positional: bool, bus: StringName) -> Node:
 	return _unpaused if unpaused_buses.has(bus) else _shots_2d
 
 
-## A free player of the pool; a full one-shot pool steals the oldest short voice, else the oldest
-## voice. A full loop pool returns null (loops are never stolen).
+## A free player of the pool. When the pool is full, a voice that is fading out or whose followed node
+## is gone gives up its player first (the quietest of them), so voices left behind by a freed level never
+## block the next level's loops. Only then: a full one-shot pool steals the oldest short live voice, else
+## the oldest live voice; a full loop pool returns null (live loops are never stolen).
 func _take_player(pool: Node, looped: bool) -> Node:
 	for child: Node in pool.get_children():
 		if not _busy.has(child.get_instance_id()):
 			return child
+	var released: SfxVoice = null
+	for voice: SfxVoice in _voices.values():
+		if voice.pool == pool and voice.is_releasable():
+			if released == null or voice.current_db < released.current_db:
+				released = voice
+	if released != null:
+		released.finish()
+		_forget(released)
+		return released.player
 	if looped:
 		return null
 	var oldest: SfxVoice = null
@@ -494,8 +518,31 @@ func _take_player(pool: Node, looped: bool) -> Node:
 	return victim.player
 
 
+## Stops every voice and every pooled player at once and waits (real time, blocking) until the audio
+## thread has had RELEASE_WAIT_MS since the last player was stopped. Called on teardown.
+func release_all_players() -> void:
+	for voice: SfxVoice in _voices.values():
+		voice.finish()
+		_last_release_ms = Time.get_ticks_msec()
+	_voices.clear()
+	_busy.clear()
+	for pool_name: StringName in [&"Shots3D", &"Shots2D", &"Loops3D", &"Loops2D", &"Unpaused"]:
+		var pool: Node = get_node_or_null(NodePath(String(pool_name)))
+		if pool == null:
+			continue
+		for child: Node in pool.get_children():
+			if child.get(&"stream") != null or bool(child.get(&"playing")):
+				child.call(&"stop")
+				child.set(&"stream", null)
+				_last_release_ms = Time.get_ticks_msec()
+	var wait_ms: int = _last_release_ms + RELEASE_WAIT_MS - Time.get_ticks_msec()
+	if wait_ms > 0:
+		OS.delay_msec(wait_ms)
+
+
 func _forget(voice: SfxVoice) -> void:
 	voice.finish()
+	_last_release_ms = Time.get_ticks_msec()
 	if _voices.get(voice.handle) == voice:
 		_voices.erase(voice.handle)
 	if voice.player != null and is_instance_valid(voice.player):

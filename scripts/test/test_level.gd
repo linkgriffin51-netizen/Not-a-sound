@@ -238,7 +238,7 @@ var _house: HouseLevel = null
 var _map: RID = RID()
 
 
-func run() -> void:
+func run() -> bool:
 	_test_builder_file()
 	Level.clear()
 	Game.go_to_title()
@@ -270,12 +270,8 @@ func run() -> void:
 	await _test_title_and_porch()
 	await _free_house()
 	await _test_debug_start()
-	# Teardown: no level is left; end the run and stop every voice still fading so nothing plays at exit.
-	Game.go_to_title()
-	Sfx.stop_all(0.0)
-	await wait_frames(3)
-	OS.delay_msec(250)  # the audio thread releases stopped playbacks in real time, not per frame
-	await wait_frames(3)
+	Game.go_to_title()  # teardown: no level is left
+	return true
 
 
 # ---- helpers -----------------------------------------------------------------------------------
@@ -343,15 +339,14 @@ func _in_instance(node: Node) -> bool:
 	return node.owner != _house
 
 
-## Frees the house and stops the voices its emitters and actors left fading, so the next house starts
-## with free voice pools (the test builds five houses back to back).
+## Frees the house (the test builds five houses back to back). The voices it leaves fading never block
+## the next house's loops (AudioRuntime releases them first).
 func _free_house() -> void:
 	if _house != null:
 		_house.queue_free()
 		_house = null
 	await wait_frames(2)
 	Level.clear()
-	Sfx.stop_all(0.0)
 	await wait_frames(1)
 
 

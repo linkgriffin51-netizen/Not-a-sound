@@ -82,7 +82,7 @@ var _saved_brightness: float = 1.0
 }
 
 
-func run() -> void:
+func run() -> bool:
 	seed(20261208)
 	_setup()
 	begin_test_run()
@@ -105,6 +105,7 @@ func run() -> void:
 	await _test_death()
 	await _test_escape()
 	_teardown()
+	return true
 
 
 # ------------------------------------------------------------------ setup and helpers

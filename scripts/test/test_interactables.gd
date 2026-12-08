@@ -40,7 +40,7 @@ var _light_changes: int = 0
 var _notes_opened: Array[String] = []
 
 
-func run() -> void:
+func run() -> bool:
 	_setup()
 	begin_test_run()
 	await _test_doors()
@@ -59,6 +59,7 @@ func run() -> void:
 	await _test_extras()
 	await _test_front_door()
 	_teardown()
+	return true
 
 
 # ------------------------------------------------------------------ helpers

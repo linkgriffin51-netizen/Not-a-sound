@@ -1,10 +1,27 @@
 class_name TestCase
 extends Node
 ## Headless assertion harness and phone sandbox (tech.md 3.11).
-## Headless: sets the window to 1920 x 1080, awaits run(), prints `TEST PASS: <test_name>` or one
-## `TEST FAIL: <label>` line per failed check, frees the scene and quits with 0 / 1. A watchdog fails
-## the test after timeout_s * 60 physics frames. Not headless: run() is not called; the scene is an
-## interactive sandbox (begin_test_run() and, if sandbox_hud, the touch HUD).
+## Headless: sets the window to 1920 x 1080, awaits run(), frees the test scene, then prints
+## `TEST PASS: <test_name> (<n> checks)` or one `TEST FAIL: <label>` line per failed check and quits with
+## 0 / 1. A watchdog fails the test after timeout_s * 60 physics frames. Not headless: run() is not
+## called; the scene is an interactive sandbox (begin_test_run() and, if sandbox_hud, the touch HUD).
+##
+## A script error does not stop a GDScript test: the function it happens in is abandoned (it returns the
+## default of its return type) and its caller carries on, so checks are silently skipped. Two guards make
+## such a run fail:
+## 1. run() returns bool and its last statement is `return true`. A script error inside run() itself
+##    makes it return false -> "TEST FAIL: run() did not reach its end".
+## 2. Before printing the result the harness reads this run's engine log (user://logs/godot.log, or the
+##    --log-file path) and fails on every line holding a failure string of tech.md 3.11 (SCRIPT ERROR,
+##    ERROR:, Parse Error, SHADER ERROR). That catches errors in awaited helpers, in the test's part-two
+##    scripts and in game code the test drives, which guard 1 cannot see. If the log cannot be read the
+##    test fails too: a run whose errors cannot be seen never passes.
+## Self-test of the harness: scenes/test/selftest/ (run by tools/run_tests.sh, never a real test).
+
+## The failure strings of tech.md 3.11 / tools/run_tests.sh.
+const FAILURE_MARKERS: Array[String] = ["SCRIPT ERROR", "ERROR:", "Parse Error", "SHADER ERROR"]
+## Failure lines quoted from the log; the rest are counted.
+const MAX_LOG_LINES: int = 8
 
 @export var test_name: String = ""
 @export var timeout_s: float = 30.0  # game seconds = physics frames / 60, not wall-clock
@@ -25,13 +42,16 @@ func _ready() -> void:
 	get_window().size = Vector2i(1920, 1080)
 	get_tree().physics_frame.connect(_on_watchdog_frame)
 	await get_tree().process_frame
-	await run()
+	var reached_end: bool = await run()
+	if not reached_end and not _finished:
+		_failures.append("run() did not reach its end: a script error stopped it part-way")
 	await _finish()
 
 
-## Override; a coroutine; call the checks.
-func run() -> void:
-	pass
+## Override; a coroutine; call the checks. The last statement must be `return true`: a script error in
+## run() makes it return false instead, which fails the test.
+func run() -> bool:
+	return true
 
 
 func check(condition: bool, label: String) -> void:
@@ -73,6 +93,24 @@ func is_headless() -> bool:
 	return DisplayServer.get_name() == "headless"
 
 
+## The failure lines of this run's engine log so far (guard 2). null when the log cannot be read.
+func read_log_failures() -> Variant:
+	var path: String = _log_path()
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ) if path != "" else null
+	if file == null:
+		return null
+	var found: PackedStringArray = PackedStringArray()
+	var lines: PackedStringArray = file.get_as_text().split("\n")
+	for i: int in lines.size():
+		for marker: String in FAILURE_MARKERS:
+			if lines[i].contains(marker):
+				var where: String = lines[i + 1].strip_edges() if i + 1 < lines.size() else ""
+				var suffix: String = " (%s)" % where if where.begins_with("at:") else ""
+				found.append(lines[i].strip_edges() + suffix)
+				break
+	return found
+
+
 func _values_equal(actual: Variant, expected: Variant) -> bool:
 	var numeric: Array[int] = [TYPE_INT, TYPE_FLOAT]
 	if numeric.has(typeof(actual)) and numeric.has(typeof(expected)):
@@ -100,17 +138,40 @@ func _finish() -> void:
 	if _finished:
 		return
 	_finished = true
-	if _failures.is_empty():
-		print("TEST PASS: %s (%d checks)" % [test_name, _checks])
-	else:
-		for label: String in _failures:
-			print("TEST FAIL: %s" % label)
 	get_tree().paused = false
 	for child: Node in get_children():
 		child.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
+	_check_log()
+	if _failures.is_empty():
+		print("TEST PASS: %s (%d checks)" % [test_name, _checks])
+	else:
+		for label: String in _failures:
+			print("TEST FAIL: %s" % label)
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _check_log() -> void:
+	var found: Variant = read_log_failures()
+	if found == null:
+		_failures.append(
+			"harness: cannot read the engine log '%s' to look for errors" % _log_path()
+		)
+		return
+	var lines: PackedStringArray = found
+	for i: int in mini(lines.size(), MAX_LOG_LINES):
+		_failures.append("the log holds an error: %s" % lines[i])
+	if lines.size() > MAX_LOG_LINES:
+		_failures.append("... and %d more error lines in the log" % (lines.size() - MAX_LOG_LINES))
+
+
+func _log_path() -> String:
+	var args: PackedStringArray = OS.get_cmdline_args()
+	var at: int = args.find("--log-file")
+	if at >= 0 and at + 1 < args.size():
+		return args[at + 1]
+	return str(ProjectSettings.get_setting("debug/file_logging/log_path", "user://logs/godot.log"))
 
 
 func _start_sandbox() -> void:

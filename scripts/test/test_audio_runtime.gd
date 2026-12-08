@@ -50,11 +50,11 @@ var _sound_log: Array[Dictionary] = []  # { "group": StringName, "frame": int, "
 var _saved: Dictionary = {}  # node path -> { property: value } restored at the end
 
 
-func run() -> void:
+func run() -> bool:
 	runtime = Sfx.get_backend() as AudioRuntime
 	check(Sfx.has_backend() and runtime != null, "1 Sfx has the AudioRuntime backend")
 	if runtime == null:
-		return
+		return true
 	director = runtime.get_director()
 	spec = SPEC_SCRIPT.new(self, runtime)
 	spec.check_tables()
@@ -93,9 +93,11 @@ func run() -> void:
 	await spec.check_escape_layers()
 	await _test_end_state()
 	await spec.check_beds_back("14 after the death cut and a new run")
+	await spec.check_level_recreate()
 	spec.check_audit(HookFixture.new())
 	await spec.check_real_manifest()
 	_restore()
+	return true
 
 
 func _register_clips() -> void:

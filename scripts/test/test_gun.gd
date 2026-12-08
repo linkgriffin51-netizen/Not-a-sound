@@ -68,7 +68,7 @@ func _ready() -> void:
 		_stalker.force_state(Ids.STALKER_PATROL)
 
 
-func run() -> void:
+func run() -> bool:
 	seed(20261208)
 	_setup()
 	begin_test_run()
@@ -84,6 +84,7 @@ func run() -> void:
 	await _test_hiding()
 	await _test_end_states()
 	_teardown()
+	return true
 
 
 # ------------------------------------------------------------------ setup and helpers

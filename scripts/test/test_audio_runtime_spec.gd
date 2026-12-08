@@ -6,8 +6,35 @@ extends RefCounted
 ## sound.md 1, 2.3, 7.2, 7.3, 9.3-9.5, 10, 12.2 and 13 and tech.md 4.3-4.10 - not from the code).
 ## (b) Rules of sound.md / tech.md that the numbered items do not reach: leaving a run, level_cleared, the
 ## sash at run start, the listener at the feet, one-shot fades, the tension trim / S6 pause / swell /
-## cut layer, the heartbeat levels, the quiet after a stir, cut thunder, escape layers, beds after death.
+## cut layer, the heartbeat levels, the quiet after a stir, cut thunder, escape layers, beds after death,
+## and a level freed and re-created three times in a row (Main's retry / title reload) with every loop
+## sounding each time.
 ## (c) Item 17's audit checks and the real manifest load.
+
+
+## Level-owned 2D loops (beds) that fade out over 1.5 s when their level leaves the tree.
+class LevelBeds:
+	extends Node
+	var count: int = 0
+	var handles: Array[int] = []
+
+	func _ready() -> void:
+		for i: int in count:
+			handles.append(Sfx.play_loop(&"t_loop2d", Sfx.NO_POSITION, 0.5, -20.0))
+
+	func _exit_tree() -> void:
+		for handle: int in handles:
+			Sfx.stop(handle, 1.5)
+
+
+## A node a 3D loop follows (like the stalker's breath) and that never stops it itself.
+class Breather:
+	extends Node3D
+	var handle: int = -1
+
+	func _ready() -> void:
+		handle = Sfx.play_loop_on(&"t_emit_loop", self)
+
 
 const BACKEND_SCENE: String = "res://scenes/audio/audio_runtime.tscn"
 const OFF: float = -80.0
@@ -666,6 +693,51 @@ func check_beds_back(label: String) -> void:
 		)
 
 
+## The level is freed and re-created as Main does on RETRY and on the way to the title (remove the old
+## level, level_cleared, add the new one in the same frame), three times in a row, while playing: the
+## voices the freed level left fading (its emitters' loops, its beds, a loop whose followed node is gone)
+## must not block the new level's loops. Emitters: 6 loop emitters and a followed loop (Loops3D, 10);
+## beds: 6 level loops next to the director's room layers (Loops2D, 12).
+func check_level_recreate() -> void:
+	var clip: SfxClip = SfxClip.new()
+	clip.id = &"t_emit_loop_01"
+	clip.group = &"t_emit_loop"
+	clip.loop = true
+	clip.spatial_3d = true
+	clip.bus = &"Emitters"
+	clip.max_distance = 16.0
+	var wav: AudioStreamWAV = AudioStreamWAV.new()
+	wav.mix_rate = 8000
+	var data: PackedByteArray = PackedByteArray()
+	data.resize(8000)
+	wav.data = data
+	clip.stream = wav
+	Sfx.register_clip(clip)
+	t.check_eq(Game.state, Ids.STATE_PLAYING, "recreate fixture: playing")
+	var room_beds: Array[int] = _layer_handles()
+	var level: Node3D = null
+	for cycle: int in [1, 2, 3]:
+		if level != null:
+			t.remove_child(level)
+			level.queue_free()
+		Level.level_cleared.emit()
+		level = _recreate_level()
+		t.add_child(level)
+		await t.wait_frames(2)
+		var label: String = "level re-created (%d of 3): " % cycle
+		var loops: Array[int] = []
+		for i: int in 6:
+			loops.append(int(level.get_node("Emitter%d" % i).get(&"_handle")))
+		loops.append((level.get_node(^"Breather") as Breather).handle)
+		loops.append_array((level.get_node(^"Beds") as LevelBeds).handles)
+		t.check(loops.all(_sounding), label + "every emitter, followed and bed loop sounds")
+		t.check(not room_beds.is_empty() and room_beds.all(_sounding), label + "room layers stay")
+	t.remove_child(level)
+	level.queue_free()
+	Level.level_cleared.emit()
+	await t.wait_s(1.6)
+
+
 # ---- (c) the audit and the real manifest -------------------------------------------------------
 
 
@@ -769,6 +841,31 @@ func _bus_of(handle: int) -> String:
 func _volume(handle: int) -> float:
 	var voice: SfxVoice = runtime.get_voice(handle)
 	return float(voice.player.get(&"volume_db")) if voice != null else -999.0
+
+
+func _recreate_level() -> Node3D:
+	var level: Node3D = Node3D.new()
+	for i: int in 6:
+		var emitter: SfxEmitter3D = SfxEmitter3D.new()
+		emitter.name = "Emitter%d" % i
+		emitter.sfx_group = &"t_emit_loop"
+		emitter.position = Vector3(float(i) - 2.5, 1.0, 1.0)
+		level.add_child(emitter)
+	var breather: Breather = Breather.new()
+	breather.name = "Breather"
+	breather.position = Vector3(1.0, 1.5, -1.0)
+	level.add_child(breather)
+	var beds: LevelBeds = LevelBeds.new()
+	beds.name = "Beds"
+	beds.count = 6
+	level.add_child(beds)
+	return level
+
+
+## A live voice: playing and not fading out.
+func _sounding(handle: int) -> bool:
+	var voice: SfxVoice = runtime.get_voice(handle)
+	return Sfx.is_playing(handle) and voice != null and not voice.stopping
 
 
 func _layer_handles() -> Array[int]:

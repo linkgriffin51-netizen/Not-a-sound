@@ -50,8 +50,8 @@ docs/specs stay the source of truth.
   kitchen_counter, bed_child (62); props with two heights (sofa, armchairs, rocking_chair, toilet,
   tv_cabinet) use two collider boxes; the fireplace collider includes the chimney breast to the ceiling.
 - Test 16's "loaded through Main" case adds the house under the test node instead of loading main.tscn.
-  The test calls `Sfx.stop_all(0.0)` after freeing each house and waits 250 ms of real time before
-  quitting, so audio playbacks are released before exit.
+  (Its former `Sfx.stop_all(0.0)` / 250 ms teardown workaround was removed in the groundwork stage:
+  the audio runtime now releases fading voices and playbacks itself; see audio_runtime.md.)
 
 ## Verification pass (this pass)
 
@@ -72,5 +72,5 @@ docs/specs stay the source of truth.
   none exist), kitchen tile band, skirting and face trims, window reveals, rain streaks on window_utility.
 - Lightning (P1) and CeilingDust (P1) are wired but not exercised by a test.
 - Not run in Xogot or on a phone; not run through Main's reload loop (integration).
-- `--quit-after` runs of house.tscn end with "N resources still in use at exit": only audio streams
-  (emitter and bed loops) are held - audio_runtime / engine shutdown, not the level.
+- (Fixed in the groundwork stage: `--quit-after` runs of house.tscn no longer report resources
+  still in use at exit.)

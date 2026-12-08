@@ -28,7 +28,7 @@ var _cues: Array[StringName] = []
 var _rain_db: float = 0.0
 
 
-func run() -> void:
+func run() -> bool:
 	var missing: int = 0
 	for line: String in REQUIRED:
 		var parts: PackedStringArray = line.split(" ")
@@ -37,7 +37,7 @@ func run() -> void:
 			check(false, "needs %s (package %s), which does not exist yet" % [parts[0], parts[1]])
 	if not ResourceLoader.exists(MAIN_SCENE):
 		check(false, "needs %s" % MAIN_SCENE)
-		return
+		return true
 	Sfx.sound_played.connect(_on_sound_played)
 	Game.cue_fired.connect(_on_cue_fired)
 	_main = (load(MAIN_SCENE) as PackedScene).instantiate() as Main
@@ -56,6 +56,7 @@ func run() -> void:
 	Game.cue_fired.disconnect(_on_cue_fired)
 	_main.queue_free()
 	await wait_frames(1)
+	return true
 
 
 ## One full loop. Returns false when a stage could not run (the reason is already a failure).
