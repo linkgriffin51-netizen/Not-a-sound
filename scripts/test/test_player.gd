@@ -2,9 +2,8 @@ extends TestCase
 ## Package player, acceptance of tech.md 10.3 (items 1-14). The scene has a 12 x 12 m wood
 ## FloorSurface, a tile strip, one creaky_board zone 0.6 m deep, a wall, a low ceiling, a hiding spot
 ## of each kind (HidingSpotBase) and a StalkerBase stand-in; the player is driven through Controls.
-## Interaction targets are Interactable subclasses made here. Noise is read from NoiseBus, sounds
-## from Sfx.sound_played and a recording SfxBackend (so the audio runtime plays nothing).
-## Not headless (Xogot): the scene is a sandbox to walk, crouch, sprint, hide and use the torch in.
+## Interaction targets are Interactable subclasses made here. Noise from NoiseBus, sounds from
+## Sfx.sound_played and a recording SfxBackend. Not headless (Xogot): a sandbox to walk, hide, use the torch.
 
 
 class RecordingBackend:
@@ -466,13 +465,16 @@ func _test_look() -> void:
 func _test_flashlight() -> void:
 	var light: PlayerFlashlight = _player.flashlight
 	await _place(Vector3(0.0, 0.0, 3.0), 0.0, 4)
-	check(not _player.get_flag(Ids.PFLAG_FLASHLIGHT_ON), "6: torch starts off")
+	check(_player.get_flag(Ids.PFLAG_FLASHLIGHT_ON), "6: torch starts on (brief 2.3)")
 	var frame: int = _frame()
 	await _tap(&"flashlight")
 	await wait_frames(1)
 	var clicks: Array[Dictionary] = _noises_since(frame, "flashlight_click")
 	check_eq(clicks.size(), 1, "6: a tap emits one click noise")
 	check(_all_loudness(clicks, 0.04, 0.001), "6: the click is 0.04")
+	check(not _player.get_flag(Ids.PFLAG_FLASHLIGHT_ON), "6: a tap switches it off")
+	await _tap(&"flashlight")
+	await wait_frames(1)
 	check(_player.get_flag(Ids.PFLAG_FLASHLIGHT_ON), "6: a tap switches it on")
 	var dust: Node3D = _player.get_node(^"Head/Camera/Viewmodel/TorchHand/BeamDust") as Node3D
 	check(dust.visible, "6: beam dust shown while the torch shines")
@@ -866,7 +868,8 @@ func _test_glow_and_layers() -> void:
 	check(meshes.size() >= 7, "12: the torch hand has its meshes")
 	for node: Node in meshes:
 		var mesh: MeshInstance3D = node as MeshInstance3D
-		check_eq(mesh.layers, Ids.render_bit(14), "12: %s on layer 14 only" % mesh.name)
+		if not mesh.top_level:  # the pistol's soot dots (seam 1) are world decals, not viewmodel
+			check_eq(mesh.layers, Ids.render_bit(14), "12: %s on layer 14 only" % mesh.name)
 		check_eq(mesh.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "12: no shadow")
 	var fill: OmniLight3D = (
 		_player.get_node(^"Head/Camera/Viewmodel/TorchHand/HandFill") as OmniLight3D

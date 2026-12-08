@@ -10,6 +10,8 @@ signal swap_started
 signal swap_finished
 
 ## Light (level_art B2.5); colour and energy come from LookSettings.
+## Brief 2.3 / level_art A6.1: the run starts with the torch in hand, ON, at 100 %.
+@export var start_on: bool = true
 @export var cone_deg: float = 24.0
 @export var cone_attenuation: float = 0.7
 @export var cone_attenuation_no_cookie: float = 1.2
@@ -130,6 +132,7 @@ func _ready() -> void:
 	_base_energy = look.flashlight_energy
 	_base_color = look.flashlight_color
 	charge_s = full_charge_s
+	wanted_on = start_on
 	spot_angle = cone_deg
 	spot_range = light_range_m
 	spot_attenuation = range_attenuation

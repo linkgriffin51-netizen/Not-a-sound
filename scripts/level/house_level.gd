@@ -247,9 +247,12 @@ func _start_direct_run() -> void:
 
 
 func _preset_after_breakout() -> void:
-	Game.set_flag(Ids.FLAG_BANK_SMASHED, true)
 	Game.set_flag(Ids.FLAG_STALKER_RELEASED, true)
 	Game.set_menace(1)
+	# The stalker leaves dormant first: bank_smashed would otherwise start a second breakout (cue
+	# s2_started holds every emitter and ducks the ambience until an s2_emerged that never comes).
+	_place_stalker(&"patrol_kitchen_1")
+	Game.set_flag(Ids.FLAG_BANK_SMASHED, true)
 	var bank: Interactable = Level.get_by_id(&"piggy_bank") as Interactable
 	if bank != null:
 		bank.enabled = false
@@ -265,7 +268,6 @@ func _preset_after_breakout() -> void:
 		debris.set_active(true)
 	_give(Ids.ITEM_KEY_STUDY, 1, &"key_study")
 	_warp_player(&"bank_point")
-	_place_stalker(&"patrol_kitchen_1")
 
 
 func _preset_armed() -> void:

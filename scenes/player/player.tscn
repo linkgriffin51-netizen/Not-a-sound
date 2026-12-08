@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/player/player_head.gd" id="2_head"]
@@ -14,6 +14,7 @@
 [ext_resource type="Material" path="res://assets/materials/flat_lens_on.tres" id="12_lens_on"]
 [ext_resource type="Texture2D" path="res://assets/textures/flashlight_cookie.png" id="13_cookie"]
 [ext_resource type="PackedScene" path="res://scenes/fx/beam_dust.tscn" id="14_beam_dust"]
+[ext_resource type="PackedScene" path="res://scenes/gun/pistol.tscn" id="15_pistol"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 resource_local_to_scene = true
@@ -185,6 +186,8 @@ omni_range = 0.5
 [node name="BeamDust" parent="Head/Camera/Viewmodel/TorchHand" instance=ExtResource("14_beam_dust")]
 
 [node name="WeaponMount" type="Node3D" parent="Head/Camera/Viewmodel"]
+
+[node name="Pistol" parent="Head/Camera/Viewmodel/WeaponMount" instance=ExtResource("15_pistol")]
 
 [node name="Movement" type="Node" parent="."]
 script = ExtResource("5_movement")
