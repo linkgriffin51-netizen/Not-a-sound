@@ -202,16 +202,19 @@ func get_point(id: StringName) -> Node3D:
 	return value as Node3D
 
 
-## Every registered point whose id starts with `prefix`, sorted by id.
+## Every registered point whose id starts with `prefix`, sorted by id (as text: patrol_kitchen_1
+## before patrol_kitchen_2).
 func get_points(prefix: String) -> Array[Node3D]:
-	var ids: Array = _points.keys()
-	ids.sort()
-	var result: Array[Node3D] = []
-	for id: StringName in ids:
+	var ids: PackedStringArray = PackedStringArray()
+	for id: StringName in _points.keys():
 		if String(id).begins_with(prefix):
-			var point: Node3D = get_point(id)
-			if point != null:
-				result.append(point)
+			ids.append(String(id))
+	ids.sort()  # by text: sorting StringNames in 4.4 does not sort alphabetically
+	var result: Array[Node3D] = []
+	for id: String in ids:
+		var point: Node3D = get_point(StringName(id))
+		if point != null:
+			result.append(point)
 	return result
 
 
@@ -233,10 +236,11 @@ func room_at(position: Vector3) -> StringName:
 		if volume.contains_point(position):
 			return volume.room_id
 	var best: StringName = &""
-	var best_distance: float = NEAREST_ROOM_M
+	var best_distance: float = INF
 	for volume: RoomVolume in _room_order:
 		var distance: float = volume.distance_to_point(position)
-		if distance <= best_distance:
+		# Strictly nearer only: on a tie the room earlier in Ids.ROOMS keeps it.
+		if distance <= NEAREST_ROOM_M and distance < best_distance:
 			best_distance = distance
 			best = volume.room_id
 	return best

@@ -39,14 +39,20 @@ func has_group(group: StringName) -> bool:
 	return _groups.has(group)
 
 
-## Every group of the manifest (and registered clips), sorted. Note: this name shadows the native
-## Node.get_groups() on purpose (tech.md 3.7 fixes the API); GDScript calls on `Sfx` reach this one.
+## Every group of the manifest (and registered clips), sorted by name. tech.md 3.7 fixes this name,
+## but it shadows the native Node.get_groups(), and Godot 4.4 dispatches an ordinary `Sfx.get_groups()`
+## call to the native method (this node's scene groups). So that every call form gives the sound
+## groups, register_clip also puts this node in a scene group named after each sound group: the native
+## method then returns the same names (unsorted); `Sfx.call(&"get_groups")` reaches this sorted one.
 @warning_ignore("native_method_override")
 func get_groups() -> Array[StringName]:
-	var result: Array[StringName] = []
+	var names: PackedStringArray = PackedStringArray()
 	for group: StringName in _groups.keys():
-		result.append(group)
-	result.sort()
+		names.append(String(group))
+	names.sort()  # by text: sorting StringNames in 4.4 does not sort alphabetically
+	var result: Array[StringName] = []
+	for group_name: String in names:
+		result.append(StringName(group_name))
 	return result
 
 
@@ -82,6 +88,7 @@ func register_clip(clip: SfxClip) -> void:
 	if not _groups.has(clip.group):
 		var clips: Array[SfxClip] = []
 		_groups[clip.group] = clips
+		add_to_group(clip.group)  # see get_groups()
 	(_groups[clip.group] as Array).append(clip)
 	_bags.erase(clip.group)
 
@@ -95,12 +102,11 @@ func get_backend() -> SfxBackend:
 
 
 ## Attaches a playback backend (null detaches) and reads its fallback table. Sfx._ready calls it with
-## the scene at BACKEND_SCENE; tests may call it with a stand-in.
+## the scene at BACKEND_SCENE; tests may swap in a stand-in. A replaced backend is taken out of the
+## tree but not freed: whoever replaces it owns it.
 func set_backend(backend: SfxBackend) -> void:
-	if has_backend() and _backend != backend:
-		if _backend.get_parent() == self:
-			remove_child(_backend)
-			_backend.queue_free()
+	if has_backend() and _backend != backend and _backend.get_parent() == self:
+		remove_child(_backend)
 	_backend = backend
 	_fallbacks = {}
 	if backend == null:
@@ -313,6 +319,8 @@ func _clip_count() -> int:
 
 
 func _load_manifest() -> void:
+	for group: StringName in _groups.keys():
+		remove_from_group(group)
 	_groups.clear()
 	_bags.clear()
 	_last_index.clear()

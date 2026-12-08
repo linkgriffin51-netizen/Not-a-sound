@@ -13,6 +13,9 @@ var _level: Node = null
 var _load_serial: int = 0
 var _post_applied: bool = false
 var _warned: Dictionary = {}
+## The values last given to RenderingServer.global_shader_parameter_set (headless has no renderer to
+## read them back from; test_foundation reads this).
+var _last_globals: Dictionary = {}
 
 @onready var _world_view: SubViewportContainer = $WorldView
 @onready var _world_viewport: SubViewport = $WorldView/WorldViewport
@@ -62,6 +65,7 @@ func apply_look() -> void:
 	_world_view.scale = Vector2.ONE * (n / canvas_scale)
 	RenderingServer.global_shader_parameter_set(&"psx_snap_rows", look.snap_rows)
 	RenderingServer.global_shader_parameter_set(&"psx_affine_amount", look.affine_amount)
+	_last_globals = {&"psx_snap_rows": look.snap_rows, &"psx_affine_amount": look.affine_amount}
 	_apply_post(look)
 
 
