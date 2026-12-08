@@ -1,0 +1,365 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_runtime.gd" id="1_audio_runtime"]
+[ext_resource type="Script" path="res://scripts/audio/audio_director.gd" id="2_audio_director"]
+[ext_resource type="Script" path="res://scripts/audio/bus_mixer.gd" id="3_bus_mixer"]
+[ext_resource type="Script" path="res://scripts/audio/ambience_layers.gd" id="4_ambience_layers"]
+[ext_resource type="Script" path="res://scripts/audio/tension_layer.gd" id="5_tension_layer"]
+[ext_resource type="Script" path="res://scripts/audio/heartbeat.gd" id="6_heartbeat"]
+[ext_resource type="Script" path="res://scripts/audio/thunder.gd" id="7_thunder"]
+
+[node name="AudioRuntime" type="Node"]
+process_mode = 3
+script = ExtResource("1_audio_runtime")
+
+[node name="Shots3D" type="Node" parent="."]
+process_mode = 1
+
+[node name="Voice01" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice02" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice03" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice04" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice05" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice06" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice07" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice08" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice09" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice10" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice11" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice12" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice13" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice14" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice15" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice16" type="AudioStreamPlayer3D" parent="Shots3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Shots2D" type="Node" parent="."]
+process_mode = 1
+
+[node name="Voice01" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice02" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice03" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice04" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice05" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice06" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice07" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice08" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice09" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice10" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice11" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Voice12" type="AudioStreamPlayer" parent="Shots2D"]
+max_polyphony = 1
+
+[node name="Loops3D" type="Node" parent="."]
+process_mode = 1
+
+[node name="Voice01" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice02" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice03" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice04" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice05" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice06" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice07" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice08" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice09" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Voice10" type="AudioStreamPlayer3D" parent="Loops3D"]
+attenuation_model = 0
+max_polyphony = 1
+panning_strength = 1.0
+area_mask = 32
+attenuation_filter_cutoff_hz = 5000.0
+attenuation_filter_db = -24.0
+doppler_tracking = 0
+
+[node name="Loops2D" type="Node" parent="."]
+process_mode = 3
+
+[node name="Voice01" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice02" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice03" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice04" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice05" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice06" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice07" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice08" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice09" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice10" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice11" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Voice12" type="AudioStreamPlayer" parent="Loops2D"]
+max_polyphony = 1
+
+[node name="Unpaused" type="Node" parent="."]
+process_mode = 3
+
+[node name="Voice01" type="AudioStreamPlayer" parent="Unpaused"]
+max_polyphony = 1
+
+[node name="Voice02" type="AudioStreamPlayer" parent="Unpaused"]
+max_polyphony = 1
+
+[node name="Voice03" type="AudioStreamPlayer" parent="Unpaused"]
+max_polyphony = 1
+
+[node name="Voice04" type="AudioStreamPlayer" parent="Unpaused"]
+max_polyphony = 1
+
+[node name="Director" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("2_audio_director")
+
+[node name="Mixer" type="Node" parent="Director"]
+script = ExtResource("3_bus_mixer")
+
+[node name="Ambience" type="Node" parent="Director"]
+script = ExtResource("4_ambience_layers")
+
+[node name="Tension" type="Node" parent="Director"]
+script = ExtResource("5_tension_layer")
+
+[node name="Heartbeat" type="Node" parent="Director"]
+script = ExtResource("6_heartbeat")
+
+[node name="Thunder" type="Node" parent="Director"]
+script = ExtResource("7_thunder")

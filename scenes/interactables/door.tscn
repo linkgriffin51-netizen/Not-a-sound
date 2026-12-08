@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/door.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/materials/door_panel.tres" id="2_leaf"]
+[ext_resource type="Material" path="res://assets/materials/pickup_atlas.tres" id="3_brass"]
+[ext_resource type="Material" path="res://assets/materials/flat_light_strip.tres" id="4_strip"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_leaf"]
+material = ExtResource("2_leaf")
+size = Vector3(0.9, 2.03, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_leaf"]
+size = Vector3(0.9, 2.05, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_knob"]
+material = ExtResource("3_brass")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.05
+radial_segments = 6
+rings = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_strip"]
+material = ExtResource("4_strip")
+size = Vector2(0.86, 0.02)
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_script")
+interactable_type = &"door"
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 0)
+
+[node name="Leaf" type="AnimatableBody3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Hinge/Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+mesh = SubResource("BoxMesh_leaf")
+
+[node name="Shape" type="CollisionShape3D" parent="Hinge/Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("BoxShape3D_leaf")
+
+[node name="Knob" type="Node3D" parent="Hinge/Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1, 0)
+
+[node name="KnobFront" type="MeshInstance3D" parent="Hinge/Leaf/Knob"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.05)
+mesh = SubResource("CylinderMesh_knob")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 0.5)
+
+[node name="KnobBack" type="MeshInstance3D" parent="Hinge/Leaf/Knob"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.05)
+mesh = SubResource("CylinderMesh_knob")
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.5, 0.5)
+
+[node name="Focus" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1, 0)
+
+[node name="LightStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.11)
+visible = false
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_strip")
