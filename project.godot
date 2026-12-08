@@ -1,0 +1,113 @@
+; Engine configuration file.
+; Not a Sound - settings are fixed by docs/specs/tech.md section 1 (package `foundation`).
+
+config_version=5
+
+[application]
+
+config/name="Not a Sound"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+general/ios/session_category=3
+
+[autoload]
+
+Settings="*res://autoload/settings.gd"
+Controls="*res://autoload/controls.gd"
+Inventory="*res://autoload/inventory.gd"
+NoiseBus="*res://autoload/noise_bus.gd"
+Level="*res://autoload/level.gd"
+Sfx="*res://autoload/sfx.gd"
+Game="*res://autoload/game.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+window/ios/hide_home_indicator=true
+window/ios/suppress_ui_gesture=true
+
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+
+[layer_names]
+
+3d_render/layer_1="dynamic"
+3d_render/layer_2="utility_room"
+3d_render/layer_3="kitchen"
+3d_render/layer_4="living_room"
+3d_render/layer_5="foyer"
+3d_render/layer_6="hallway"
+3d_render/layer_7="bathroom"
+3d_render/layer_8="child_bedroom"
+3d_render/layer_9="master_bedroom"
+3d_render/layer_10="study"
+3d_render/layer_11="cellar_stairs"
+3d_render/layer_12="cellar"
+3d_render/layer_13="porch_backdrops"
+3d_render/layer_14="viewmodel"
+3d_render/layer_15="hidden_from_player"
+3d_physics/layer_1="world"
+3d_physics/layer_2="doors"
+3d_physics/layer_3="player"
+3d_physics/layer_4="stalker"
+3d_physics/layer_5="interactables"
+3d_physics/layer_6="rooms"
+3d_physics/layer_7="hazards"
+
+[navigation]
+
+3d/default_cell_size=0.1
+3d/default_cell_height=0.1
+world/map_use_async_iterations=false
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+lights_and_shadows/positional_shadow/atlas_size=1024
+lights_and_shadows/positional_shadow/atlas_size.mobile=1024
+lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=1
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile=0
+
+[shader_globals]
+
+psx_snap_rows={
+"type": "float",
+"value": 180.0
+}
+psx_affine_amount={
+"type": "float",
+"value": 0.0
+}

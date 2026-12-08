@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LookSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/look_settings.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+target_rows = 360
+snap_rows = 180.0
+affine_amount = 0.0
+color_levels = 32
+dither_enabled = true
+background_color = Color(0.0196078, 0.0235294, 0.0313726, 1)
+fog_density = 0.045
+fog_use_depth = false
+fog_depth_end_m = 30.0
+ambient_color = Color(0.101961, 0.133333, 0.188235, 1)
+ambient_energy = 0.1
+glow_color = Color(0.352941, 0.415686, 0.509804, 1)
+glow_energy = 0.12
+glow_range = 3.2
+flashlight_color = Color(1, 0.945098, 0.815686, 1)
+flashlight_energy = 3.0
+camera_fov = 68.0
+camera_far = 30.0
