@@ -302,7 +302,8 @@ func _update_visibility() -> void:
 	var playing: bool = not _hiding
 	var drawn: bool = player != null and player.get_flag(Ids.PFLAG_PISTOL_DRAWN)
 	var target: Interactable = interaction_target
-	if target != null and not is_instance_valid(target):
+	# A freed target compares equal to null but is no null: test validity alone (a taken pickup).
+	if not is_instance_valid(target):
 		target = null
 		interaction_target = null
 	_interact.set_shown(playing and target != null)

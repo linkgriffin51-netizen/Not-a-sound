@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/test/test_playthrough_route.gd" id="1_test"]
+
+[node name="TestPlaythroughRoute" type="Node"]
+script = ExtResource("1_test")
+test_name = "playthrough_route"
+timeout_s = 1800.0

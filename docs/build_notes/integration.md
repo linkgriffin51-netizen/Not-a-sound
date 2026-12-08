@@ -76,3 +76,62 @@ Nothing has been opened in Xogot or run on a phone: shader translation on the de
 T1-T5, touch layout and safe areas on iPhone and iPad, frame rate, and every sound level, filter and
 reverb (only routing, timing and noise events are tested headless). Listen first to the four clips the
 sound coder named (ear_ring_01, door_locked_rattle_01, door_shove_01, cabinet_snap_01).
+
+## Playthrough bot
+
+`scripts/test/playthrough_bot.gd` (class `PlaythroughBot`) plays the real game (main.tscn: the real
+house, player, gun and interactables) only through the player's controls: the stick and look drags of
+`Controls`, the action buttons (press, hold, release), and real `InputEventScreenTouch` events for
+screen buttons (BEGIN, closing a note). It never calls an interactable, door, inventory or the stalker,
+never teleports and never sets a flag; it reads anything it likes to find its way. It follows the baked
+navigation map (paths through closed doors are fine: it opens them), turns the view toward its next
+corner, finds a standing spot for each thing (on the map, the body fits, within reach with a clear line,
+crouching for low things), aims until the interaction system targets it, and records every
+`Sfx.sound_played`, every `NoiseBus` event and the game's state changes. When it cannot do something
+(stuck, no spot, cannot aim) that is a finding, and the test fails on it.
+
+`test_playthrough_route` (scene `scenes/test/test_playthrough_route.tscn`; the route in
+`test_playthrough_route.gd`, its checks split into `test_playthrough_checks.gd` (things in the house)
+and `test_playthrough_body.gd` (footsteps, creaks, stamina, flashlight, hiding)) is the first half of
+an end-to-end playthrough, seed 20261208.
+
+Run it on its own (it also runs last in `tools/run_tests.sh`, logs in `OUT_DIR/playthrough_route/`):
+
+```
+flock <lock> timeout 600 godot --headless --fixed-fps 60 --path projects/not-a-sound \
+    res://scenes/test/test_playthrough_route.tscn -- --log-dir=<dir>
+```
+
+`<dir>/sounds.tsv`: time, group, clip, position, bus, noise loudness - one line per sound, plus a
+`NOISE <tag>` line per noise event (room, source). `<dir>/events.tsv`: game state, cues, objectives,
+thoughts, tutorials, game flags, menace, the stalker's state, sub-step and room, the player's room, movement
+state, flags, hiding, the interaction target and prompt, battery steps, every walk and every interaction
+start and finish, and the bot's findings.
+
+What it covers (590 checks): boot and BEGIN by a real touch, the run-start sounds and tutorials;
+every room of both floors; every door both ways, slow and fast, opened and closed, with the timing of
+the latch, creak and slam; every locked door tried (study, cellar padlock, front door boards, back
+door, window); all nine drawers and the bathroom cabinet opened, emptied and closed both ways; every pickup,
+the fourth battery refused (carry_full) then taken after a swap; all five notes read and closed by a
+tap; every light switch both ways with the bulb and the room's lit state; all seven hiding spots
+(enter, look round to the kind's yaw limit, peek, hold breath to the 7 s gasp, leave); the flashlight
+(clicks, drain against the HUD battery and spare count, the swap, the dark zone gutter, glimmer and
+relight); turn scuffs and stance rustles; sprint to winded with the pants, stamina and refill;
+footsteps counted over measured lanes (tile walk, carpet crouch, wood walk / crouch / sprint, stairs
+walk down and crouch up: group, loudness, step count, cadence), every creaky board and tread with its
+loudness by gait, both debris patches walked and sprinted (0.864, house-wide), and every footstep of
+the run checked against the specs' floor rectangles. The course of brief 2.1 in order up to the
+crowbar: note_01 (the forced stir), note_02 (obj_chain), the bank (wind-up, smash 1.00 after 0.8 s,
+key drop), S2 with its cues and obj_hide while hiding, the study key, the study (unlock, the deadbolt
+key: menace 2, the pistol: draw, reload, holster), kitchen debris, the cellar in the dark, the crowbar
+(obj_exit), and it stops at the front door with the Pry prompt.
+
+How the stalker is held (the one test-only measure): it is really dormant until the bank; the smash
+and the whole breakout play for real; once it leaves `breakout` the test forces `retreat` with a
+duration of a day (`force_state` data key `duration`), so it flees to its nest and cowers, harmless
+and deaf to anything below 0.85. The route makes no house-wide noise after that.
+
+What it does not cover: anything with the stalker awake (S3 lesson, searches, chases, deaths, S6 at
+the crowbar, the front door boards, deadbolt and escape: the second half); the gunshot; the pause
+menu; the low-battery stutter and `tut_battery_swap`, `tut_hold_breath` (the torch never runs low;
+breath is taught in the lesson); what anything looks or sounds like.
