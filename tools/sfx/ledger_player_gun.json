@@ -1,0 +1,2895 @@
+{
+ "format": 1,
+ "batch": "player_gun",
+ "created_at": "2026-12-08T05:12:01+00:00",
+ "clips": [
+  {
+   "id": "pistol_shot_01",
+   "node_id": "TY5dphAttZy4l8ij5cyg",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:14:59+00:00",
+     "session_id": "kIdhHV6Od4Q9ZmzjIf4d",
+     "generation_id": "CgyBEnlKN5mDifwmA36Q",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "TY5dphAttZy4l8ij5cyg",
+     "credits": 16.666666666666664,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/kIdhHV6Od4Q9ZmzjIf4d/CgyBEnlKN5mDifwmA36Q/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=Lff6otNEOALgkJI3u7tIyfrOSEQ=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pistol_shot_01__CgyBEnlKN5mDifwmA36Q.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:39+00:00",
+     "raw_bytes": 66070,
+     "raw_sha256": "9151c18d9c8a887ace0e34ecbe9159bcec68dcc074403ccccdd770035db4d8a2",
+     "raw_duration_s": 3.0,
+     "fetched_at": "2026-12-08T05:15:41+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 3.030204
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:44+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 3.0,
+      "lead_ms": 0.0,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0006,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.6737,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.9792,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 2406.2436,
+       "loud100_centroid_hz": 2285.9155,
+       "above_m20_run_s": 0.17
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.6737
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/pistol_shot_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2406.2436
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pistol_shot_02",
+   "node_id": "ziz6YgRr7rKYHLx1Gd06",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:00+00:00",
+     "session_id": "c0EoeuJV2PDNBsKX2WEF",
+     "generation_id": "CzN1MNhVaUXx8lFtGeEl",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "ziz6YgRr7rKYHLx1Gd06",
+     "credits": 16.666666666666664,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/c0EoeuJV2PDNBsKX2WEF/CzN1MNhVaUXx8lFtGeEl/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=e3-Vh6kTQq38tfNsGcK-zo1NH9o=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pistol_shot_02__CzN1MNhVaUXx8lFtGeEl.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 66070,
+     "raw_sha256": "67822d98f034a3296067cb8b477ca5448541b643f8e5a4c1e4cc9aee0ac5da8f",
+     "raw_duration_s": 3.0,
+     "fetched_at": "2026-12-08T05:15:42+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 3.030204
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:45+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 3.0,
+      "lead_ms": 0.0,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0009,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.9057,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -27.1178,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 3640.5064,
+       "loud100_centroid_hz": 3717.6199,
+       "above_m20_run_s": 0.11
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.9057
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/pistol_shot_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3640.5064,
+       "max_corr": {
+        "pistol_shot_01": 0.1332
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pistol_dry_01",
+   "node_id": "F1e8wK84SurJPursoWop",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:00+00:00",
+     "session_id": "t2V9gk8S7wA2Acnhu7gc",
+     "generation_id": "uBWrF6rKuqxcb5KdQRHi",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "F1e8wK84SurJPursoWop",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/t2V9gk8S7wA2Acnhu7gc/uBWrF6rKuqxcb5KdQRHi/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=5rBejFO4-cKVUc2y58hTy9jdWt8=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pistol_dry_01__uBWrF6rKuqxcb5KdQRHi.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "0667b172369a940b6ca800ef207da845914cb6e2a79eaa8c55126dd432f481b4",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:15:42+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:45+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 0.0,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.1861,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.1222,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.7686,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 7498.7675,
+       "loud100_centroid_hz": 7498.7789,
+       "above_m20_run_s": 0.03
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.1222
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/pistol_dry_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 7498.7675
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "reload_mag_out_01",
+   "node_id": "awn5t4YaP4mbY3ohNSZR",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:00+00:00",
+     "session_id": "RCatlZgozpVqboqSFokX",
+     "generation_id": "GS2rp9rndGI7vomIAPoE",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "awn5t4YaP4mbY3ohNSZR",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/RCatlZgozpVqboqSFokX/GS2rp9rndGI7vomIAPoE/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=-EyPpv134gUYWKQVVS9mZgGgtMI=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/reload_mag_out_01__GS2rp9rndGI7vomIAPoE.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "1779852ff2363ca45ae20cb502d1c32b24c0914fa25f77a5cad18bf0bb31f5e8",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:15:42+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:45+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0018,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.1721,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -27.8962,
+       "onsets": 1,
+       "onset_times_s": [
+        0.02
+       ],
+       "centroid_hz": 6292.7937,
+       "loud100_centroid_hz": 6331.4992,
+       "above_m20_run_s": 0.01
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.1721
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/reload_mag_out_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 6292.7937
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "reload_mag_in_01",
+   "node_id": "KzTbAmq0bnPH5T4qLKJV",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:00+00:00",
+     "session_id": "qjiPGspjGS7T19vrtXpG",
+     "generation_id": "TsiVxPItksv3r0PPGPp0",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "KzTbAmq0bnPH5T4qLKJV",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/qjiPGspjGS7T19vrtXpG/TsiVxPItksv3r0PPGPp0/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=IZUhJDtu2dqP3XMjoGtIfpHH3Lw=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/reload_mag_in_01__TsiVxPItksv3r0PPGPp0.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "16e56e78025a22e35b0b986158e7a131be1c15f82374e21a71cad87a61089f5f",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:15:43+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:46+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0015,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.2644,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -27.2374,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0075
+       ],
+       "centroid_hz": 5712.2195,
+       "loud100_centroid_hz": 5722.7215,
+       "above_m20_run_s": 0.0175
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.2644
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/reload_mag_in_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 5712.2195
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "reload_slide_01",
+   "node_id": "Tx4p264P8OHXC0CWijFd",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:00+00:00",
+     "session_id": "V32nsJeWEgULNuSB15FA",
+     "generation_id": "pCa3BT5fbPtcdc5xWNHO",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "Tx4p264P8OHXC0CWijFd",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/V32nsJeWEgULNuSB15FA/pCa3BT5fbPtcdc5xWNHO/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=-nB-Aesf4G6Om_HrLveJWZoEPoA=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/reload_slide_01__pCa3BT5fbPtcdc5xWNHO.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "c3ef162781627a68b99f3c847699f4dd3dc7d5791509c333582bda10ffede542",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:15:43+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:46+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0015,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.3567,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -27.1543,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0175
+       ],
+       "centroid_hz": 6245.4271,
+       "loud100_centroid_hz": 6587.4871,
+       "above_m20_run_s": 0.035
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3567
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/reload_slide_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 6245.4271
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "casing_hard_01",
+   "node_id": "WC19JEZXCbEklWeh1zt5",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:00+00:00",
+     "session_id": "16E8ETaLSlqXlyFDhexu",
+     "generation_id": "GnBoUYmlFWjer48oQjv2",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "WC19JEZXCbEklWeh1zt5",
+     "credits": 2.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/16E8ETaLSlqXlyFDhexu/GnBoUYmlFWjer48oQjv2/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=Y5vyRdzbYhfkhR2nwJBZ7femev4=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/casing_hard_01__GnBoUYmlFWjer48oQjv2.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 30961,
+     "raw_sha256": "e71fedf6174357562414e3af91df9de14cce8556a1d35769b3c4947bd1717e1c",
+     "raw_duration_s": 0.8,
+     "fetched_at": "2026-12-08T05:15:43+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.835918
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:46+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.8,
+      "lead_ms": 0.0,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0016,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.2943,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.8256,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 8206.3637,
+       "loud100_centroid_hz": 8272.7638,
+       "above_m20_run_s": 0.0325
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.2943
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/casing_hard_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 8206.3637
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "casing_soft_01",
+   "node_id": "ZWQWHKhVdisCo0T0SjPg",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:00+00:00",
+     "session_id": "oKP5vwznk3Kebmm2wPQZ",
+     "generation_id": "2jREVoqZposlKIW3ZfhR",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "ZWQWHKhVdisCo0T0SjPg",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/oKP5vwznk3Kebmm2wPQZ/2jREVoqZposlKIW3ZfhR/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=y7VYLdnaQnsirTSjGjvo1pI_8IA=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/casing_soft_01__2jREVoqZposlKIW3ZfhR.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "5153195b21bb4a83c5f73d91b7f3eaad4400fd4719d2332912549aacfc532eae",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:15:44+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:46+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0007,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.3442,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.9284,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 6815.552,
+       "loud100_centroid_hz": 7133.5054,
+       "above_m20_run_s": 0.015
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3442
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/casing_soft_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 6815.552
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pistol_draw_01",
+   "node_id": "I7PMwIJSDrUXDvgPxgEH",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:01+00:00",
+     "session_id": "8usruLGR4AhhdcXK6I5e",
+     "generation_id": "RgH00f7uMkypPJfbFVDb",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "I7PMwIJSDrUXDvgPxgEH",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/8usruLGR4AhhdcXK6I5e/RgH00f7uMkypPJfbFVDb/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=_LLti9RhbY2AaKO8vT3Qioq0Pjc=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pistol_draw_01__RgH00f7uMkypPJfbFVDb.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:40+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "500d8df456c30422c8ab350cfdccac5f34a2e48df983aef45c0db0d2f1afc8ca",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:15:44+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:47+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.002,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.3317,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -19.8889,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 4549.9995,
+       "loud100_centroid_hz": 4557.3092,
+       "above_m20_run_s": 0.145
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3317
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/pistol_draw_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4549.9995
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ear_ring_01",
+   "node_id": "wtCnfqIsUjmABLVJ7U6F",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:15:01+00:00",
+     "session_id": "QMzN8w6Go7CflNBjFShR",
+     "generation_id": "0N1Ckzrjts1LlD0nVves",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "wtCnfqIsUjmABLVJ7U6F",
+     "credits": 10.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/QMzN8w6Go7CflNBjFShR/0N1Ckzrjts1LlD0nVves/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=bIKq4s28sgLFCO3YImMC2vOf_9g=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/ear_ring_01__0N1Ckzrjts1LlD0nVves.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:15:41+00:00",
+     "raw_bytes": 66070,
+     "raw_sha256": "9b3199d707789da409e30a325d1f065eeea0edc3e1ae3fc2f9ef8bdbb75c6586",
+     "raw_duration_s": 3.0,
+     "fetched_at": "2026-12-08T05:15:44+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 3.030204
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:15:47+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 3.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 4,
+      "tail_removed_s": 0.0019,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 2.2,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -22.2847,
+       "onsets": 4,
+       "onset_times_s": [
+        0.005,
+        0.085,
+        0.5775,
+        1.06
+       ],
+       "centroid_hz": 8626.5088,
+       "loud100_centroid_hz": 8348.3218,
+       "above_m20_run_s": 0.195
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.2
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/gun/ear_ring_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 8626.5088
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flashlight_click_01",
+   "node_id": "fo1C2bbphIrNhG1ZXkPe",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:11+00:00",
+     "session_id": "MUVVA8lViVP4ylYyUqNw",
+     "generation_id": "PsXwjvwi2dL08jPOB9iy",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "fo1C2bbphIrNhG1ZXkPe",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/MUVVA8lViVP4ylYyUqNw/PsXwjvwi2dL08jPOB9iy/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=A4O0rCWygAAhygGhR-MvDg_1Y00=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/flashlight_click_01__PsXwjvwi2dL08jPOB9iy.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:51+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "39e380f5b71b5a3f15186fea24474af730fed00e0c1cf0d99241433df790ffab",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:16:52+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:55+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0024,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.0973,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -26.5791,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0225
+       ],
+       "centroid_hz": 6728.8217,
+       "loud100_centroid_hz": 6728.8217,
+       "above_m20_run_s": 0.01
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.0973
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_click_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 6728.8217
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flashlight_die_01",
+   "node_id": "hL58hidaj7Ym1mba3Qvs",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:12+00:00",
+     "session_id": "DVHL4A6fWJKLqr6Wc1Vd",
+     "generation_id": "iEmJnnzwXHNatOp3Oy3Y",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "hL58hidaj7Ym1mba3Qvs",
+     "credits": 2.333333333333333,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/DVHL4A6fWJKLqr6Wc1Vd/iEmJnnzwXHNatOp3Oy3Y/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=5DNWIX40Fxjb_yRnxO-FtyAek4Q=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/flashlight_die_01__iEmJnnzwXHNatOp3Oy3Y.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:51+00:00",
+     "raw_bytes": 29289,
+     "raw_sha256": "f848145283eb0f61c6422cdbf2ee1ab16dfe90bba7c0322677775429b0cac2e3",
+     "raw_duration_s": 0.6802,
+     "fetched_at": "2026-12-08T05:16:53+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.731429
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:56+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6802,
+      "lead_ms": 0.0,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0003,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.6186,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.3176,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 8956.3253,
+       "loud100_centroid_hz": 9236.2063,
+       "above_m20_run_s": 0.265
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.6186
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_die_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 8956.3253
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flashlight_stutter_01",
+   "node_id": "Cml9ewfOXladu4cWt7De",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "left_out",
+   "verdict": "reroll",
+   "reason": "check: stutter above -20 dB for 288 ms (>= 80)",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:12+00:00",
+     "session_id": "u1kJHKwVVAINLixIbdmP",
+     "generation_id": "fheGtFYpriRSWKshbGq2",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "Cml9ewfOXladu4cWt7De",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/u1kJHKwVVAINLixIbdmP/fheGtFYpriRSWKshbGq2/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=RjgPhVdxAf0MtIIxn0gPzOW4i2g=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/flashlight_stutter_01__fheGtFYpriRSWKshbGq2.mp3",
+     "verdict": "reroll",
+     "reason": "check: stutter above -20 dB for 202 ms (>= 80)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:51+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "3fd11bee3a52754dbc1e0cd4abe9b5f69443efbf61445653b023e6289922dba6",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:16:53+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:56+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 0.0907,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0007,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.3018,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.0058,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 11616.999,
+       "loud100_centroid_hz": 11827.4223,
+       "above_m20_run_s": 0.2025
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3018
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_stutter_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:17:58+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "stutter above -20 dB for 202 ms (>= 80)"
+      ],
+      "info": {
+       "centroid_hz": 11616.999,
+       "above_m20_run_s": 0.2025
+      }
+     }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T05:18:25+00:00",
+     "session_id": "OT0eLJETGpuiqy9NFbz9",
+     "generation_id": "HfUhArx6nEOu53eFbzt2",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "Cml9ewfOXladu4cWt7De",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/OT0eLJETGpuiqy9NFbz9/HfUhArx6nEOu53eFbzt2/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=0vrdAw2vnfzXNPbfpQfNl8V6P3k=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/flashlight_stutter_01__HfUhArx6nEOu53eFbzt2.mp3",
+     "verdict": "reroll",
+     "reason": "check: stutter above -20 dB for 232 ms (>= 80)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:19:01+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "046ba3e54b6d99d8e3525482b1c53fc6bd31a1c478febc6bc50daff0131a32d5",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:19:02+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:19:03+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0005,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.439,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -19.6842,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 11864.7156,
+       "loud100_centroid_hz": 12451.0969,
+       "above_m20_run_s": 0.2325
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.439
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_stutter_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:19:10+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "stutter above -20 dB for 232 ms (>= 80)"
+      ],
+      "info": {
+       "centroid_hz": 11864.7156,
+       "above_m20_run_s": 0.2325
+      }
+     }
+    },
+    {
+     "n": 3,
+     "recorded_at": "2026-12-08T05:19:26+00:00",
+     "session_id": "kP7OmFpxbBCZ4bFdscvp",
+     "generation_id": "w7k0ST9PPePt0W0zwW2Q",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "Cml9ewfOXladu4cWt7De",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/kP7OmFpxbBCZ4bFdscvp/w7k0ST9PPePt0W0zwW2Q/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=L67NBvktpi3_ABsNCUCwHoRR7oI=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/flashlight_stutter_01__w7k0ST9PPePt0W0zwW2Q.mp3",
+     "verdict": "reroll",
+     "reason": "check: stutter above -20 dB for 288 ms (>= 80)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:19:59+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "e2c1f9860d0e0d002e25c5b9465c0cb7a7db76304a3ceb270ac55aac8e5bea82",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:20:00+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:20:01+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 0.0227,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.001,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.4789,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -18.7257,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 10595.6747,
+       "loud100_centroid_hz": 11000.5868,
+       "above_m20_run_s": 0.2875
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.4789
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_stutter_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:07+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "stutter above -20 dB for 288 ms (>= 80)"
+      ],
+      "info": {
+       "centroid_hz": 10595.6747,
+       "above_m20_run_s": 0.2875
+      }
+     }
+    }
+   ],
+   "left_out_at": "2026-12-08T05:20:07+00:00",
+   "notes": [
+    "2026-12-08T05:20:07+00:00 removed /home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_stutter_01.wav (left out)"
+   ]
+  },
+  {
+   "id": "flashlight_buzz_01",
+   "node_id": "0XjAZ58wd5KXyuZlVodQ",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:12+00:00",
+     "session_id": "7E9vENw5uIvoGtbiCC7j",
+     "generation_id": "JM6BTrR9ldbH1WjgCmbm",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "0XjAZ58wd5KXyuZlVodQ",
+     "credits": 2.333333333333333,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/7E9vENw5uIvoGtbiCC7j/JM6BTrR9ldbH1WjgCmbm/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=CTYCLDseg3odjUu8zbZJgQ6VWg0=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/flashlight_buzz_01__JM6BTrR9ldbH1WjgCmbm.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:51+00:00",
+     "raw_bytes": 29289,
+     "raw_sha256": "ee80e49567e898223a1f10c6832b5eb6659679a2eba694fd87a06d311a168acb",
+     "raw_duration_s": 0.6802,
+     "fetched_at": "2026-12-08T05:16:53+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.731429
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:56+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6802,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0004,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.6111,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -10.6949,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 2296.3178,
+       "loud100_centroid_hz": 2149.2317,
+       "above_m20_run_s": 0.4975
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.6111
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_buzz_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2296.3178,
+       "above_m20_run_s": 0.4975
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flashlight_cap_01",
+   "node_id": "9QVeSTrXmbVVGtM4kYeY",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:12+00:00",
+     "session_id": "kj2FWrpwfOvzlHGqJIKw",
+     "generation_id": "qVCL4U91ZDZRtLMjyeSZ",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "9QVeSTrXmbVVGtM4kYeY",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/kj2FWrpwfOvzlHGqJIKw/qVCL4U91ZDZRtLMjyeSZ/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=0ZxONWe5dntVmu4VxzT4kNTFBfg=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/flashlight_cap_01__qVCL4U91ZDZRtLMjyeSZ.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:51+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "3c96fa9bcb1fc10e770a7c86fe8bd9c453f72f7c07533fe82f79dc34ed5cb752",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:16:54+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:56+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0024,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.1147,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.2275,
+       "onsets": 1,
+       "onset_times_s": [
+        0.055
+       ],
+       "centroid_hz": 5740.3606,
+       "loud100_centroid_hz": 5741.4371,
+       "above_m20_run_s": 0.0125
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.1147
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/flashlight_cap_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 5740.3606
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "battery_slide_01",
+   "node_id": "cvPRt7Rb2rzvbGg553lk",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:12+00:00",
+     "session_id": "TEFazaxvOMJSakdvObRv",
+     "generation_id": "foS6moWkBSGHdTeFrc1J",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "cvPRt7Rb2rzvbGg553lk",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/TEFazaxvOMJSakdvObRv/foS6moWkBSGHdTeFrc1J/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=VXd111MrTqWysYxDHMQe2FtnyVY=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/battery_slide_01__foS6moWkBSGHdTeFrc1J.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:51+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "e83f55cca2494dbc505323037f531cb00c77e486ccad81a65536177b2efb7fda",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:16:54+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:57+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0017,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.1771,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -28.2004,
+       "onsets": 1,
+       "onset_times_s": [
+        0.1075
+       ],
+       "centroid_hz": 4799.8277,
+       "loud100_centroid_hz": 4798.6271,
+       "above_m20_run_s": 0.0125
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.1771
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/flashlight/battery_slide_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4799.8277
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pant_winded_01",
+   "node_id": "9ei5lhIFscx8erUqVcQ1",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:56+00:00",
+     "session_id": "zxwls4fDbXC7B0z4OifJ",
+     "generation_id": "rPpL4CvGlcc4VrxYPjiz",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "9ei5lhIFscx8erUqVcQ1",
+     "credits": 3.0000000000000004,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/zxwls4fDbXC7B0z4OifJ/rPpL4CvGlcc4VrxYPjiz/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=buShJrfIRtxBdhPEA9nICBTHz5s=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pant_winded_01__rPpL4CvGlcc4VrxYPjiz.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:36+00:00",
+     "raw_bytes": 32215,
+     "raw_sha256": "df505471fdc5cd8ef0ce474c9e69ca27ffe7f6decbd9cf4566845d9f356a2f82",
+     "raw_duration_s": 0.88,
+     "fetched_at": "2026-12-08T05:13:38+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.914286
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:40+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.88,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0015,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.5937,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.8298,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 3036.173,
+       "loud100_centroid_hz": 2839.5696,
+       "above_m20_run_s": 0.29
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5937
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/pant_winded_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3036.173,
+       "voice_centroid_ratio": 0.872
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pant_winded_02",
+   "node_id": "lLoWOw3QDO9roiqUdUxD",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:56+00:00",
+     "session_id": "a8ndHwv5gIv3opbw9FgT",
+     "generation_id": "sQHemxHkcVwqDiBHsQ55",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "lLoWOw3QDO9roiqUdUxD",
+     "credits": 3.0000000000000004,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/a8ndHwv5gIv3opbw9FgT/sQHemxHkcVwqDiBHsQ55/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=qIFqE6UqQg9fiTP6NJ-kCuSTQh4=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pant_winded_02__sQHemxHkcVwqDiBHsQ55.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:36+00:00",
+     "raw_bytes": 32215,
+     "raw_sha256": "8d7e09f47c7fa88edc95a05f7d100f8b133b3f454206f292d8c322819e452913",
+     "raw_duration_s": 0.88,
+     "fetched_at": "2026-12-08T05:13:38+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.914286
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:40+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.88,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0022,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.7732,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -19.2314,
+       "onsets": 1,
+       "onset_times_s": [
+        0.18
+       ],
+       "centroid_hz": 3665.9985,
+       "loud100_centroid_hz": 3886.2426,
+       "above_m20_run_s": 0.3
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.7732
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/pant_winded_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3665.9985,
+       "voice_centroid_ratio": 1.0529,
+       "max_corr": {
+        "pant_winded_01": 0.1183
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breath_fear_01",
+   "node_id": "ADGlFtaHsAXMkJOEqhLQ",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:57+00:00",
+     "session_id": "dtizdG23rhXcPGp50D1R",
+     "generation_id": "gmMfGOZ6KgzxfpP7i9I0",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "ADGlFtaHsAXMkJOEqhLQ",
+     "credits": 6.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/dtizdG23rhXcPGp50D1R/gmMfGOZ6KgzxfpP7i9I0/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=Tj_oLw_DpWsSatOdRxOdVp9VECU=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_fear_01__gmMfGOZ6KgzxfpP7i9I0.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:36+00:00",
+     "raw_bytes": 50187,
+     "raw_sha256": "9c44c0676f359ee35b96ac32e0d026f038d337c4ff4d5b896a7dcaf5271a4625",
+     "raw_duration_s": 2.0,
+     "fetched_at": "2026-12-08T05:13:38+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 2.037551
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:41+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0007,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.7011,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.2419,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 3670.5533,
+       "loud100_centroid_hz": 4035.9324,
+       "above_m20_run_s": 0.4225
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.7011
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_fear_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3670.5533,
+       "voice_centroid_ratio": 1.0542
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breath_fear_02",
+   "node_id": "3yGwyg1IZ6XvaM5sBzxq",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "left_out",
+   "verdict": "reroll",
+   "reason": "check: voice centroid 1.65 x median of 9 player-voice clips (outside 0.7-1.4)",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:57+00:00",
+     "session_id": "pelWLLFefRVOyZ2n0glu",
+     "generation_id": "PmvxXoBeK715nqksn2sU",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "3yGwyg1IZ6XvaM5sBzxq",
+     "credits": 6.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/pelWLLFefRVOyZ2n0glu/PmvxXoBeK715nqksn2sU/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=JohxWnI_19oN0W359A0G1OqOe4M=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_fear_02__PmvxXoBeK715nqksn2sU.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 1.78 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:36+00:00",
+     "raw_bytes": 50187,
+     "raw_sha256": "c8e31ce4ce288fc19a63de111f1eaa25d7539ca2e00e1ea5da5aa411bfc32afe",
+     "raw_duration_s": 2.0,
+     "fetched_at": "2026-12-08T05:13:38+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 2.037551
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:41+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0021,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.5889,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.009,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 6509.7155,
+       "loud100_centroid_hz": 7047.5282,
+       "above_m20_run_s": 0.4425
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.5889
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_fear_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:17:58+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 1.78 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 6509.7155,
+       "voice_centroid_ratio": 1.7757,
+       "max_corr": {
+        "breath_fear_01": 0.0388
+       }
+      }
+     }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T05:18:25+00:00",
+     "session_id": "bXHxjsr9UZYAu1zWrBTH",
+     "generation_id": "liAnQWom8QIfr4zmNG0u",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "3yGwyg1IZ6XvaM5sBzxq",
+     "credits": 6.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/bXHxjsr9UZYAu1zWrBTH/liAnQWom8QIfr4zmNG0u/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=baLAyqB56Ar3CuctwlOZkqJQr-s=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_fear_02__liAnQWom8QIfr4zmNG0u.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 1.73 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:19:01+00:00",
+     "raw_bytes": 50187,
+     "raw_sha256": "6aa8fcb1f8384afc0b9f2a001c8e11074f8a7ea8dbb8211de113184426e919fd",
+     "raw_duration_s": 2.0,
+     "fetched_at": "2026-12-08T05:19:02+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 2.037551
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:19:04+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0011,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.5914,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -21.4624,
+       "onsets": 1,
+       "onset_times_s": [
+        0.015
+       ],
+       "centroid_hz": 6329.7635,
+       "loud100_centroid_hz": 6690.1957,
+       "above_m20_run_s": 0.1075
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.5914
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_fear_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:19:10+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 1.73 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 6329.7635,
+       "voice_centroid_ratio": 1.7266,
+       "max_corr": {
+        "breath_fear_01": 0.0499
+       }
+      }
+     }
+    },
+    {
+     "n": 3,
+     "recorded_at": "2026-12-08T05:19:26+00:00",
+     "session_id": "kg0qCSkwvo87B0Vuotqm",
+     "generation_id": "vJxw9Qx0reKhtKCB7IMl",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "3yGwyg1IZ6XvaM5sBzxq",
+     "credits": 6.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/kg0qCSkwvo87B0Vuotqm/vJxw9Qx0reKhtKCB7IMl/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=aOf6JHWCQK1H2R2XWOx2xdLWlv0=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_fear_02__vJxw9Qx0reKhtKCB7IMl.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 1.65 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:19:59+00:00",
+     "raw_bytes": 50187,
+     "raw_sha256": "b8c07a761649d5271198eb92f4ead890937b075b3d25d737f1b1f74243b31e34",
+     "raw_duration_s": 2.0,
+     "fetched_at": "2026-12-08T05:20:01+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 2.037551
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:20:01+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0011,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.6263,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.9101,
+       "onsets": 1,
+       "onset_times_s": [
+        0.005
+       ],
+       "centroid_hz": 6043.9813,
+       "loud100_centroid_hz": 6081.1514,
+       "above_m20_run_s": 0.1975
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.6263
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_fear_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:07+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 1.65 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 6043.9813,
+       "voice_centroid_ratio": 1.6487,
+       "max_corr": {
+        "breath_fear_01": 0.0491
+       }
+      }
+     }
+    }
+   ],
+   "left_out_at": "2026-12-08T05:20:07+00:00",
+   "notes": [
+    "2026-12-08T05:20:07+00:00 removed /home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_fear_02.wav (left out)"
+   ]
+  },
+  {
+   "id": "breath_fear_03",
+   "node_id": "YASKFm4q1yjARkZFGw11",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:57+00:00",
+     "session_id": "J9tJJWGlPXNmqQz4knhN",
+     "generation_id": "PB4XhnlrJwnTE5hpcylF",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "YASKFm4q1yjARkZFGw11",
+     "credits": 6.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/J9tJJWGlPXNmqQz4knhN/PB4XhnlrJwnTE5hpcylF/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=tLv5OiZTjLhcaMyTO9w7s2MUEPw=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_fear_03__PB4XhnlrJwnTE5hpcylF.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 1.46 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:36+00:00",
+     "raw_bytes": 50187,
+     "raw_sha256": "8587258aebaeea5afe55a3494cdbaf90c3ed9b13c385fa2d078b6f9dc99ce856",
+     "raw_duration_s": 2.0,
+     "fetched_at": "2026-12-08T05:13:39+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 2.037551
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:41+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0023,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.7311,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -21.2584,
+       "onsets": 1,
+       "onset_times_s": [
+        0.015
+       ],
+       "centroid_hz": 5340.4929,
+       "loud100_centroid_hz": 5617.2455,
+       "above_m20_run_s": 0.48
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.7311
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_fear_03.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:17:58+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 1.46 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 5340.4929,
+       "voice_centroid_ratio": 1.4568,
+       "max_corr": {
+        "breath_fear_01": 0.0363,
+        "breath_fear_02": 0.0267
+       }
+      }
+     }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T05:18:26+00:00",
+     "session_id": "0z88WknkVLogZjkdB8pe",
+     "generation_id": "JYv1gzzw0YzVd7mXw8wA",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "YASKFm4q1yjARkZFGw11",
+     "credits": 6.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/0z88WknkVLogZjkdB8pe/JYv1gzzw0YzVd7mXw8wA/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=uoMwljffhVlGb6Faz_AFQWwZo9A=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_fear_03__JYv1gzzw0YzVd7mXw8wA.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:19:01+00:00",
+     "raw_bytes": 50187,
+     "raw_sha256": "692eb6dbbfee17e6bf223350b748ebc4bc56ad794e6bf7b2de8bd7b891912f80",
+     "raw_duration_s": 2.0,
+     "fetched_at": "2026-12-08T05:19:03+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 2.037551
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:19:04+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0005,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.8932,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.7423,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 4710.0172,
+       "loud100_centroid_hz": 4793.3361,
+       "above_m20_run_s": 0.3125
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.8932
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_fear_03.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4710.0172,
+       "voice_centroid_ratio": 1.3527,
+       "max_corr": {
+        "breath_fear_01": 0.0414
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breath_hold_in_01",
+   "node_id": "kqSN15ikl5zEhy5tqwuT",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "left_out",
+   "verdict": "reroll",
+   "reason": "check: voice centroid 1.69 x median of 9 player-voice clips (outside 0.7-1.4)",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:57+00:00",
+     "session_id": "fPTIyV83yHYIgzmpshnv",
+     "generation_id": "fxLvY9GZi9yrGqQIiksq",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "kqSN15ikl5zEhy5tqwuT",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/fPTIyV83yHYIgzmpshnv/fxLvY9GZi9yrGqQIiksq/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=h828XW5M1F5WH9VNlyLaPnjsL-c=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_hold_in_01__fxLvY9GZi9yrGqQIiksq.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 1.65 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:37+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "6a4ca03291c53b3a53e77b617c6aef71286b22b222c9de0f8770c3dd34828ea9",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:13:39+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:42+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0022,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.3417,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -18.1805,
+       "onsets": 1,
+       "onset_times_s": [
+        0.005
+       ],
+       "centroid_hz": 6032.9646,
+       "loud100_centroid_hz": 6164.5587,
+       "above_m20_run_s": 0.24
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3417
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_hold_in_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:17:58+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 1.65 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 6032.9646,
+       "voice_centroid_ratio": 1.6457
+      }
+     }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T05:18:26+00:00",
+     "session_id": "8ubCyDchFtR0vfGJOhTK",
+     "generation_id": "1SVBDd7veFgjJRKYGNNM",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "kqSN15ikl5zEhy5tqwuT",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/8ubCyDchFtR0vfGJOhTK/1SVBDd7veFgjJRKYGNNM/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=UkuuLYXiLPcK0xQnm5CllZQ2i1k=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_hold_in_01__1SVBDd7veFgjJRKYGNNM.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 1.63 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:19:01+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "7f2d136b8f080639fa482ae43bbcf1e3c3de7f4e3a769227d0bc2541a5d73af0",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:19:03+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:19:04+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0021,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.2943,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -18.1411,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0125
+       ],
+       "centroid_hz": 5969.9572,
+       "loud100_centroid_hz": 6035.0962,
+       "above_m20_run_s": 0.1975
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.2943
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_hold_in_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:19:10+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 1.63 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 5969.9572,
+       "voice_centroid_ratio": 1.6285
+      }
+     }
+    },
+    {
+     "n": 3,
+     "recorded_at": "2026-12-08T05:19:26+00:00",
+     "session_id": "1C6Y50mfRnzrxfVzfuJZ",
+     "generation_id": "N3PiOEY9UlPgGI6cLRu1",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "kqSN15ikl5zEhy5tqwuT",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/1C6Y50mfRnzrxfVzfuJZ/N3PiOEY9UlPgGI6cLRu1/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=O70LThFYjuANrjFHrGmZ8bZ82zw=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_hold_in_01__N3PiOEY9UlPgGI6cLRu1.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 1.69 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:20:00+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "8ef39956520280ce1d49d34bfebcf58e605179d23be82236173b088f7f51f3c6",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:20:01+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:20:02+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0011,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.4141,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -18.5667,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0225
+       ],
+       "centroid_hz": 6185.1747,
+       "loud100_centroid_hz": 6425.0236,
+       "above_m20_run_s": 0.235
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.4141
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_hold_in_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:07+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 1.69 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 6185.1747,
+       "voice_centroid_ratio": 1.6872
+      }
+     }
+    }
+   ],
+   "left_out_at": "2026-12-08T05:20:07+00:00",
+   "notes": [
+    "2026-12-08T05:20:07+00:00 removed /home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_hold_in_01.wav (left out)"
+   ]
+  },
+  {
+   "id": "breath_release_01",
+   "node_id": "iAXqWQOEAtnaijSZ47Na",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:57+00:00",
+     "session_id": "4ISs1U8tp02tfJKTnE8a",
+     "generation_id": "Lpb6dUGWX5AXaBTqQ8n0",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "iAXqWQOEAtnaijSZ47Na",
+     "credits": 5.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/4ISs1U8tp02tfJKTnE8a/Lpb6dUGWX5AXaBTqQ8n0/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=-MlaMEhvm1GIpwpiFDg8CgBEK2E=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_release_01__Lpb6dUGWX5AXaBTqQ8n0.mp3",
+     "verdict": "reroll",
+     "reason": "check: voice centroid 0.51 x median of 9 player-voice clips (outside 0.7-1.4)",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:37+00:00",
+     "raw_bytes": 41828,
+     "raw_sha256": "adbe0f9cdfe2da3b7915d66aab4dcd1f2b9b41bfc744f79e4877fa283c908d9a",
+     "raw_duration_s": 1.48,
+     "fetched_at": "2026-12-08T05:13:39+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 1.515102
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:42+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 1.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.001,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.0825,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -18.0809,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0425
+       ],
+       "centroid_hz": 1869.5055,
+       "loud100_centroid_hz": 1686.3397,
+       "above_m20_run_s": 0.375
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.0825
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_release_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:17:58+00:00",
+      "verdict": "reroll",
+      "reasons": [
+       "voice centroid 0.51 x median of 9 player-voice clips (outside 0.7-1.4)"
+      ],
+      "info": {
+       "centroid_hz": 1869.5055,
+       "voice_centroid_ratio": 0.51
+      }
+     }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T05:18:26+00:00",
+     "session_id": "mCqkOcGj0wGZzv6OKAxk",
+     "generation_id": "ePhKqfFWPwjmWc86voqr",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "iAXqWQOEAtnaijSZ47Na",
+     "credits": 5.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/mCqkOcGj0wGZzv6OKAxk/ePhKqfFWPwjmWc86voqr/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=2iH1IrVf06TVb8EuMCOBABf1Cmk=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_release_01__ePhKqfFWPwjmWc86voqr.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:19:01+00:00",
+     "raw_bytes": 41828,
+     "raw_sha256": "f80f6ffdf72abd43d1a4a2b058e2db9be1209bada66af773690a504165fc36d7",
+     "raw_duration_s": 1.48,
+     "fetched_at": "2026-12-08T05:19:03+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 1.515102
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:19:04+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 1.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.001,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 1.1125,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.9115,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0325
+       ],
+       "centroid_hz": 2807.1134,
+       "loud100_centroid_hz": 2972.1561,
+       "above_m20_run_s": 0.2025
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.1125
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_release_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2807.1134,
+       "voice_centroid_ratio": 0.8062
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breath_gasp_01",
+   "node_id": "mugUV0q7KIDWCFJOvfLn",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:57+00:00",
+     "session_id": "vBa8X8J3rbocDobJ2HUa",
+     "generation_id": "WsvcTtVYuTE2Axbsd63R",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "mugUV0q7KIDWCFJOvfLn",
+     "credits": 3.3333333333333335,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/vBa8X8J3rbocDobJ2HUa/WsvcTtVYuTE2Axbsd63R/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=qpgFaZHOr9T7Q0jMYAmAMWD_H6g=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_gasp_01__WsvcTtVYuTE2Axbsd63R.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:37+00:00",
+     "raw_bytes": 34305,
+     "raw_sha256": "5957d7fb038778bb2b510b6c4a36363a864024a318be3a26a8ad96fa83408226",
+     "raw_duration_s": 1.0,
+     "fetched_at": "2026-12-08T05:13:40+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 1.044898
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:42+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 1.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0021,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.5063,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -16.3148,
+       "onsets": 1,
+       "onset_times_s": [
+        0.025
+       ],
+       "centroid_hz": 3481.9325,
+       "loud100_centroid_hz": 3704.7869,
+       "above_m20_run_s": 0.35
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5063
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_gasp_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3481.9325,
+       "voice_centroid_ratio": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "breath_pressure_01",
+   "node_id": "ZDQqw0LGoR2aX2GBlsN8",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:12+00:00",
+     "session_id": "t10rtcLZxP4qVn4wqNZJ",
+     "generation_id": "Sqo17kPjMdMMwxJUTrkZ",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "ZDQqw0LGoR2aX2GBlsN8",
+     "credits": 10.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/t10rtcLZxP4qVn4wqNZJ/Sqo17kPjMdMMwxJUTrkZ/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=qWuF3cS6guaxBEJ9qcJLvWjjDKs=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/breath_pressure_01__Sqo17kPjMdMMwxJUTrkZ.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:52+00:00",
+     "raw_bytes": 66070,
+     "raw_sha256": "59b671e12723e21178b608609fa3afde93b8262d0b5fa1b4815ef3cbd3597dbb",
+     "raw_duration_s": 3.0,
+     "fetched_at": "2026-12-08T05:16:54+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 3.030204
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:57+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 3.0,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.002,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 2.8485,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -11.2748,
+       "onsets": 1,
+       "onset_times_s": [
+        0.23
+       ],
+       "centroid_hz": 631.8145,
+       "loud100_centroid_hz": 2478.8158,
+       "above_m20_run_s": 1.825
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.8485
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/breath_pressure_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 631.8145
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heartbeat_01",
+   "node_id": "1NVzTABHDQZQQTkpJC9M",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:13+00:00",
+     "session_id": "jurgGfzoFhOXHdFMs6C0",
+     "generation_id": "g9keZh3Jfo2d71xZ4gEn",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "1NVzTABHDQZQQTkpJC9M",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/jurgGfzoFhOXHdFMs6C0/g9keZh3Jfo2d71xZ4gEn/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=Q4KpYENBAkMhVyfsKeDvt0BDLoY=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/heartbeat_01__g9keZh3Jfo2d71xZ4gEn.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:52+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "d5ad24fdfcca7c6c5be01fac835f7730e8816375f900d32ecfaec402b67c3573",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:16:55+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:57+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0023,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.4739,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.7243,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0075
+       ],
+       "centroid_hz": 230.7049,
+       "loud100_centroid_hz": 189.9962,
+       "above_m20_run_s": 0.0775
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.4739
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/heartbeat_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 230.7049
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "player_startle_01",
+   "node_id": "4hsAnVSw4eWe9wM182XQ",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:12:57+00:00",
+     "session_id": "abhEjkc0wtBWB7R0HDGH",
+     "generation_id": "JNJ4uYUz3HfSU7kh3PXf",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "4hsAnVSw4eWe9wM182XQ",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/abhEjkc0wtBWB7R0HDGH/JNJ4uYUz3HfSU7kh3PXf/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=uTsGSB8wOt83Ff2sr-N6eZvAa90=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/player_startle_01__JNJ4uYUz3HfSU7kh3PXf.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:13:37+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "b57d50ba922794e58cecddc7ebb1f275968669dd2647e782b37ff38cefdb3696",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:13:40+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:13:42+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0023,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.3392,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.8064,
+       "onsets": 1,
+       "onset_times_s": [
+        0.015
+       ],
+       "centroid_hz": 3193.9766,
+       "loud100_centroid_hz": 3188.9202,
+       "above_m20_run_s": 0.1375
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3392
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/player_startle_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3193.9766,
+       "voice_centroid_ratio": 0.9173
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "death_crack_01",
+   "node_id": "5rJHeWFGkZB4Pyjyz0cA",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:16:13+00:00",
+     "session_id": "i9REPxfc2V3Xcrp97XOn",
+     "generation_id": "C14UyE19p10fyHGGK1Ph",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "5rJHeWFGkZB4Pyjyz0cA",
+     "credits": 2.0,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/i9REPxfc2V3Xcrp97XOn/C14UyE19p10fyHGGK1Ph/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=UxegE5OD7JFM5gs9rqXyovYEsA8=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/death_crack_01__C14UyE19p10fyHGGK1Ph.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:16:52+00:00",
+     "raw_bytes": 27618,
+     "raw_sha256": "0896fb1b68484e9028bb08c2a990113313cb998d95b8925e6380b349cd0fe620",
+     "raw_duration_s": 0.6,
+     "fetched_at": "2026-12-08T05:16:55+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.626939
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:16:57+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0006,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.3068,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -29.5472,
+       "onsets": 1,
+       "onset_times_s": [
+        0.1075
+       ],
+       "centroid_hz": 4809.0487,
+       "loud100_centroid_hz": 4833.3967,
+       "above_m20_run_s": 0.0125
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3068
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/body/death_crack_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4809.0487
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ui_tap_01",
+   "node_id": "E6iYfYmclUMU5YBUG8oc",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:17:16+00:00",
+     "session_id": "aUYpDMDuLTTYgGhwdFx5",
+     "generation_id": "TmhTiyKnrxOn1dudjDgP",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "E6iYfYmclUMU5YBUG8oc",
+     "credits": 1.6666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/aUYpDMDuLTTYgGhwdFx5/TmhTiyKnrxOn1dudjDgP/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=wt43T3CQk2M8-8Fk9n_5JhMblgM=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/ui_tap_01__TmhTiyKnrxOn1dudjDgP.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:17:50+00:00",
+     "raw_bytes": 25946,
+     "raw_sha256": "b0a47b04de587d7259611c8e502f7e89e9e089198b35ff0586ad38676530fcfe",
+     "raw_duration_s": 0.48,
+     "fetched_at": "2026-12-08T05:17:51+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.522449
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:17:51+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.48,
+      "lead_ms": 0.0,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0013,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.1322,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.9484,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 1234.2916,
+       "loud100_centroid_hz": 1205.8535,
+       "above_m20_run_s": 0.025
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.1322
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ui/ui_tap_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 1234.2916
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ui_note_close_01",
+   "node_id": "VFX1OCmDHIaTb5WsofLW",
+   "flow_id": "KG3wsORhtN5D5UjMCbll",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
+   "attempts": [
+    {
+     "n": 1,
+     "recorded_at": "2026-12-08T05:17:17+00:00",
+     "session_id": "wXiWl7YuoF5USFW6dFW8",
+     "generation_id": "uxLt3zYlmsoujo2v158n",
+     "flow_id": "KG3wsORhtN5D5UjMCbll",
+     "node_id": "VFX1OCmDHIaTb5WsofLW",
+     "credits": 2.666666666666667,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/wXiWl7YuoF5USFW6dFW8/uxLt3zYlmsoujo2v158n/content.mp3?Expires=1796716800&KeyName=assets-cdn-key-1&Signature=ncbikRmCDl3gSRAbGbH8BU85_Qc=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/ui_note_close_01__uxLt3zYlmsoujo2v158n.mp3",
+     "verdict": "ok",
+     "reason": "",
+     "model_id": "eleven_text_to_sound_v3",
+     "url_at": "2026-12-08T05:17:50+00:00",
+     "raw_bytes": 30961,
+     "raw_sha256": "e58cd8e203718da573db89e09b5ae71fb4595c7cd190f34b702aa939765ae131",
+     "raw_duration_s": 0.8,
+     "fetched_at": "2026-12-08T05:17:51+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 0.835918
+     },
+     "process": {
+      "processed_at": "2026-12-08T05:17:52+00:00",
+      "kind": "oneshot",
+      "notes": [],
+      "raw_duration_s": 0.8,
+      "lead_ms": 0.0,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0017,
+      "verdict": "ok",
+      "reason": "",
+      "measure": {
+       "duration_s": 0.7234,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -31.303,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0125
+       ],
+       "centroid_hz": 5548.9535,
+       "loud100_centroid_hz": 4850.9245,
+       "above_m20_run_s": 0.0125
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.7234
+      },
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ui/ui_note_close_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T05:20:15+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 5548.9535
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "updated_at": "2026-12-08T05:20:15+00:00",
+ "flow_id": "KG3wsORhtN5D5UjMCbll"
+}
