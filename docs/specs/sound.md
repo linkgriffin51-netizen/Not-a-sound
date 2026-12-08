@@ -1085,13 +1085,14 @@ player-voice clips in one batch, one after another.
 
 **Decode.** `ffmpeg -i <in> -f f32le -ac 1 -ar 44100 -` into `numpy.frombuffer(..., dtype=float32)` (2D
 loops may be kept stereo: `-ac 2`). MP3 adds encoder delay and padding at both ends, so every decoded
-file is trimmed of leading and trailing silence below -50 dBFS before anything else. Output is written by
+file is trimmed of leading and trailing silence below -50 dBFS before anything else
+(superseded by Appendix E, E1.5). Output is written by
 piping the array back to ffmpeg (`-f f32le -ar 44100 -ac N -i -`).
 
 **One-shots** -> mono, 44.1 kHz, 16-bit WAV (`-c:a pcm_s16le`):
 
 1. Leading silence: at most 2 ms before the first sample above -50 dBFS (a footstep must start on its
-   transient).
+   transient). (superseded by Appendix E, E1.6)
 2. Onset count. Envelope = RMS in 5 ms windows, hop 2.5 ms, in dB relative to the clip's peak. An onset is
    the envelope rising above -30 dB after at least 60 ms below -40 dB (the first sound counts as one).
    The single-hit clips must have exactly one onset: every `footstep_*` and `stalker_step_*`,
@@ -1100,6 +1101,7 @@ piping the array back to ffmpeg (`-f f32le -ar 44100 -ac N -i -`).
    `ui_tap`. If a second onset is found, cut the clip 10 ms before it with a 10 ms fade-out; if less than
    0.15 s is left, re-roll. Expected counts for the rest: `heartbeat` 1-2, `shutter_knock` 2-4,
    `pipes_knock` 2-4, `door_locked_rattle` 2-3; outside the range, re-roll.
+   (superseded by Appendix E, E1.4)
 3. Tail: cut where the envelope stays below -60 dB, with a 20 ms fade-out.
 4. `highpass=f=30`, then peak-normalise to -3 dBFS.
 
@@ -1112,7 +1114,7 @@ when `2d`:
 3. Numeric seam check on the samples `s[0..N-1]` scaled to +/-1 after normalising (each channel): sample
    step `|s[0] - s[N-1]|` <= 0.02; slope step `|(s[1] - s[0]) - (s[N-1] - s[N-2])|` <= 0.02; RMS of the
    first 50 ms and of the last 50 ms within 3 dB of each other. If it fails, repeat step 2 with 100 ms;
-   if it still fails, re-roll.
+   if it still fails, re-roll. (superseded by Appendix E, E1.2)
 4. Normalise to -20 dBFS RMS with peaks under -6 dBFS; encode; decode the OGG again and run check 3 on
    the decoded samples. No fade-in or fade-out on a loop.
 
@@ -1126,14 +1128,14 @@ NumPy FFT):
 - No ambience one-shot is a single low thud: `house_settle`, `shutter_knock`, `pipes_knock`,
   `fridge_shudder` must have 2 or more onsets, or a spectral centroid above 250 Hz in their loudest 100 ms.
 - Stalker steps are heavier than player steps: the centroid of each `stalker_step_<surface>` clip is
-  below the median centroid of the `footstep_<surface>` clips.
+  below the median centroid of the `footstep_<surface>` clips. (superseded by Appendix E, E1.1)
 - The two flashlight warnings differ: `flashlight_buzz` stays above -20 dB (re peak) for 200 ms or more;
   `flashlight_stutter` for less than 80 ms.
 - The player is one person: the centroids of the nine player-voice clips lie between 0.7 and 1.4 times
   their median; re-roll the outliers (about 150 credits are reserved for this).
 - Drones are not notes: in `tension_low`, `tension_high`, `death_drone` no spectral peak above 150 Hz
   stands more than 20 dB over the median of the spectrum; if a drone comes back tonal or rhythmic like a
-  song, re-roll it.
+  song, re-roll it. (superseded by Appendix E, E1.3)
 - Variations differ: two clips of one group whose waveforms correlate above 0.9 after alignment count as
   one; re-roll the second.
 
@@ -1180,3 +1182,360 @@ stalker in the kitchen; the dormant breathing is found only with an ear near the
 12. **Kept against a suggestion.** `death_drone` stays its own clip (shortened to 8 s and reworded): it
     is the only sound of the death screen and plays on `Tension`, which no duck touches. `cabinet_open`
     stays: the suggested `peek_creak` carries a 0.04 loudness and the cabinet row is 0.06.
+
+---
+
+## Appendix E - rulings after the first generation pass
+
+135 of 150 clips are delivered. This appendix rules on the fifteen that were left out, on the delivered
+clips a measurement shows to be cut short, late or not the sound the game needs, and on the tool's four
+departures from Appendix C. The figures quoted as evidence are ffmpeg measurements of the raw downloads
+and of the delivered files ("est."); **the tool's own measurement decides every acceptance**. Nothing here
+needs ears: each instruction is a fixed treatment with a measured acceptance.
+
+Order of work: 1. implement E1; 2. re-process and re-check the delivered clips (E4); 3. deliver from
+existing attempts (E2, kinds a and b; no credits); 4. generate (kind c), P0 before P1 before P2;
+5. run the group checks over everything. **Replacement rule for the whole pass:** a new or re-processed
+file replaces a game file only if it passes every check that applies to it; until then the current game
+file stays and the clip is reported (E5.4). Where a kind-c ruling names a prompt, the coder first writes it
+into that clip's `prompt` in the manifest, character for character; `duration_seconds`, `prompt_influence`
+and `loop` stay as they are for every clip in this appendix.
+
+### E1. Amended rules
+
+Shared definitions. *Envelope* = Appendix C step 2: RMS in 5 ms windows, hop 2.5 ms, in dB relative to the
+clip's peak. *Onset* = Appendix C step 2 (unchanged). `X(f)` = FFT of the whole delivered file (mono,
+44.1 kHz); `E(a-b)` = sum of `abs(X(f))^2` over the bins with a <= f <= b.
+
+**E1.1 Stalker step weight** (replaces "Stalker steps are heavier than player steps ..."). Measured on the
+delivered WAV of each `stalker_step_<surface>` clip; both parts must hold:
+
+- (i) *Thump centroid* `C_T = sum(f * abs(X(f))^2) / sum(abs(X(f))^2)` over 30 Hz <= f <= 1100 Hz. `C_T`
+  of the stalker clip is below the median `C_T` of the delivered `footstep_<surface>` clips.
+- (ii) *Floor survival* `FP = 20 * log10(max(abs(y)) / max(abs(x)))`, where `x` is the clip and `y` is the
+  clip multiplied in the FFT domain by `H(f) = 1 / (1 + (f / 420)^4)` (zero phase; the floor twin of 2.3).
+  `FP >= -6.0 dB`. For `stalker_step_debris` only: `FP >=` (median `FP` of `footstep_debris`) `+ 10 dB`.
+
+Why the old rule misjudges: its centroid is magnitude-weighted over every bin up to 22 kHz, so some 20,000
+bins of hiss and the claw tick this spec asks for outweigh the thump (the three `stalker_step_carpet_03`
+attempts hold 87-95 % of their energy below 250 Hz and still read 2.5-3.0 kHz). What it still catches: a
+thin slap or scrape with no body (est. `C_T` 320-775 Hz and `FP` -10 to -27 dB for the tile and concrete
+attempts) and a step that vanishes through a floor. The band stops at 1100 Hz because that is what a wall
+lets through (`BLOCKED`); 420 Hz is what a floor lets through (`OTHER_FLOOR`). Re-check: E4.3.
+
+**E1.2 Loop seam** (replaces the two 0.02 limits of loop step 3). Per channel, samples scaled as the tool
+scales them today (divided by the file's sample peak). `K` = the last 2205 and the first 2205 samples,
+differences taken inside each block, never across the seam. `d1[n] = abs(s[n+1] - s[n])`,
+`d2[n] = abs((s[n+2] - s[n+1]) - (s[n] - s[n-1]))`.
+
+- sample step `abs(s[0] - s[N-1]) <= max(0.02, 95th percentile of d1 over K)`;
+- slope step `abs((s[1] - s[0]) - (s[N-1] - s[N-2])) <= max(0.02, 95th percentile of d2 over K)`;
+- RMS of the first 50 ms and of the last 50 ms within 3.0 dB of each other (unchanged);
+- crossfade lengths are tried in the order 80, 100, 120, 160 ms and the first that passes is used; the same
+  check must pass again on the samples decoded from the OGG; if no length passes, the attempt fails.
+
+The ledger keeps storing the step, the slope, both percentiles and the crossfade length used. Why the old
+rule misjudges: in rain, grinding metal and a throat rattle the loop's own median sample step is 0.036 to
+0.070 of peak, so a fixed 0.02 measures the texture, not a click; no crossfade of such a signal can pass.
+What it still catches: any step in a smooth loop (the limit is still 0.02 there), a step larger than the
+signal itself makes 19 times in 20 right at the seam, and a level jump. All nine delivered loops passed the
+stricter rule and therefore pass this one: none is re-checked.
+
+**E1.3 Drone tonality** (replaces the statistic of "Drones are not notes"; the 20 dB limit stays). On the
+loop decoded from its OGG: average the magnitude spectra of 8192-point Hann frames, 50 % overlap. Encoder
+cut = the highest bin within 40 dB of the median of the whole spectrum; `f_top = min(16 kHz, encoder cut
+/ 2^(1/6))`. For every bin from 150 Hz to `f_top`: its level over the median of the bins within +/- 1/6
+octave of it is at most 20.0 dB. Why the old rule misjudges: the median of the whole spectrum includes the
+band the Vorbis encoder removed and the near-empty top octaves of a low drone, so it measures spectral tilt
+and every low drone fails, tonal or not. What it still catches: a note, which is far narrower than a third
+of an octave and stands out of its own neighbourhood; a broad rough resonance does not. Re-check: E4.4.
+
+**E1.4 Attack count** (replaces the onset count for the clips with an expected count: `heartbeat` 1-2,
+`shutter_knock` 2-4, `pipes_knock` 2-4, `door_locked_rattle` 2-3; the ranges stay). With the envelope
+`e[k]` (frames before the start of the file count as -120 dB), an *attack* starts at frame `k` when
+(i) `e[k] >= -18 dB`, (ii) `e[k] - min(e[k-16 .. k-1]) >= 10 dB` (a rise of 10 dB within 40 ms) and
+(iii) no attack started in the 120 ms before it (48 frames; closer rises belong to the same hit). The count
+is the number of attacks; outside the range, the attempt fails. Why the old rule misjudges: it needs 60 ms
+below -40 dB between hits, and neither a ringing pipe nor a knob held in a hand falls 40 dB in the 0.2-0.3 s
+between two hits, so a true double rattle is counted as one. What it still catches: a single clack, a
+continuous scrape with no new attack, and too many hits. Single-hit clips keep step 2 as written; E1.4 is
+used on them only where a ruling below says so. Re-check: E4.5.
+
+**E1.5 Trim follows the clip's own level** (replaces the fixed -50 dBFS of the decode trim for one-shots;
+loops keep -50 dBFS). `P` = sample peak in dBFS of the decoded mono raw. Trim threshold
+`= min(-50 dBFS, P - 30 dB)`, at both ends, same procedure as today. Every one-shot ends in a 20 ms
+raised-cosine fade-out, whether or not step 3 cut it, and the at most 2 ms of lead kept by step 1 are
+faded in. Why the old rule misjudges: raw peaks run from -1.3 to -38.6 dBFS, so a fixed -50 dBFS cuts a
+quiet generation 11 to 30 dB under its own peak, in the middle of its decay (`pickup_ammo_01` was cut at
+-16 dB, `peek_creak_01` at -17 dB at both ends), and the cut is then normalised up to full level. What it
+still catches: encoder padding and silence, exactly as before for every raw louder than -20 dBFS.
+Re-process: E4.1.
+
+**E1.6 Cue clips start on their sound** (replaces one-shot step 1). For the cue groups listed here the file
+starts 10 ms before the clip's first onset, measured on the trimmed raw, with a 5 ms raised-cosine fade-in;
+everything earlier is discarded (by the definition of an onset it lies at least 30 dB under the clip's
+peak). Acceptance: the first onset of the delivered file is at 0.015 s or earlier. All other one-shots keep
+step 1 as written, with the E1.5 threshold. Cue groups: every single-hit group of step 2, and `bank_smash`,
+`wood_splinter`, `board_break_free`, `board_drop`, `cellar_door_burst`, `padlock_skitter`, `padlock_rattle`,
+`door_locked_rattle`, `window_rattle`, `shutter_knock`, `pipes_knock`, `cabinet_snap`, `drawer_yank`,
+`drawer_shut`, `closet_door`, `locker_door`, `sting_spotted`, `stalker_stir`, `stalker_snarl`,
+`stalker_attack`, `stalker_shriek`, `heartbeat`, `flashlight_cap`, `battery_slide`, `flashlight_stutter`,
+`casing_hard`, `bulb_burst`, `pickup_pistol`, `pickup_key`, `pickup_ammo`, `pickup_battery`. Why the old
+rule misjudges: it keys on the first sample above -50 dBFS, and a loud raw carries room noise above that
+level long before the hit: `door_slam_01` sounds 0.68 s after its cue (the slam belongs at t 0.30 of a
+0.35 s close), `bank_smash_01` 0.57 s (after its own `key_drop` at +0.45 s), `stalker_stir_01` 0.91 s (after
+the padlock that answers it at +0.35 s), `door_shove_01` 0.28 s, `footstep_debris_02` 0.13 s. What it still
+catches: any lead-in before the sound, now measured against the clip instead of full scale. Re-process: E4.2.
+
+### E2. The fifteen
+
+Kinds: a = amended check, b = existing attempt with a fixed treatment (no credits), c = new prompt.
+"Normal steps" = the one-shot or loop steps of Appendix C with E1.
+
+| Clip | Kind | Exact instruction | Acceptance (tool's measurement) | Attempts allowed | If it still fails |
+|---|---|---|---|---|---|
+| `stalker_step_wood_01` | a + b | Deliver attempt 2 `gYwrNJQAWskgGWFsRhgX`, normal steps, no treatment | E1.1 (est. `C_T` 101 Hz against a player median of 159 Hz; `FP` -1.2 dB); one onset | 0 new | c with prompt P10, 3 attempts (2.33 each); then T6 |
+| `stalker_step_wood_02` | a + b | Deliver attempt 2 `KhHFDT4U5VF5eHNna5uu`, normal steps, no treatment | E1.1 (est. 137 Hz against 159 Hz; `FP` -3.4 dB); one onset; correlation with the other wood clips below 0.9 | 0 new | c with prompt P11, 3 attempts (2.33 each); then T6 |
+| `stalker_step_carpet_03` | a + b | Deliver attempt 3 `u6gJsTOJZe0jLVx4hp3d`, normal steps, no treatment | E1.1 (est. 97 Hz against 152 Hz; `FP` -0.2 dB); one onset; correlation below 0.9 | 0 new | attempt 1 `7BVGIyAUXaKtU3BP6CJD` the same way; never attempt 2 (a rumble at -38 dBFS); then left out, carpet keeps `_01` and `_02` |
+| `stalker_step_tile_01` | c | Prompt P1, then normal steps | E1.1 (player tile median est. 314 Hz); one onset; correlation below 0.9 | 3 (2.0 each) | T6 with the new attempt of highest `FP` as top; then left out |
+| `stalker_step_tile_02` | c | Prompt P2, then normal steps | as `tile_01` | 3 (2.0 each) | T6; then left out |
+| `stalker_step_concrete_01` | c | Prompt P3, then normal steps | E1.1 (player concrete median est. 254 Hz); one onset; correlation below 0.9 | 3 (2.0 each) | T6; then left out, concrete keeps `_02` |
+| `stalker_step_concrete_03` | c | Prompt P4, then normal steps | as `concrete_01` | 3 (2.0 each) | T6; then left out |
+| `door_locked_rattle_01` | a + b | Attempt 3 `XdCxF5rRqtv5qmow4Pqz` with treatment T2 | E1.4 count 2 or 3; first attack at 0.015 s or earlier; start of the loudest attack at 0.35 s or earlier; duration 0.40-1.00 s | 0 new | attempt 1 `Y5ZhVoofhf0Qf5ZGp7cU` with T2 (loudest attack allowed up to 0.60 s); then c with prompt P12, 2 attempts (3.33 each), T2; then left out (section 13) |
+| `pipes_knock_01` | a + b | Assemble with treatment T3 from attempts 2 `W4422cUVtbUnfjLXVyIN` and 1 `lR6aJhMGKtkLBLyKzZIw` | E1.4 count 3, attacks at 0.000, 0.360 and 0.680 s (+/- 0.010); duration 1.30-1.80 s; the ambience rule of Appendix C (2 or more attacks) | 0 new | left out; section 13 row 4 |
+| `flashlight_stutter_01` | c then b | Prompt P6; every attempt gets treatment T4 | Appendix C: above -20 dB for less than 80 ms (unchanged); one onset; envelope maximum within the first 15 ms of the file; raw sample peak at or above -30 dBFS | 3 (1.67 each) | T4 on old attempt 1 `fheGtFYpriRSWKshbGq2`, accepted on the Appendix C rule alone |
+| `breath_fear_02` | b | Attempt 3 `vJxw9Qx0reKhtKCB7IMl` with treatment T1, then normal steps | voice rule unchanged: centroid 0.7-1.4 times the median of the nine; air ratio `10 * log10(E(8000-16000) / E(500-8000))` between -24 and -12 dB (the delivered breath clips: -23.5 to -12.7) | 0 new | T1 with -12 dB in place of -9 dB; then c with prompt P13, 2 attempts (6.67 each), no treatment; then left out, the group keeps `_01` and `_03` |
+| `breath_hold_in_01` | c | Prompt P5, then normal steps | voice rule unchanged; body share `10 * log10(E(100-2000) / E(100-16000)) >= -5.0 dB` (delivered voice clips: -0.3 to -3.5; the three old attempts: -8.0 to -9.9); duration 0.25-0.60 s | 3 (2.0 each) | T7 on the attempt, old or new, with the lowest centroid; then left out (section 13 row 5) |
+| `tension_high_01` | a | Process attempt 3 `KehqiwxcT2j3TWBuPOdj`, normal loop steps | E1.2 (est. at 80 ms: steps 0.032 and 0.097 against a local 95th percentile near 0.19); E1.3 at most 20.0 dB (est. 14-17); loop level as E5.3 | 0 new | c with prompt P14, 2 attempts (40 each); then left out (section 13). Attempts 1 and 2 are never used (raw RMS -41 and -38 dBFS) |
+| `stalker_breath_rattle_01` | a | Process attempt 3 `2HPV5CdxsyLEQgOG7vtK`, normal loop steps | E1.2 (est. at 80 ms: step 0.004, slope 0.023 against about 0.029); the 250 ms RMS envelope of the loop swings 6 dB or more (it breathes) | 0 new | attempt 2 `NyOZ3lB30Ts4VcQE75hC`, E1.2 only; then c, 1 attempt with the unchanged prompt (26.67); then left out. Never attempt 1 (it fades in and out) |
+| `amb_rain_01` | a | Process attempt 1 `pnVR7wcQ72G4CjPj29Hl`, normal loop steps | E1.2 (est. at 80 ms: steps 0.022 and 0.024, slopes 0.015 and 0.010, head and tail 0.03 dB apart); loop level as E5.3 | 0 new | attempt 2 `jgHoLa5u1YtlgqNna1qw`, then attempt 3 `KHNTWFICXTxcooyT0fVP`; then c, 1 attempt with the unchanged prompt (33.33); then left out |
+
+Why each holds up on headphones:
+
+- Wood and carpet steps: these attempts were heavy all along; only the statistic was wrong. Under a
+  1100 Hz or 420 Hz filter, which is how the stalker is mostly heard, they keep their peak within 3.4 dB.
+- Tile and concrete steps: a slap with nothing under 400 Hz reads as a child's foot, not as a body of that
+  weight. The new prompts name the thump as the sound and the wet skin as its texture.
+- Door rattle: attempt 3 holds two shakes 0.18 s apart, the second 10 dB over the first, and they now start
+  on the tap instead of 0.3 s after it.
+- Pipes: all three attempts are one clunk at t 0 with a clean 1.5 s decay; the rule was right to refuse
+  them. Two takes of the same pipe alternating, falling 3 dB a knock with the third a shade lower, is what a
+  water hammer does; nothing in it repeats exactly.
+- Flashlight stutter: all three attempts are 0.3-0.5 s of crackle generated at -40 dBFS; the check was
+  right. A 70 ms tick can not be mistaken for the buzz (200 ms or more).
+- `breath_fear_02`: from 500 Hz to 8 kHz it matches `breath_fear_01` within 1-2 dB; only the band above
+  8 kHz is 9-14 dB hotter. The shelf removes that hiss and nothing of the voice: same man, same distance.
+- `breath_hold_in_01`: its band from 1 to 2 kHz, where the voice sits, is 2.5-4 dB under every delivered
+  voice clip. No filter adds a body that is not there, so it is generated again.
+- The three loops: a click is a step the surrounding signal does not make. Each seam step is now held to
+  what the loop does by itself every 20th sample at that very place.
+
+### E3. Treatments and prompts
+
+**T1 air shelf.** Gain 0 dB up to 7000 Hz, falling linearly in dB over linear frequency to -9 dB at
+9000 Hz, -9 dB above (`firequalizer=gain_entry='entry(0,0);entry(7000,0);entry(9000,-9);entry(22050,-9)'`),
+applied to the decoded raw before the normal steps.
+
+**T2 rattle cut.** On the trimmed raw: find the attacks (E1.4). Start the file 10 ms before the first
+attack with a 5 ms fade-in; end it 0.42 s after the start of the last attack with an 80 ms raised-cosine
+fade-out; then step 4.
+
+**T3 pipe assembly.** `A` = attempt 2, `B` = attempt 1: each decoded to mono, trimmed (E1.5), started 2 ms
+before its first sample above the threshold, cut at 0.90 s with a 150 ms raised-cosine fade-out, and
+peak-normalised to 0 dBFS. `C` = `A` resampled to play at 0.96 speed (4 % lower and longer). Mix
+`y(t) = A(t) + 0.708 * B(t - 0.360) + 0.501 * C(t - 0.680)`; then steps 3 and 4.
+
+**T4 stutter cut.** Start 2 ms before the first onset; total length 70 ms; raised-cosine fade-out over the
+last 40 ms; then step 4.
+
+**T5 tick cut.** Start 3 ms before the sample peak with a 2 ms fade-in; total length 90 ms; raised-cosine
+fade-out over the last 60 ms; then step 4.
+
+**T6 step layering** (last resort for a stalker step; no credits). `body` = the named delivered stalker
+step multiplied in the FFT domain by `1 / (1 + (f / 300)^4)`; `top` = the failed attempt with the highest
+`FP`, multiplied by `(f / 300)^4 / (1 + (f / 300)^4)`; both peak-normalised to 0 dBFS and aligned so their
+first onsets coincide within 1 ms. `y = body + g * top`, `g` the largest of -3, -6, -9, -12 dB for which
+E1.1 passes; then steps 2 to 4. Accept on E1.1, one onset and correlation below 0.9 with the other clips of
+its group. Bodies: `stalker_step_tile_01` <- `stalker_step_concrete_02`; `stalker_step_tile_02` <-
+`stalker_step_carpet_01`; `stalker_step_concrete_01` <- `stalker_step_carpet_02`;
+`stalker_step_concrete_03` <- `stalker_step_carpet_01` resampled to 0.92 speed; `stalker_step_wood_01` <-
+`stalker_step_stairs_01`; `stalker_step_wood_02` <- `stalker_step_stairs_02`. It holds up because a heavy
+bare step on a hard floor is exactly these two layers: the weight landing and the skin meeting the surface.
+
+**T7 voice tilt.** `firequalizer` with `entry(0,0);entry(3500,0);entry(7000,-G);entry(10000,-2G);
+entry(22050,-2G)`, `G` the smallest of 3, 6, 9, 12 dB for which the voice rule gives a ratio of 1.30 or
+less; accept on the voice rule alone.
+
+**T8 ring fade.** Multiply by a gain that is 0 dB up to 0.30 s and falls linearly in dB to -40 dB at the
+end of the file.
+
+Prompts. Wording rules learned from the ledger: the first sound noun decides what comes back ("deep thud",
+"thump" and "boom" gave `C_T` 92-134 Hz; "slap", "click" and "scrape" gave 320-775 Hz); level words
+("tiny", "very quiet", "small", "soft", "faint") give raws at -30 to -40 dBFS whose noise is then
+normalised up, so none is used; one sound per prompt.
+
+P1 `stalker_step_tile_01` - the thud is the sound, the wet smack its texture; no "slap", no "click":
+
+```
+Single very heavy bare footfall on a tile floor, deep resonant thud with a wet smack, close-mic
+```
+
+P2 `stalker_step_tile_02` - "deep low thump" replaces "damp slap"; different words so the two tile clips differ:
+
+```
+Single slow heavy barefoot step on ceramic kitchen tile, deep low thump, damp skin, close-mic
+```
+
+P3 `stalker_step_concrete_01` - built like the carpet prompt that gave 99 Hz; "scrape" is gone:
+
+```
+Single very heavy bare footfall on a concrete floor, deep dull thud, floor shuddering
+```
+
+P4 `stalker_step_concrete_03` - "deep muffled thump" replaces "low flat slap":
+
+```
+Single slow heavy barefoot step on a stone cellar floor, deep muffled thump, damp skin, close-mic
+```
+
+P5 `breath_hold_in_01` - "gasp" is the noun of both in-family clips (`breath_gasp_01`, `player_startle_01`);
+"inhale" as the noun gave a hiss three times:
+
+```
+Short gasp for air, quick sharp intake of breath cut off abruptly, adult man, close-mic, dry
+```
+
+P6 `flashlight_stutter_01` - no level words, one event:
+
+```
+Single sharp electrical tick, one short dry spark snap, close-mic
+```
+
+P7 `casing_soft_01` (E4.6) - "soft dull tap" gave noise at -36 dBFS; a thud is named instead:
+
+```
+Single brass shell casing landing on thick carpet, one muffled thud, close-mic, dry
+```
+
+P8 `footstep_tile_03` (E4.6) - "one" tap, and "bright short" is gone:
+
+```
+Single hard-soled footstep on a tile floor, one crisp hard tap, close-mic, dry
+```
+
+P9 `ear_ring_01` (E4.6) - "continuous" and "one whine"; "tinnitus ... ringing" came back as beeps:
+
+```
+Continuous high-pitched ear ringing, one thin steady sine whine, slowly fading out
+```
+
+Used only if the E2 row sends you there:
+
+P10 `stalker_step_wood_01`:
+
+```
+Single slow very heavy bare footfall on old wooden floorboards, deep booming thud, dry
+```
+
+P11 `stalker_step_wood_02`:
+
+```
+Single slow heavy bare footfall on a hollow wooden floor, deep resonant thump, dry
+```
+
+P12 `door_locked_rattle_01`:
+
+```
+Locked door knob rattled hard, two quick loud metal clacks, close-mic, dry
+```
+
+P13 `breath_fear_02`:
+
+```
+Single unsteady frightened breath, shaky inhale then exhale through the mouth, adult man, close-mic, dry
+```
+
+P14 `tension_high_01` - "drone" and "tremolo", the two words that invite a pitched pulsing tone, are gone:
+
+```
+Harsh continuous metal grinding, rough dissonant scraping noise, steady and even
+```
+
+### E4. Delivered clips to re-process or re-check
+
+Do E4.1 and E4.2 first (both from the raw attempt already delivered, no credits), then the checks.
+
+**E4.1 Re-process under E1.5** every delivered one-shot whose decoded raw peak is below -20 dBFS. By my
+measurement that is: `pistol_draw_01`, `flashlight_buzz_01`, `pickup_ammo_01`, `peek_creak_01`,
+`breath_fear_03`, `foot_scuff_01`, `pickup_battery_01`, `breath_fear_01`, `tap_drip_01`,
+`flashlight_die_01`, `house_settle_01`, `pant_winded_01`, `door_creak_fast_01`, `light_switch_01`,
+`door_creak_slow_02`, `creak_tread_02`, `note_pickup_01`, `stalker_click_02`, `bulb_flicker_01`,
+`escape_door_creak_01`, `stalker_inhale_02`, `creak_board_02`, `stalker_hand_drag_01`,
+`footstep_concrete_02`, `stalker_step_carpet_01`, `under_bed_slide_01`, `breath_gasp_01`,
+`door_creak_slow_01`, `stalker_hiss_01`, `pant_winded_02`, `pickup_key_01`, `stalker_step_concrete_02`,
+`padlock_skitter_01` (the tool's own peak measurement decides the list). Acceptance: every check the clip
+passed before, and the last envelope frame before the fade-out is at or below -30 dB, unless the raw
+download itself ends there. Measured loss that prompted this: `pickup_ammo_01` ends at -16 dB with its
+second clink and a tail down to -30 dB still to come; `peek_creak_01` is cut at -17 dB at both ends.
+
+**E4.2 Re-process under E1.6** every delivered clip of a cue group whose first onset is later than
+0.015 s. From the ledgers these are at least: `bank_smash_01` (0.57 s), `door_slam_01` (0.68),
+`stalker_stir_01` (0.91), `board_break_free_02` (0.58), `board_break_free_01` (0.34), `door_shove_01`
+(0.28), `wood_splinter_01` (0.23), `sting_spotted_01` (0.16), `stalker_snarl_01` (0.14),
+`footstep_debris_02` (0.13), `window_rattle_01` (0.13), `cellar_door_burst_01` (0.12), `death_crack_01`
+(0.11), `battery_slide_01` (0.11), `padlock_skitter_01` (0.10), `pickup_pistol_01` (0.07),
+`cabinet_snap_01` (0.07), `stalker_shriek_01` (0.07), `stalker_attack_01` (0.06), `footstep_concrete_03`
+(0.06), `flashlight_cap_01` (0.06), `footstep_carpet_02` (0.04), `closet_door_01` (0.03). Acceptance:
+first onset at 0.015 s or earlier and every check the clip passed before. What is removed lies 30 dB or
+more under each clip's peak, so nothing that could be heard beside the hit is lost.
+
+**E4.3 Re-check under E1.1** (after E4.1): `stalker_step_wood_03`, `stalker_step_carpet_01`,
+`stalker_step_carpet_02`, `stalker_step_concrete_02`, `stalker_step_stairs_01`, `stalker_step_stairs_02`,
+`stalker_step_debris_01`. All are expected to pass (est. `C_T` 134, 99, 92, 154, 226, 217, 449 Hz against
+player medians 159, 152, 152, 254, 243, 243, 690 Hz; `FP` -0.1 to -2.3 dB, debris -8.8 dB);
+`stalker_step_stairs_01` has the smallest margin (7 %). A clip that fails keeps its file and gets up to 2
+attempts with its unchanged prompt. The two that "only just passed" the old rule, `stalker_step_carpet_02`
+and `stalker_step_concrete_02`, pass this one with room to spare and need nothing else.
+
+**E4.4 Re-check under E1.3:** `tension_low_01` (the tool reads 19.56 dB: it passes, and a pass by 0.44 dB
+is a pass) and `death_drone_01` (14.84 dB). No file changes.
+
+**E4.5 Re-check under E1.4:** `shutter_knock_01` (est. two knocks, 0.02 and 0.35 s) and `heartbeat_01`
+(est. one attack). A clip that fails keeps its file and gets up to 2 attempts with its unchanged prompt.
+
+**E4.6 Delivered clips ruled individually** (a measurement shows the file is not what its use needs):
+
+| Clip | Kind | Measurement | Instruction | Acceptance | Attempts allowed | If it still fails |
+|---|---|---|---|---|---|---|
+| `metal_tick_01` | b | the tick is followed by 0.45 s of noise only 8-16 dB under it (raw peak -37 dBFS); the heater and the furnace would puff with every tick | treatment T5 on its raw attempt | one onset; duration 0.085-0.095 s; envelope 50 ms after its maximum at or below -12 dB | 0 new | keep the current file, report it |
+| `casing_soft_01` | c | no tap: over the whole 0.36 s the level stays within 12 dB of its maximum (raw peak -36 dBFS) | prompt P7, normal steps | one onset; envelope maximum minus envelope median of the file >= 15 dB; raw peak at or above -30 dBFS | 3 (1.67 each) | remove the file: section 13 plays `casing_hard` at -6 dB |
+| `footstep_tile_03` | c | two events: a tap at 0-20 ms, a dip of 25 dB, then a louder scrape from 0.08 to 0.42 s; one step in three on tile would sound double | prompt P8, normal steps | one onset and E1.4 count 1; correlation below 0.9 with the other tile clips | 3 (1.67 each) | remove the file: tile keeps `_01` and `_02` |
+| `ear_ring_01` | c | four bursts with gaps down to -54 dB (onsets at 0.005, 0.085, 0.58, 1.06 s), not one fading tone | prompt P9, normal steps; if only the last condition fails, apply T8 and measure again | one onset; no envelope frame below -30 dB between 0.05 and 1.00 s; the last 0.3 s at least 10 dB under the first 0.3 s (RMS) | 2 (10.0 each) | remove the file: section 13 row 1, nothing plays and duck D2 stays |
+
+**Examined, no ruling** (nothing measured against them): `heartbeat_01` (one thump; the bump at +0.13 s
+is 18-22 dB down in the raw as well, so nothing was lost, and the spec allows one); `casing_hard_01` (three
+bounces at 0, 0.06, 0.13 s); `window_rattle_01`; `padlock_rattle_01` (one clank with a 0.5 s ring: what a
+hasp does when the door is jolted once); `stalker_retreat_01` and `stalker_breath_close_01` (separate
+phrases with real gaps); `deadbolt_turn_01` (the bolt lands 0.70 s into a 1.5 s hold: it is not a cue
+clip); the short clips `door_latch_01`, `drawer_shut_01`, `pistol_dry_01`, `flashlight_click_01` (each has
+decayed 30 dB or more before its end); the long tails (`bulb_burst_01` and others: no harm measured).
+
+### E5. The tool's four departures
+
+1. **Drone check on a +/- 1/6-octave local median, below the Vorbis cut: accepted**, and written as E1.3.
+2. **Seam check at exactly 0.02 with the percentiles stored: corrected** by E1.2. Keep storing the data.
+3. **Loop level by lowering the RMS, not raising the -6 dBFS peak limit: accepted.** The peak limit wins;
+   a loop that then sits below -20 dBFS RMS is reported with its RMS and nothing else is done to it.
+4. **A clip flagged by a group check keeps its current game file until a passing attempt replaces it:
+   accepted**, and extended to the whole pass (the replacement rule at the top). The only files removed
+   without a replacement are the three named in E4.6.
+
+### E6. Credits
+
+Expected spend: **about 45 credits**. Planned generations, if every clip needs all its attempts: four
+stalker steps 24.0, `breath_hold_in_01` 6.0, `flashlight_stutter_01` 5.0, `casing_soft_01` 5.0,
+`footstep_tile_03` 5.0, `ear_ring_01` 20.0 = 65.0. If every "if it still fails" branch is also taken (wood
+steps 14.0, door rattle 6.7, `breath_fear_02` 13.3, `tension_high_01` 80.0, breath rattle 26.7, rain 33.3,
+failed re-checks about 14) the pass reaches about 255, under the 500 limit. Stop rules: generation in this
+pass ends when its ledger reaches 450 credits, and nothing starts with the account below 3,100. Sound
+effects model only; never a music model.

@@ -1,6 +1,6 @@
 # sfx_pipeline.py - sound-effect delivery for Not a Sound
 
-Implements `docs/specs/sound.md` Appendix C. It needs Python 3, NumPy and `ffmpeg`/`ffprobe` with
+Implements `docs/specs/sound.md` Appendix C as amended by Appendix E (rules E1.1-E1.6, treatments T1-T8). It needs Python 3, NumPy and `ffmpeg`/`ffprobe` with
 libvorbis. It never generates anything and never spends credits. You generate with the ElevenLabs
 tools, then record each result here. Never edit `assets/audio/sfx_manifest.json`.
 
@@ -69,11 +69,13 @@ To see what needs a re-roll, run `T status`. Its last lines list every `generate
 | `reroll` `silent: ...` | nothing above -50 dBFS | re-roll |
 | `reroll` `second onset at Xs leaves Ys (< 0.15s)` | single-hit clip with a second hit too early to cut | re-roll |
 | (note) `second onset ...: cut at Xs` | single-hit clip cut 10 ms before its second hit (still `ok`) | nothing |
-| `reroll` `N onsets, expected a-b` | heartbeat 1-2, shutter/pipes knock 2-4, locked rattle 2-3 | re-roll |
-| `reroll` `seam (80 and 100 ms): ...` | loop seam fails after both crossfades (sample step, slope step or head/tail RMS) | re-roll |
+| `reroll` `N attacks (E1.4), expected a-b` | heartbeat 1-2, shutter/pipes knock 2-4, locked rattle 2-3 (attack count, E1.4) | re-roll |
+| `reroll` `seam (80/100/120/160 ms): ...` | loop seam (E1.2) fails at every crossfade length | re-roll |
 | `reroll` `seam after OGG round trip` | seam failed after encoding (nothing written) | re-roll |
 | `reroll` `check: single low thud` | ambience one-shot: fewer than 2 onsets and loudest-100 ms centroid <= 250 Hz | re-roll |
-| `reroll` `check: stalker step not heavier` | centroid not below the median of that surface's player steps | re-roll |
+| `reroll` `check: stalker step not heavier (E1.1)` | thump centroid (30-1100 Hz) not below the player median, or floor survival under -6 dB (debris: player median + 10 dB) | re-roll |
+| `reroll` `acceptance: ...` | an Appendix E acceptance of the attempt's plan failed (`process.accept`) | see the ruling |
+| `rejected` | a derived attempt (no credits) failed; it never counts as a failed generation | see the ruling |
 | `reroll` `check: voice centroid ...` | player-voice clip outside 0.7-1.4 x the median centroid of the nine (fewer if some are missing) | re-roll |
 | `reroll` `check: buzz/stutter ...` | `flashlight_buzz` above -20 dB for less than 200 ms / `flashlight_stutter` for 80 ms or more | re-roll |
 | `reroll` `check: tonal: ...` | drone has a spectral peak above 150 Hz more than 20 dB over the spectrum around it | re-roll |
@@ -86,16 +88,51 @@ A clip that `check` marks `reroll` keeps its game file until a new attempt repla
 `check` compares each clip in the ledger with every clip file that exists in the game, including clips from
 other batches. It loads delivered files from disk; it does not use the stored numbers.
 
-Drone check: the spec compares a peak against "the median of the spectrum". Measured against the median of
-the whole spectrum, any non-tonal drone fails (brown noise scores 37 dB). So the verdict uses the median
-within +/-1/6 octave of each bin, on a spectrum averaged over 8192-point Hann frames. Both numbers are
-stored (`drone_peak.over_local_db`, `over_global_db`). Bins are only tested up to 1/6 octave below the
-encoder low-pass (the highest bin within 40 dB of the global median, at most 16 kHz): Vorbis cuts near
-16 kHz, and the flat noise just under the cut otherwise scored 25 dB "over" the dead band beside it.
+Drone check (E1.3): averaged magnitude spectrum of 8192-point Hann frames; every bin from 150 Hz to
+`f_top = min(16 kHz, encoder cut / 2^(1/6))` against the median of the bins within +/- 1/6 octave of it,
+at most 20 dB. Both numbers are stored (`drone_peak.over_local_db`, `over_global_db`).
 
-Loop seam: the spec requires a sample step of at most 0.02 of peak. Bright, noisy loops such as rain can
-fail this on a normal sample-to-sample step. `seam_tries[].channels[].step_percentile` and
-`median_inner_step` show whether the seam step is unusual for that clip. Use them before you spend credits on a re-roll.
+Loop seam (E1.2): per channel, the sample step and slope step at the seam must stay within
+`max(0.02, 95th percentile)` of the steps inside the first and last 2205 samples; head/tail 50 ms RMS
+within 3 dB; crossfades 80, 100, 120, 160 ms, first pass wins; same check after the OGG round trip.
+`seam_tries[].channels[]` stores the step, slope, both percentiles and limits.
+
+One-shots (E1.5, E1.6): trim threshold `min(-50 dBFS, raw peak - 30 dB)`; cue groups (`CUE_GROUPS` plus all
+single-hit groups) start 10 ms before the first onset with a 5 ms raised-cosine fade-in and must have
+their first onset at 0.015 s or earlier; other one-shots keep at most 2 ms of lead, faded in; every
+one-shot ends in a 20 ms raised-cosine fade-out.
+
+## Appendix E pass (rulings, staged delivery)
+
+```sh
+T reopen  <ledger> <id> --ruling "E2 ..."         # left-out clip -> open again; every attempt kept, ruling recorded
+T derive  <ledger> <id> --from N [M] --treatment T2 --accept '{"attacks":[2,3]}' --ruling "..."
+                                                   # new attempt from earlier attempts (no credits)
+T record  <ledger> <id> --flow F --node N --pass fixes            # node id, written before running it
+T record  <ledger> <id> --session S --credits C --pass fixes --treatment T4 --accept '{...}' --ruling "..."
+T process <ledger>   # pass attempts write to sfx_raw/staging/<id>__a<n>.<ext>, not to the game
+T check   <ledger>   # group checks with the staged candidates in place of the game files
+T promote <ledger>   # a candidate that passed process, acceptance and check replaces the game file;
+                     # one that failed is closed, and the attempt that made the game file is live again
+T leave-out <ledger> <id> --reason "..."          # the ruling's last step: the file is removed
+```
+
+Attempts of the pass carry `"pass": "fixes"`, a `plan` (`treatment`, `params`, `accept`, `ruling`) and, for
+derived ones, `derived_from` (attempt numbers and generation ids). `status` prints the pass's credits.
+A clip touched by the pass is never left out automatically, and a game file whose attempt was only
+flagged by a group check is never removed automatically (E5.4).
+
+Treatments (`--treatment`): `none` (normal steps), `T1` air shelf (`--params '{"shelf_db": -9}'`),
+`T2` rattle cut, `T3` pipe assembly (`--from A B`), `T4` stutter cut, `T5` tick cut,
+`T6` step layering (`--params '{"body": "<delivered stalker step>", "body_speed": 0.92}'`, `--from` the failed
+attempts), `T7` voice tilt (`--from` the candidate attempts). T8 (ring fade) is applied when the plan has
+`"t8_if_only_ring_fade_fails": true` and only `ring_fade` fails.
+
+Acceptance keys (`--accept`, measured on the decoded output): `onsets`, `attacks` [lo, hi],
+`attack_times` {times, tol}, `first_attack_max_s`, `loudest_attack_max_s`, `duration_s` [lo, hi],
+`first_onset_max_s`, `env_max_within_s`, `raw_peak_min_dbfs`, `air_ratio_db` [lo, hi],
+`body_share_min_db`, `env_after_max` {after_s, max_db}, `dynamic_min_db`, `no_frame_below` {from, to, db},
+`ring_fade` {window_s, min_db}, `tail_m30` (E4.1), `rms_swing_min_db` (+ `rms_swing_win_s`).
 
 ## Re-downloading a clip later
 
@@ -109,7 +146,8 @@ Raw files and urls expire, but the ledger holds `flow_id` and `session_id` for e
 ## Tests
 
 - `T selftest`: unit tests on synthetic NumPy signals (trim, onset counting, second-onset cut, tail cut,
-  crossfade, seam check, normalising, correlation, centroid, drone, group checks).
+  crossfade, seam check, normalising, correlation, centroid, drone, group checks), and for every Appendix E
+  rule and treatment one signal it must pass and one it must still reject; reopen and promote.
 - Real file, no credits: the ledger
   `/tmp/claude-0/s/197205128542/scratchpad/sfx_selftest/ledger_selftest.json` was made with
   `init --manifest <test manifest> --out-root <scratch> --raw-dir <scratch>`. Its outputs go to scratch, not to the game.

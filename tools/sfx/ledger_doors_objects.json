@@ -69,7 +69,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/drawer_slide_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -145,7 +145,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/drawer_yank_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -221,7 +221,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/drawer_shut_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -304,6 +304,103 @@
        "centroid_hz": 2859.8911
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:11+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "C5dYzloSne9XQ4LfyGk4"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/cabinet_open_01__C5dYzloSne9XQ4LfyGk4.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -25.1 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:24+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -25.1062,
+      "trim_dbfs": -55.1062,
+      "end_trimmed_s": 0.0288,
+      "raw_duration_s": 0.8,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.001,
+      "raw_ends_there": false,
+      "end_db_before_fade": -35.4138,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -25.1 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.7009,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.2101,
+       "onsets": 1,
+       "onset_times_s": [
+        0.125
+       ],
+       "centroid_hz": 2843.3027,
+       "loud100_centroid_hz": 3097.2634,
+       "above_m20_run_s": 0.0775,
+       "attacks": 1,
+       "attack_times_s": [
+        0.1375
+       ],
+       "loudest_attack_s": 0.1375,
+       "env_max_s": 0.21,
+       "env_max_minus_median_db": 27.6032
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.7009
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -35.4142,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/cabinet_open_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/cabinet_open_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2843.3027
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -373,13 +470,96 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/cabinet_snap_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
        "centroid_hz": 4669.1883
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:16+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "jAEFg1AQZNRu0UxIWBQo"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/cabinet_snap_01__jAEFg1AQZNRu0UxIWBQo.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.07 s)"
+     },
+     "verdict": "rejected",
+     "reason": "acceptance: first_onset_max_s 0.02",
+     "process": {
+      "processed_at": "2026-12-08T10:04:24+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -2.4976,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.1592,
+      "raw_duration_s": 0.8,
+      "lead_removed_s": 0.1485,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0009,
+      "raw_ends_there": false,
+      "end_db_before_fade": -51.2127,
+      "verdict": "reroll",
+      "reason": "acceptance: first_onset_max_s 0.02",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.07 s)"
+      },
+      "measure": {
+       "duration_s": 0.4914,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -25.7657,
+       "onsets": 1,
+       "onset_times_s": [
+        0.02
+       ],
+       "centroid_hz": 4670.2142,
+       "loud100_centroid_hz": 4722.8975,
+       "above_m20_run_s": 0.055,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0225
+       ],
+       "loudest_attack_s": 0.0225,
+       "env_max_s": 0.025,
+       "env_max_minus_median_db": 32.7423
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.4914
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.02,
+        "ok": false
+       }
+      }
+     },
+     "closed": "2026-12-08T10:05:38+00:00 not promoted: acceptance: first_onset_max_s 0.02"
     }
    ]
   },
@@ -456,6 +636,107 @@
        "centroid_hz": 2018.7999
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:11+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "KJsQ8haCzX7IMiqU37M3"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/light_switch_01__KJsQ8haCzX7IMiqU37M3.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -24.0 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:25+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -24.0226,
+      "trim_dbfs": -54.0226,
+      "end_trimmed_s": 0.009,
+      "raw_duration_s": 0.48,
+      "lead_removed_s": 0.0033,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0013,
+      "raw_ends_there": false,
+      "end_db_before_fade": -38.9014,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -24.0 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.4664,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -31.7927,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0025
+       ],
+       "centroid_hz": 2013.3989,
+       "loud100_centroid_hz": 2047.2798,
+       "above_m20_run_s": 0.01,
+       "attacks": 1,
+       "attack_times_s": [
+        0.005
+       ],
+       "loudest_attack_s": 0.005,
+       "env_max_s": 0.0075,
+       "env_max_minus_median_db": 27.0649
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.4664
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.0025,
+        "ok": true
+       },
+       "tail_m30": {
+        "value": -38.9021,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/light_switch_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/light_switch_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2013.3989
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -532,6 +813,103 @@
        "centroid_hz": 10709.8547
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:11+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "chr5mndW7dGrOnYkVYYZ"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/bulb_flicker_01__chr5mndW7dGrOnYkVYYZ.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -25.6 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:25+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -25.593,
+      "trim_dbfs": -55.593,
+      "end_trimmed_s": 0.0728,
+      "raw_duration_s": 0.6,
+      "lead_ms": 0.0,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0009,
+      "raw_ends_there": false,
+      "end_db_before_fade": -35.5949,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -25.6 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.5263,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -21.3588,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 10697.2933,
+       "loud100_centroid_hz": 10577.5136,
+       "above_m20_run_s": 0.2675,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0
+       ],
+       "loudest_attack_s": 0.0,
+       "env_max_s": 0.2475,
+       "env_max_minus_median_db": 9.7065
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5263
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -35.5951,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/bulb_flicker_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/bulb_flicker_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 10697.2933
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -601,7 +979,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/bulb_burst_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -684,6 +1062,107 @@
        "centroid_hz": 3953.225
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:12+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "N9Fh5HNuEpkGfmHXcQb5"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pickup_battery_01__N9Fh5HNuEpkGfmHXcQb5.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -26.9 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:25+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -26.8877,
+      "trim_dbfs": -56.8877,
+      "end_trimmed_s": 0.0002,
+      "raw_duration_s": 0.48,
+      "lead_removed_s": 0.3284,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0017,
+      "raw_ends_there": true,
+      "end_db_before_fade": -35.5097,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -26.9 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.1497,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.748,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 4069.6822,
+       "loud100_centroid_hz": 4109.4644,
+       "above_m20_run_s": 0.0125,
+       "attacks": 1,
+       "attack_times_s": [
+        0.05
+       ],
+       "loudest_attack_s": 0.05,
+       "env_max_s": 0.0975,
+       "env_max_minus_median_db": 24.4108
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.1497
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.0,
+        "ok": true
+       },
+       "tail_m30": {
+        "value": -35.5095,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/pickup_battery_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_battery_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4069.6822
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -760,6 +1239,107 @@
        "centroid_hz": 6739.9292
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:12+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "6euv9frByf99RuV7cpSN"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pickup_ammo_01__6euv9frByf99RuV7cpSN.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -31.7 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:26+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -31.718,
+      "trim_dbfs": -61.718,
+      "end_trimmed_s": 0.0055,
+      "raw_duration_s": 0.6,
+      "lead_removed_s": 0.2238,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0015,
+      "raw_ends_there": true,
+      "end_db_before_fade": -38.7579,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -31.7 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.3692,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -27.7739,
+       "onsets": 1,
+       "onset_times_s": [
+        0.015
+       ],
+       "centroid_hz": 6476.3895,
+       "loud100_centroid_hz": 6661.756,
+       "above_m20_run_s": 0.0125,
+       "attacks": 1,
+       "attack_times_s": [
+        0.015
+       ],
+       "loudest_attack_s": 0.015,
+       "env_max_s": 0.0175,
+       "env_max_minus_median_db": 23.8746
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3692
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.015,
+        "ok": true
+       },
+       "tail_m30": {
+        "value": -38.7594,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/pickup_ammo_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_ammo_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 6476.3895
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -836,6 +1416,99 @@
        "centroid_hz": 4769.1439
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:17+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "85YLz89VhDqXOlr1kDGx"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pickup_pistol_01__85YLz89VhDqXOlr1kDGx.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.072 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:26+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 1.5217,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.1249,
+      "raw_duration_s": 0.8,
+      "lead_removed_s": 0.0623,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0017,
+      "raw_ends_there": false,
+      "end_db_before_fade": -67.3086,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.072 s)"
+      },
+      "measure": {
+       "duration_s": 0.6111,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -29.0335,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 4754.4245,
+       "loud100_centroid_hz": 4726.2922,
+       "above_m20_run_s": 0.0325,
+       "attacks": 1,
+       "attack_times_s": [
+        0.02
+       ],
+       "loudest_attack_s": 0.02,
+       "env_max_s": 0.0225,
+       "env_max_minus_median_db": 44.815
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.6111
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/pickup_pistol_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_pistol_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4754.4245
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -905,7 +1578,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_key_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -981,7 +1654,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/pickup_crowbar_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1064,6 +1737,104 @@
        "centroid_hz": 5051.9273
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:12+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "U5rGvYptGMhkP4ShVEKo"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/note_pickup_01__U5rGvYptGMhkP4ShVEKo.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -22.8 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:26+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -22.795,
+      "trim_dbfs": -52.795,
+      "end_trimmed_s": 0.0181,
+      "raw_duration_s": 0.8,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0008,
+      "raw_ends_there": false,
+      "end_db_before_fade": -36.4904,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -22.8 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.656,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.1149,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0075
+       ],
+       "centroid_hz": 5051.2358,
+       "loud100_centroid_hz": 4707.5479,
+       "above_m20_run_s": 0.0425,
+       "attacks": 2,
+       "attack_times_s": [
+        0.04,
+        0.1625
+       ],
+       "loudest_attack_s": 0.04,
+       "env_max_s": 0.0725,
+       "env_max_minus_median_db": 13.5764
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.656
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -36.4894,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/note_pickup_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/note_pickup_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 5051.2358
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1140,6 +1911,100 @@
        "centroid_hz": 6145.2779
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:17+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "BZZBFN75RqekQuRmZ3Br"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/bank_smash_01__BZZBFN75RqekQuRmZ3Br.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.569 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:26+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 1.9251,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.6826,
+      "raw_duration_s": 4.0,
+      "lead_removed_s": 0.8903,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0001,
+      "raw_ends_there": false,
+      "end_db_before_fade": -51.1854,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.569 s)"
+      },
+      "measure": {
+       "duration_s": 2.427,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -31.6689,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 6145.3996,
+       "loud100_centroid_hz": 5593.5305,
+       "above_m20_run_s": 0.0375,
+       "attacks": 2,
+       "attack_times_s": [
+        0.01,
+        0.135
+       ],
+       "loudest_attack_s": 0.01,
+       "env_max_s": 0.015,
+       "env_max_minus_median_db": 43.974
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.427
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/bank_smash_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/bank_smash_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 6145.3996
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1209,7 +2074,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/key_drop_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1292,6 +2157,100 @@
        "centroid_hz": 3760.3346
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:17+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "gwF0Uba7MAq6dUM1YAT5"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/closet_door_01__gwF0Uba7MAq6dUM1YAT5.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.03 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:27+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -13.4659,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0225,
+      "raw_duration_s": 0.6,
+      "lead_removed_s": 0.0594,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0018,
+      "raw_ends_there": false,
+      "end_db_before_fade": -44.5133,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.03 s)"
+      },
+      "measure": {
+       "duration_s": 0.5163,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.129,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 3754.6587,
+       "loud100_centroid_hz": 3865.9895,
+       "above_m20_run_s": 0.05,
+       "attacks": 2,
+       "attack_times_s": [
+        0.0125,
+        0.1375
+       ],
+       "loudest_attack_s": 0.0125,
+       "env_max_s": 0.0325,
+       "env_max_minus_median_db": 29.3083
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5163
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/closet_door_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/closet_door_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3754.6587
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1368,6 +2327,99 @@
        "centroid_hz": 4773.2025
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:17+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "3Wyljs6Q2gF2hJ6k2TGm"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/locker_door_01__3Wyljs6Q2gF2hJ6k2TGm.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.022 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:27+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -0.1319,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.1857,
+      "raw_duration_s": 0.8,
+      "lead_removed_s": 0.0149,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0007,
+      "raw_ends_there": false,
+      "end_db_before_fade": -58.6528,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.022 s)"
+      },
+      "measure": {
+       "duration_s": 0.5986,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.708,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0075
+       ],
+       "centroid_hz": 4774.2011,
+       "loud100_centroid_hz": 4821.803,
+       "above_m20_run_s": 0.095,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0125
+       ],
+       "loudest_attack_s": 0.0125,
+       "env_max_s": 0.035,
+       "env_max_minus_median_db": 30.2221
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5986
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.0075,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/locker_door_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/locker_door_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4774.2011
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1444,6 +2496,103 @@
        "centroid_hz": 3727.0777
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:12+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "7oukMo5Ux1aJeLJ3Wvsh"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/under_bed_slide_01__7oukMo5Ux1aJeLJ3Wvsh.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -21.7 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:27+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -21.6888,
+      "trim_dbfs": -51.6888,
+      "end_trimmed_s": 0.0714,
+      "raw_duration_s": 1.36,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.001,
+      "raw_ends_there": false,
+      "end_db_before_fade": -42.1583,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -21.7 dBFS)"
+      },
+      "measure": {
+       "duration_s": 1.2696,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.2129,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0375
+       ],
+       "centroid_hz": 3728.4796,
+       "loud100_centroid_hz": 2954.254,
+       "above_m20_run_s": 0.3725,
+       "attacks": 1,
+       "attack_times_s": [
+        0.19
+       ],
+       "loudest_attack_s": 0.19,
+       "env_max_s": 0.1975,
+       "env_max_minus_median_db": 11.6303
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.2696
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -42.1605,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/under_bed_slide_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/under_bed_slide_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3728.4796
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1520,6 +2669,104 @@
        "centroid_hz": 2893.9161
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:12+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "hCtyiD4gXHRtHCLJb0gD"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/peek_creak_01__hCtyiD4gXHRtHCLJb0gD.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -29.8 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:28+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -29.8481,
+      "trim_dbfs": -59.8481,
+      "end_trimmed_s": 0.0003,
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0004,
+      "raw_ends_there": true,
+      "end_db_before_fade": -36.9028,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -29.8 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.5413,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.9145,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0475
+       ],
+       "centroid_hz": 2855.8777,
+       "loud100_centroid_hz": 3105.9315,
+       "above_m20_run_s": 0.035,
+       "attacks": 2,
+       "attack_times_s": [
+        0.155,
+        0.285
+       ],
+       "loudest_attack_s": 0.155,
+       "env_max_s": 0.16,
+       "env_max_minus_median_db": 21.4535
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5413
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -36.9015,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/peek_creak_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/peek_creak_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2855.8777
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1598,6 +2845,101 @@
        "centroid_hz": 5407.0701
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:17+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "7nyKc0WcM6Caj5KMl7Tu"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/wood_splinter_01__7nyKc0WcM6Caj5KMl7Tu.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.224 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:28+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 2.1163,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0932,
+      "raw_duration_s": 3.0,
+      "lead_removed_s": 0.4731,
+      "cue": true,
+      "raw_onsets": 3,
+      "tail_removed_s": 0.0017,
+      "raw_ends_there": false,
+      "end_db_before_fade": -63.1643,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.224 s)"
+      },
+      "measure": {
+       "duration_s": 2.432,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -28.0226,
+       "onsets": 3,
+       "onset_times_s": [
+        0.01,
+        0.2675,
+        0.92
+       ],
+       "centroid_hz": 5406.288,
+       "loud100_centroid_hz": 5290.4392,
+       "above_m20_run_s": 0.1175,
+       "attacks": 1,
+       "attack_times_s": [
+        0.3025
+       ],
+       "loudest_attack_s": 0.3025,
+       "env_max_s": 0.325,
+       "env_max_minus_median_db": 45.8937
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.432
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/wood_splinter_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/objects/wood_splinter_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 5406.288
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1667,7 +3009,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_creak_slow_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1753,6 +3095,108 @@
        }
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:12+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "Y7GswdwxVInAn0re4zDX"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_creak_slow_02__Y7GswdwxVInAn0re4zDX.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -23.9 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:28+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -23.9311,
+      "trim_dbfs": -53.9311,
+      "end_trimmed_s": 0.0919,
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0023,
+      "raw_ends_there": false,
+      "end_db_before_fade": -33.9778,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -23.9 dBFS)"
+      },
+      "measure": {
+       "duration_s": 1.6737,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.3742,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 2438.0223,
+       "loud100_centroid_hz": 2992.687,
+       "above_m20_run_s": 0.355,
+       "attacks": 3,
+       "attack_times_s": [
+        0.125,
+        1.13,
+        1.28
+       ],
+       "loudest_attack_s": 0.125,
+       "env_max_s": 0.2625,
+       "env_max_minus_median_db": 14.7215
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.6737
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -33.9779,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/door_creak_slow_02__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_creak_slow_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2438.0223,
+       "max_corr": {
+        "door_creak_slow_01": 0.0355
+       }
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1829,6 +3273,103 @@
        "centroid_hz": 3010.2751
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:12+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "jMB92nxKlbmZ6Zvqxv2X"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_creak_fast_01__jMB92nxKlbmZ6Zvqxv2X.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -24.0 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:28+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -23.9533,
+      "trim_dbfs": -53.9533,
+      "end_trimmed_s": 0.001,
+      "raw_duration_s": 0.6,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0013,
+      "raw_ends_there": true,
+      "end_db_before_fade": -39.3104,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -24.0 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.5562,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -22.8624,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0025
+       ],
+       "centroid_hz": 3026.7161,
+       "loud100_centroid_hz": 3178.2889,
+       "above_m20_run_s": 0.0625,
+       "attacks": 1,
+       "attack_times_s": [
+        0.075
+       ],
+       "loudest_attack_s": 0.075,
+       "env_max_s": 0.185,
+       "env_max_minus_median_db": 20.5582
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5562
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -39.3119,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/door_creak_fast_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_creak_fast_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3026.7161
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1905,6 +3446,103 @@
        "centroid_hz": 4777.0855
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:13+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "oxrWSFLezqSIuS1h3OZd"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_latch_01__oxrWSFLezqSIuS1h3OZd.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -21.2 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:29+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -21.2133,
+      "trim_dbfs": -51.2133,
+      "end_trimmed_s": 0.1716,
+      "raw_duration_s": 0.48,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0023,
+      "raw_ends_there": false,
+      "end_db_before_fade": -37.0301,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -21.2 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.1971,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -22.1496,
+       "onsets": 1,
+       "onset_times_s": [
+        0.015
+       ],
+       "centroid_hz": 4771.072,
+       "loud100_centroid_hz": 4816.2862,
+       "above_m20_run_s": 0.0425,
+       "attacks": 1,
+       "attack_times_s": [
+        0.05
+       ],
+       "loudest_attack_s": 0.05,
+       "env_max_s": 0.0525,
+       "env_max_minus_median_db": 17.7901
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.1971
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -37.0298,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/door_latch_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_latch_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4771.072
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -1981,16 +3619,109 @@
        "centroid_hz": 2145.0517
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:17+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "2drMlxZH2fp0aWo6bFqX"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_slam_01__2drMlxZH2fp0aWo6bFqX.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.678 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:29+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 1.5674,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.2446,
+      "raw_duration_s": 3.0,
+      "lead_removed_s": 0.9459,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0012,
+      "raw_ends_there": false,
+      "end_db_before_fade": -61.1355,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.678 s)"
+      },
+      "measure": {
+       "duration_s": 1.8084,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -28.7522,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 2144.5159,
+       "loud100_centroid_hz": 2023.371,
+       "above_m20_run_s": 0.0675,
+       "attacks": 1,
+       "attack_times_s": [
+        0.09
+       ],
+       "loudest_attack_s": 0.09,
+       "env_max_s": 0.0925,
+       "env_max_minus_median_db": 48.0839
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.8084
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/door_slam_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_slam_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2144.5159
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
   {
    "id": "door_locked_rattle_01",
-   "node_id": "6ReLYHAc3OQZtqFxyeYf",
-   "flow_id": "eMg5v2WSZTf12ucJrLOI",
+   "node_id": "AdXJiChTcOSDyMXdlsYQ",
+   "flow_id": "N9OHm16N9aUjxZVZFEo5",
    "status": "left_out",
    "verdict": "reroll",
-   "reason": "1 onsets, expected 2-3",
+   "reason": "acceptance: attacks 1",
    "attempts": [
     {
      "n": 1,
@@ -2138,9 +3869,505 @@
        "above_m20_run_s": 0.0475
       }
      }
+    },
+    {
+     "n": 4,
+     "recorded_at": "2026-12-08T10:06:23+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       3
+      ],
+      "generation_ids": [
+       "XdCxF5rRqtv5qmow4Pqz"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_locked_rattle_01__XdCxF5rRqtv5qmow4Pqz.mp3",
+     "plan": {
+      "treatment": "T2",
+      "params": {},
+      "accept": {
+       "attacks": [
+        2,
+        3
+       ],
+       "first_attack_max_s": 0.015,
+       "loudest_attack_max_s": 0.35,
+       "duration_s": [
+        0.4,
+        1.0
+       ]
+      },
+      "ruling": "E2 door_locked_rattle_01: attempt 3 XdCxF5rRqtv5qmow4Pqz with T2"
+     },
+     "verdict": "rejected",
+     "reason": "acceptance: attacks 1",
+     "process": {
+      "processed_at": "2026-12-08T10:06:25+00:00",
+      "kind": "oneshot",
+      "treatment": "T2",
+      "raw_peak_dbfs": -12.5398,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0,
+      "raw_duration_s": 1.0,
+      "notes": [],
+      "raw_attack_times_s": [
+       0.48
+      ],
+      "verdict": "reroll",
+      "reason": "acceptance: attacks 1",
+      "plan": {
+       "treatment": "T2",
+       "params": {},
+       "accept": {
+        "attacks": [
+         2,
+         3
+        ],
+        "first_attack_max_s": 0.015,
+        "loudest_attack_max_s": 0.35,
+        "duration_s": [
+         0.4,
+         1.0
+        ]
+       },
+       "ruling": "E2 door_locked_rattle_01: attempt 3 XdCxF5rRqtv5qmow4Pqz with T2"
+      },
+      "measure": {
+       "duration_s": 0.43,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.505,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0025
+       ],
+       "centroid_hz": 4888.0562,
+       "loud100_centroid_hz": 5003.8865,
+       "above_m20_run_s": 0.0425,
+       "attacks": 1,
+       "attack_times_s": [
+        0.01
+       ],
+       "loudest_attack_s": 0.01,
+       "env_max_s": 0.0225,
+       "env_max_minus_median_db": 21.5938
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.43
+      },
+      "accept": {
+       "attacks": {
+        "value": 1,
+        "ok": false
+       },
+       "first_attack_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "loudest_attack_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "duration_s": {
+        "value": 0.43,
+        "ok": true
+       }
+      }
+     },
+     "closed": "2026-12-08T10:06:38+00:00 not promoted: acceptance: attacks 1"
+    },
+    {
+     "n": 5,
+     "recorded_at": "2026-12-08T10:06:38+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "Y5ZhVoofhf0Qf5ZGp7cU"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_locked_rattle_01__Y5ZhVoofhf0Qf5ZGp7cU.mp3",
+     "plan": {
+      "treatment": "T2",
+      "params": {},
+      "accept": {
+       "attacks": [
+        2,
+        3
+       ],
+       "first_attack_max_s": 0.015,
+       "loudest_attack_max_s": 0.6,
+       "duration_s": [
+        0.4,
+        1.0
+       ]
+      },
+      "ruling": "E2 door_locked_rattle_01 fallback 1: attempt 1 Y5ZhVoofhf0Qf5ZGp7cU with T2 (loudest attack up to 0.60 s)"
+     },
+     "verdict": "rejected",
+     "reason": "acceptance: attacks 1; first_attack_max_s 0.4875",
+     "process": {
+      "processed_at": "2026-12-08T10:06:38+00:00",
+      "kind": "oneshot",
+      "treatment": "T2",
+      "raw_peak_dbfs": -20.3,
+      "trim_dbfs": -50.3,
+      "end_trimmed_s": 0.0138,
+      "raw_duration_s": 1.0,
+      "notes": [],
+      "raw_attack_times_s": [
+       0.1625,
+       0.64
+      ],
+      "verdict": "reroll",
+      "reason": "acceptance: attacks 1; first_attack_max_s 0.4875",
+      "plan": {
+       "treatment": "T2",
+       "params": {},
+       "accept": {
+        "attacks": [
+         2,
+         3
+        ],
+        "first_attack_max_s": 0.015,
+        "loudest_attack_max_s": 0.6,
+        "duration_s": [
+         0.4,
+         1.0
+        ]
+       },
+       "ruling": "E2 door_locked_rattle_01 fallback 1: attempt 1 Y5ZhVoofhf0Qf5ZGp7cU with T2 (loudest attack up to 0.60 s)"
+      },
+      "measure": {
+       "duration_s": 0.7946,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -26.5245,
+       "onsets": 2,
+       "onset_times_s": [
+        0.0025,
+        0.4775
+       ],
+       "centroid_hz": 4467.9877,
+       "loud100_centroid_hz": 4529.7996,
+       "above_m20_run_s": 0.0425,
+       "attacks": 1,
+       "attack_times_s": [
+        0.4875
+       ],
+       "loudest_attack_s": 0.4875,
+       "env_max_s": 0.4925,
+       "env_max_minus_median_db": 25.4939
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.7946
+      },
+      "accept": {
+       "attacks": {
+        "value": 1,
+        "ok": false
+       },
+       "first_attack_max_s": {
+        "value": 0.4875,
+        "ok": false
+       },
+       "loudest_attack_max_s": {
+        "value": 0.4875,
+        "ok": true
+       },
+       "duration_s": {
+        "value": 0.7946,
+        "ok": true
+       }
+      }
+     },
+     "closed": "2026-12-08T15:11:23+00:00 not promoted: acceptance: attacks 1; first_attack_max_s 0.4875"
+    },
+    {
+     "n": 6,
+     "recorded_at": "2026-12-08T15:09:56+00:00",
+     "session_id": "rO5Z0hfzExkGJGzLM9Wf",
+     "generation_id": "8sKWtbB5zKNJSNoppgnJ",
+     "flow_id": "N9OHm16N9aUjxZVZFEo5",
+     "node_id": "AdXJiChTcOSDyMXdlsYQ",
+     "credits": 3.3333333333333335,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/rO5Z0hfzExkGJGzLM9Wf/8sKWtbB5zKNJSNoppgnJ/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=2FrO-ZrD6VAbKLLcUoryepWzzQw=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_locked_rattle_01__8sKWtbB5zKNJSNoppgnJ.mp3",
+     "verdict": "reroll",
+     "reason": "acceptance: attacks 1",
+     "model_id": "eleven_text_to_sound_v3",
+     "pass": "fixes",
+     "plan": {
+      "treatment": "T2",
+      "params": {},
+      "accept": {
+       "attacks": [
+        2,
+        3
+       ],
+       "first_attack_max_s": 0.015,
+       "loudest_attack_max_s": 0.35,
+       "duration_s": [
+        0.4,
+        1.0
+       ]
+      },
+      "ruling": "E2 door_locked_rattle_01 fallback 2: prompt P12 with T2 (attempt 1 of 2)"
+     },
+     "url_at": "2026-12-08T15:10:27+00:00",
+     "raw_bytes": 34305,
+     "raw_sha256": "c84b6d93104cc1283209fec14a80ccc9e70927bcb8beaddad8fa5baa568b26ec",
+     "raw_duration_s": 1.0,
+     "fetched_at": "2026-12-08T15:10:31+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 1.044898
+     },
+     "process": {
+      "processed_at": "2026-12-08T15:10:53+00:00",
+      "kind": "oneshot",
+      "treatment": "T2",
+      "raw_peak_dbfs": -7.53,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0185,
+      "raw_duration_s": 1.0,
+      "notes": [],
+      "raw_attack_times_s": [
+       0.09
+      ],
+      "verdict": "reroll",
+      "reason": "acceptance: attacks 1",
+      "plan": {
+       "treatment": "T2",
+       "params": {},
+       "accept": {
+        "attacks": [
+         2,
+         3
+        ],
+        "first_attack_max_s": 0.015,
+        "loudest_attack_max_s": 0.35,
+        "duration_s": [
+         0.4,
+         1.0
+        ]
+       },
+       "ruling": "E2 door_locked_rattle_01 fallback 2: prompt P12 with T2 (attempt 1 of 2)"
+      },
+      "measure": {
+       "duration_s": 0.43,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -27.7109,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 4186.4638,
+       "loud100_centroid_hz": 4211.0464,
+       "above_m20_run_s": 0.0325,
+       "attacks": 1,
+       "attack_times_s": [
+        0.01
+       ],
+       "loudest_attack_s": 0.01,
+       "env_max_s": 0.0175,
+       "env_max_minus_median_db": 36.1277
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.43
+      },
+      "accept": {
+       "attacks": {
+        "value": 1,
+        "ok": false
+       },
+       "first_attack_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "loudest_attack_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "duration_s": {
+        "value": 0.43,
+        "ok": true
+       }
+      }
+     },
+     "closed": "2026-12-08T15:11:23+00:00 not promoted: acceptance: attacks 1"
+    },
+    {
+     "n": 7,
+     "recorded_at": "2026-12-08T15:25:02+00:00",
+     "session_id": "cmiwB1VURSfr5ewGGlyV",
+     "generation_id": "eOB69fMHVAm5tUVa47mt",
+     "flow_id": "N9OHm16N9aUjxZVZFEo5",
+     "node_id": "AdXJiChTcOSDyMXdlsYQ",
+     "credits": 3.3333333333333335,
+     "url": "https://elevenlabsusercontent.com/database/workspace/601327f6a76f49ce920db35e17fbeb09/content_generation/cmiwB1VURSfr5ewGGlyV/eOB69fMHVAm5tUVa47mt/content.mp3?Expires=1796752800&KeyName=assets-cdn-key-1&Signature=va2fsK_fy4iYiCDCelo9On8jXG0=",
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_locked_rattle_01__eOB69fMHVAm5tUVa47mt.mp3",
+     "verdict": "reroll",
+     "reason": "acceptance: attacks 1",
+     "model_id": "eleven_text_to_sound_v3",
+     "pass": "fixes",
+     "plan": {
+      "treatment": "T2",
+      "params": {},
+      "accept": {
+       "attacks": [
+        2,
+        3
+       ],
+       "first_attack_max_s": 0.015,
+       "loudest_attack_max_s": 0.35,
+       "duration_s": [
+        0.4,
+        1.0
+       ]
+      },
+      "ruling": "E2 door_locked_rattle_01 fallback 2: prompt P12 with T2 (attempt 2 of 2)"
+     },
+     "url_at": "2026-12-08T15:25:18+00:00",
+     "raw_bytes": 34305,
+     "raw_sha256": "a6a4bbe68e6ac8845dcb271d20fa40264c4dfe6dea9be466cb00855b989ee89e",
+     "raw_duration_s": 1.0,
+     "fetched_at": "2026-12-08T15:25:31+00:00",
+     "raw_format": {
+      "codec": "mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_fmt": "fltp",
+      "duration_s": 1.044898
+     },
+     "process": {
+      "processed_at": "2026-12-08T15:25:32+00:00",
+      "kind": "oneshot",
+      "treatment": "T2",
+      "raw_peak_dbfs": -9.5263,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0,
+      "raw_duration_s": 1.0,
+      "notes": [],
+      "raw_attack_times_s": [
+       0.0875
+      ],
+      "verdict": "reroll",
+      "reason": "acceptance: attacks 1",
+      "plan": {
+       "treatment": "T2",
+       "params": {},
+       "accept": {
+        "attacks": [
+         2,
+         3
+        ],
+        "first_attack_max_s": 0.015,
+        "loudest_attack_max_s": 0.35,
+        "duration_s": [
+         0.4,
+         1.0
+        ]
+       },
+       "ruling": "E2 door_locked_rattle_01 fallback 2: prompt P12 with T2 (attempt 2 of 2)"
+      },
+      "measure": {
+       "duration_s": 0.43,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -29.481,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 4805.372,
+       "loud100_centroid_hz": 4845.52,
+       "above_m20_run_s": 0.025,
+       "attacks": 1,
+       "attack_times_s": [
+        0.01
+       ],
+       "loudest_attack_s": 0.01,
+       "env_max_s": 0.0125,
+       "env_max_minus_median_db": 35.9441
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.43
+      },
+      "accept": {
+       "attacks": {
+        "value": 1,
+        "ok": false
+       },
+       "first_attack_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "loudest_attack_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "duration_s": {
+        "value": 0.43,
+        "ok": true
+       }
+      }
+     },
+     "closed": "2026-12-08T15:26:01+00:00 not promoted: acceptance: attacks 1"
     }
    ],
-   "left_out_at": "2026-12-08T05:10:55+00:00"
+   "reopened": [
+    {
+     "at": "2026-12-08T10:06:21+00:00",
+     "ruling": "Appendix E E2 door_locked_rattle_01 (kind a+b)",
+     "attempts_before": 3,
+     "was": {
+      "status": "left_out",
+      "verdict": "reroll",
+      "reason": "1 onsets, expected 2-3",
+      "left_out_by_hand": null,
+      "left_out_at": "2026-12-08T05:10:55+00:00"
+     }
+    }
+   ],
+   "pass_nodes": {
+    "fixes": {
+     "node_id": "AdXJiChTcOSDyMXdlsYQ",
+     "flow_id": "N9OHm16N9aUjxZVZFEo5",
+     "at": "2026-12-08T15:25:02+00:00"
+    }
+   },
+   "left_out_by_hand": "2026-12-08T15:26:02+00:00 Appendix E E2: attempt 3 with T2 (1 attack), attempt 1 with T2 (1 attack on the delivered file), P12 x2 with T2 (1 attack each) all fail E1.4 count 2-3; left out (section 13)",
+   "left_out_at": "2026-12-08T15:26:02+00:00"
   },
   {
    "id": "padlock_rattle_01",
@@ -2208,7 +4435,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/padlock_rattle_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2284,7 +4511,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_unlock_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2360,13 +4587,96 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/door_shove_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
        "centroid_hz": 1900.6026
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:18+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "frQGTzOM1gL2RdOBHL3Z"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/door_shove_01__frQGTzOM1gL2RdOBHL3Z.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.279 s)"
+     },
+     "verdict": "rejected",
+     "reason": "acceptance: first_onset_max_s 0.0175",
+     "process": {
+      "processed_at": "2026-12-08T10:04:29+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 0.1174,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 1.7339,
+      "raw_duration_s": 3.0,
+      "lead_removed_s": 0.4266,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0015,
+      "raw_ends_there": false,
+      "end_db_before_fade": -64.1514,
+      "verdict": "reroll",
+      "reason": "acceptance: first_onset_max_s 0.0175",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.279 s)"
+      },
+      "measure": {
+       "duration_s": 0.8381,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.7553,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0175
+       ],
+       "centroid_hz": 1900.089,
+       "loud100_centroid_hz": 2072.7805,
+       "above_m20_run_s": 0.0875,
+       "attacks": 1,
+       "attack_times_s": [
+        0.02
+       ],
+       "loudest_attack_s": 0.02,
+       "env_max_s": 0.025,
+       "env_max_minus_median_db": 40.7975
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.8381
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.0175,
+        "ok": false
+       }
+      }
+     },
+     "closed": "2026-12-08T10:05:38+00:00 not promoted: acceptance: first_onset_max_s 0.0175"
     }
    ]
   },
@@ -2443,6 +4753,99 @@
        "centroid_hz": 2010.7707
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:18+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "MLkIT3Y5DeOFJIwWo6y6"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/cellar_blow_01__MLkIT3Y5DeOFJIwWo6y6.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.022 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:30+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -0.8386,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.2862,
+      "raw_duration_s": 3.0,
+      "lead_removed_s": 0.245,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0019,
+      "raw_ends_there": false,
+      "end_db_before_fade": -62.2152,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.022 s)"
+      },
+      "measure": {
+       "duration_s": 2.4669,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -26.3411,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0125
+       ],
+       "centroid_hz": 2010.6174,
+       "loud100_centroid_hz": 2167.8485,
+       "above_m20_run_s": 0.1275,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0175
+       ],
+       "loudest_attack_s": 0.0175,
+       "env_max_s": 0.0325,
+       "env_max_minus_median_db": 46.832
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.4669
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.0125,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/cellar_blow_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/cellar_blow_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2010.6174
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -2519,6 +4922,103 @@
        "centroid_hz": 3625.494
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:18+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "EUhNCLqJ1zfBbnH19HDb"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/cellar_door_burst_01__EUhNCLqJ1zfBbnH19HDb.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.122 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:30+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 1.8387,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.233,
+      "raw_duration_s": 4.0,
+      "lead_removed_s": 0.1758,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0069,
+      "raw_ends_there": false,
+      "end_db_before_fade": -74.7826,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.122 s)"
+      },
+      "measure": {
+       "duration_s": 3.5844,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -24.0784,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 3625.5966,
+       "loud100_centroid_hz": 4032.4286,
+       "above_m20_run_s": 0.225,
+       "attacks": 5,
+       "attack_times_s": [
+        0.0125,
+        0.4225,
+        0.7575,
+        1.24,
+        1.4275
+       ],
+       "loudest_attack_s": 0.0125,
+       "env_max_s": 0.035,
+       "env_max_minus_median_db": 35.431
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 3.5844
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/cellar_door_burst_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/cellar_door_burst_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3625.5966
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -2595,6 +5095,108 @@
        "centroid_hz": 8548.0764
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:13+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "Ihoamgaoufgv3avEhRsb"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/padlock_skitter_01__Ihoamgaoufgv3avEhRsb.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -21.2 dBFS); E4.2 re-process under E1.6 (first onset 0.102 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:30+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -21.1644,
+      "trim_dbfs": -51.1644,
+      "end_trimmed_s": 0.2028,
+      "raw_duration_s": 1.48,
+      "lead_removed_s": 0.4867,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0023,
+      "raw_ends_there": false,
+      "end_db_before_fade": -38.9983,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -21.2 dBFS); E4.2 re-process under E1.6 (first onset 0.102 s)"
+      },
+      "measure": {
+       "duration_s": 0.7882,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -30.2047,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 8568.5138,
+       "loud100_centroid_hz": 8671.4077,
+       "above_m20_run_s": 0.0125,
+       "attacks": 2,
+       "attack_times_s": [
+        0.0125,
+        0.1425
+       ],
+       "loudest_attack_s": 0.1425,
+       "env_max_s": 0.145,
+       "env_max_minus_median_db": 25.5719
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.7882
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       },
+       "tail_m30": {
+        "value": -38.9982,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/padlock_skitter_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/padlock_skitter_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 8568.5138
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -2664,7 +5266,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_pry_start_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2741,7 +5343,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_pry_strain_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2826,6 +5428,104 @@
        "centroid_hz": 6831.746
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:18+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "lskGJvvbcb1rsy2fy567"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/board_break_free_01__lskGJvvbcb1rsy2fy567.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.339 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:31+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -0.9371,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.5863,
+      "raw_duration_s": 4.0,
+      "lead_removed_s": 0.7812,
+      "cue": true,
+      "raw_onsets": 3,
+      "tail_removed_s": 0.001,
+      "raw_ends_there": false,
+      "end_db_before_fade": -67.4628,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.339 s)"
+      },
+      "measure": {
+       "duration_s": 2.6315,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -31.4039,
+       "onsets": 3,
+       "onset_times_s": [
+        0.01,
+        0.165,
+        1.7825
+       ],
+       "centroid_hz": 6828.4023,
+       "loud100_centroid_hz": 7207.4928,
+       "above_m20_run_s": 0.0225,
+       "attacks": 4,
+       "attack_times_s": [
+        0.285,
+        0.4525,
+        0.92,
+        1.085
+       ],
+       "loudest_attack_s": 0.285,
+       "env_max_s": 0.2875,
+       "env_max_minus_median_db": 38.2581
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.6315
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/board_break_free_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_break_free_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 6828.4023
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -2905,6 +5605,102 @@
        }
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:18+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "ssc0GQjhhkVEshZQtYWZ"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/board_break_free_02__ssc0GQjhhkVEshZQtYWZ.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.576 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:31+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -8.25,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.7395,
+      "raw_duration_s": 5.0,
+      "lead_removed_s": 1.5101,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0016,
+      "raw_ends_there": false,
+      "end_db_before_fade": -47.1461,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.576 s)"
+      },
+      "measure": {
+       "duration_s": 2.7488,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.681,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 4508.2884,
+       "loud100_centroid_hz": 4889.4457,
+       "above_m20_run_s": 0.715,
+       "attacks": 1,
+       "attack_times_s": [
+        2.375
+       ],
+       "loudest_attack_s": 2.375,
+       "env_max_s": 1.275,
+       "env_max_minus_median_db": 9.0001
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.7488
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/board_break_free_02__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_break_free_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4508.2884,
+       "max_corr": {
+        "board_break_free_01": 0.0248
+       }
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -2981,6 +5777,99 @@
        "centroid_hz": 2959.9481
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:18+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "ZSNph4nW1HXLKMq0VMFp"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/board_drop_01__ZSNph4nW1HXLKMq0VMFp.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.025 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:31+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -0.6439,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.3327,
+      "raw_duration_s": 1.0,
+      "lead_removed_s": 0.1713,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0021,
+      "raw_ends_there": false,
+      "end_db_before_fade": -70.1247,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.025 s)"
+      },
+      "measure": {
+       "duration_s": 0.4939,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -31.6196,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 2960.1944,
+       "loud100_centroid_hz": 2965.646,
+       "above_m20_run_s": 0.025,
+       "attacks": 1,
+       "attack_times_s": [
+        0.01
+       ],
+       "loudest_attack_s": 0.01,
+       "env_max_s": 0.0275,
+       "env_max_minus_median_db": 37.8266
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.4939
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/board_drop_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/board_drop_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2960.1944
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -3050,7 +5939,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/deadbolt_turn_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3126,7 +6015,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/front_door_drag_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T05:10:59+00:00",
+      "checked_at": "2026-12-08T15:26:16+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3209,6 +6098,103 @@
        "centroid_hz": 3027.1265
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:13+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "aRwbeWbocUCCVeODgp0w"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/escape_door_creak_01__aRwbeWbocUCCVeODgp0w.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -21.4 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:32+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -21.4022,
+      "trim_dbfs": -51.4022,
+      "end_trimmed_s": 0.1673,
+      "raw_duration_s": 4.0,
+      "lead_ms": 0.9297,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0014,
+      "raw_ends_there": false,
+      "end_db_before_fade": -39.3771,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -21.4 dBFS)"
+      },
+      "measure": {
+       "duration_s": 3.8313,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.6281,
+       "onsets": 1,
+       "onset_times_s": [
+        0.1875
+       ],
+       "centroid_hz": 3025.4267,
+       "loud100_centroid_hz": 2975.135,
+       "above_m20_run_s": 0.315,
+       "attacks": 1,
+       "attack_times_s": [
+        3.3
+       ],
+       "loudest_attack_s": 3.3,
+       "env_max_s": 3.3925,
+       "env_max_minus_median_db": 7.5972
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 3.8313
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -39.3777,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/escape_door_creak_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/escape_door_creak_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3025.4267
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   },
@@ -3285,10 +6271,105 @@
        "centroid_hz": 923.6243
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:19+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "63D277htknJGTfYWYPXB"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/window_rattle_01__63D277htknJGTfYWYPXB.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.125 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:32+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -6.8435,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0014,
+      "raw_duration_s": 1.0,
+      "lead_removed_s": 0.17,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0005,
+      "raw_ends_there": true,
+      "end_db_before_fade": -59.3149,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.125 s)"
+      },
+      "measure": {
+       "duration_s": 0.8281,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -22.9815,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 918.3812,
+       "loud100_centroid_hz": 1064.0024,
+       "above_m20_run_s": 0.045,
+       "attacks": 3,
+       "attack_times_s": [
+        0.0125,
+        0.1475,
+        0.3425
+       ],
+       "loudest_attack_s": 0.0125,
+       "env_max_s": 0.015,
+       "env_max_minus_median_db": 26.7659
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.8281
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/window_rattle_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/doors/window_rattle_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:16+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 918.3812
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:38+00:00"
     }
    ]
   }
  ],
- "updated_at": "2026-12-08T05:10:59+00:00",
+ "updated_at": "2026-12-08T15:26:16+00:00",
  "flow_id": "eMg5v2WSZTf12ucJrLOI"
 }

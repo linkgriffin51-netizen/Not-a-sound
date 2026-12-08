@@ -429,16 +429,18 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/tension/tension_low_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
        "centroid_hz": 123.0952,
        "drone_peak": {
         "freq_hz": 7434.3384,
-        "over_local_db": 19.5596,
-        "over_global_db": 27.0193,
-        "max_over_global_db": 64.1456
+        "over_local_db": 19.5713,
+        "over_global_db": 27.0,
+        "max_over_global_db": 64.1262,
+        "encoder_cut_hz": 14400.3296,
+        "f_top_hz": 12829.2352
        }
       }
      }
@@ -449,9 +451,9 @@
    "id": "tension_high_01",
    "node_id": "zOYufOoETg218q75dUDN",
    "flow_id": "IpjsjHWplp2nA1wfQbR9",
-   "status": "left_out",
-   "verdict": "reroll",
-   "reason": "seam (80 and 100 ms): ch0 sample step 0.0997 > 0.02; ch0 slope step 0.0799 > 0.02; ch1 sample step 0.0981 > 0.02",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
    "attempts": [
     {
      "n": 1,
@@ -764,9 +766,185 @@
        "above_m20_run_s": 5.12
       }
      }
+    },
+    {
+     "n": 4,
+     "recorded_at": "2026-12-08T10:06:23+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       3
+      ],
+      "generation_ids": [
+       "KehqiwxcT2j3TWBuPOdj"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/tension_high_01__KehqiwxcT2j3TWBuPOdj.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E2 tension_high_01: attempt 3 KehqiwxcT2j3TWBuPOdj, normal loop steps; E1.2, E1.3 <= 20 dB, loop level E5.3"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:06:26+00:00",
+      "kind": "loop",
+      "treatment": "none",
+      "notes": [
+       "peak limit (-6 dBFS) kept RMS at -24.10 dBFS, below -20 dBFS (E5.3)"
+      ],
+      "raw_duration_s": 12.0,
+      "trimmed_s": 0.0,
+      "seam_tries": [
+       {
+        "crossfade_ms": 80.0,
+        "ok": true,
+        "channels": [
+         {
+          "step": 0.0322,
+          "slope": 0.1044,
+          "step_p95_k": 0.2301,
+          "slope_p95_k": 0.397,
+          "step_limit": 0.2301,
+          "slope_limit": 0.397,
+          "rms_head_db": -15.5985,
+          "rms_tail_db": -14.8273,
+          "rms_diff_db": 0.7712,
+          "median_inner_step": 0.0648,
+          "step_percentile": 26.4732,
+          "ok": true
+         },
+         {
+          "step": 0.0965,
+          "slope": 0.0201,
+          "step_p95_k": 0.1709,
+          "slope_p95_k": 0.2542,
+          "step_limit": 0.1709,
+          "slope_limit": 0.2542,
+          "rms_head_db": -14.8641,
+          "rms_tail_db": -14.1689,
+          "rms_diff_db": 0.6952,
+          "median_inner_step": 0.0477,
+          "step_percentile": 81.2187,
+          "ok": true
+         }
+        ],
+        "reason": ""
+       }
+      ],
+      "crossfade_ms": 80.0,
+      "loop_rms_dbfs": -24.101,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E2 tension_high_01: attempt 3 KehqiwxcT2j3TWBuPOdj, normal loop steps; E1.2, E1.3 <= 20 dB, loop level E5.3"
+      },
+      "measure": {
+       "duration_s": 11.92,
+       "channels": 2,
+       "peak_dbfs": -6.2386,
+       "rms_dbfs": -24.2842,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 5341.0995,
+       "loud100_centroid_hz": 5194.8847,
+       "above_m20_run_s": 8.2975,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0
+       ],
+       "loudest_attack_s": 0.0,
+       "env_max_s": 8.6075,
+       "env_max_minus_median_db": 5.1482
+      },
+      "format": {
+       "codec": "vorbis",
+       "sample_rate": 44100,
+       "channels": 2,
+       "sample_fmt": "fltp",
+       "duration_s": 11.92
+      },
+      "seam_after_encode": {
+       "ok": true,
+       "channels": [
+        {
+         "step": 0.0063,
+         "slope": 0.1245,
+         "step_p95_k": 0.2272,
+         "slope_p95_k": 0.3844,
+         "step_limit": 0.2272,
+         "slope_limit": 0.3844,
+         "rms_head_db": -15.6273,
+         "rms_tail_db": -14.967,
+         "rms_diff_db": 0.6603,
+         "median_inner_step": 0.065,
+         "step_percentile": 5.2521,
+         "ok": true
+        },
+        {
+         "step": 0.0972,
+         "slope": 0.0069,
+         "step_p95_k": 0.1588,
+         "slope_p95_k": 0.2358,
+         "step_limit": 0.1588,
+         "slope_limit": 0.2358,
+         "rms_head_db": -15.238,
+         "rms_tail_db": -14.6439,
+         "rms_diff_db": 0.5941,
+         "median_inner_step": 0.0452,
+         "step_percentile": 83.6982,
+         "ok": true
+        }
+       ],
+       "reason": ""
+      },
+      "length_change_samples": 0,
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/tension_high_01__a4.ogg",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/tension/tension_high_01.ogg"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 5341.0995,
+       "drone_peak": {
+        "freq_hz": 1286.6089,
+        "over_local_db": 18.044,
+        "over_global_db": 29.4559,
+        "max_over_global_db": 29.4559,
+        "encoder_cut_hz": 15799.9878,
+        "f_top_hz": 14076.1889
+       }
+      }
+     },
+     "promoted_at": "2026-12-08T10:07:25+00:00"
     }
    ],
-   "left_out_at": "2026-12-08T06:11:46+00:00"
+   "reopened": [
+    {
+     "at": "2026-12-08T10:06:21+00:00",
+     "ruling": "Appendix E E2 tension_high_01 (kind a)",
+     "attempts_before": 3,
+     "was": {
+      "status": "left_out",
+      "verdict": "reroll",
+      "reason": "seam (80 and 100 ms): ch0 sample step 0.0997 > 0.02; ch0 slope step 0.0799 > 0.02; ch1 sample step 0.0981 > 0.02",
+      "left_out_by_hand": null,
+      "left_out_at": "2026-12-08T06:11:46+00:00"
+     }
+    }
+   ]
   },
   {
    "id": "death_drone_01",
@@ -891,16 +1069,18 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/tension/death_drone_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
        "centroid_hz": 295.4784,
        "drone_peak": {
         "freq_hz": 1798.0225,
-        "over_local_db": 14.8446,
-        "over_global_db": 20.8507,
-        "max_over_global_db": 64.9888
+        "over_local_db": 14.8304,
+        "over_global_db": 20.8501,
+        "max_over_global_db": 64.9882,
+        "encoder_cut_hz": 16026.0864,
+        "f_top_hz": 14277.6199
        }
       }
      }
@@ -980,6 +1160,99 @@
        "centroid_hz": 4867.0019
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:20+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "jepQ718iuXAPq0v8vri8"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/sting_spotted_01__jepQ718iuXAPq0v8vri8.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.162 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:39+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 0.617,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0941,
+      "raw_duration_s": 2.0,
+      "lead_removed_s": 0.2656,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0015,
+      "raw_ends_there": false,
+      "end_db_before_fade": -56.1579,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.162 s)"
+      },
+      "measure": {
+       "duration_s": 1.6388,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -27.3722,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 4867.155,
+       "loud100_centroid_hz": 4979.026,
+       "above_m20_run_s": 0.115,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0125
+       ],
+       "loudest_attack_s": 0.0125,
+       "env_max_s": 0.0475,
+       "env_max_minus_median_db": 39.7623
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.6388
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/sting_spotted_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/tension/sting_spotted_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4867.155
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -1049,7 +1322,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/tension/tension_swell_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1063,9 +1336,9 @@
    "id": "stalker_breath_rattle_01",
    "node_id": "bh4PcXc8B2y3UI4MjmvQ",
    "flow_id": "IpjsjHWplp2nA1wfQbR9",
-   "status": "left_out",
-   "verdict": "reroll",
-   "reason": "seam (80 and 100 ms): ch0 sample step 0.0320 > 0.02",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
    "attempts": [
     {
      "n": 1,
@@ -1318,9 +1591,172 @@
        "above_m20_run_s": 0.7125
       }
      }
+    },
+    {
+     "n": 4,
+     "recorded_at": "2026-12-08T10:06:24+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       3
+      ],
+      "generation_ids": [
+       "2HPV5CdxsyLEQgOG7vtK"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_breath_rattle_01__2HPV5CdxsyLEQgOG7vtK.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "rms_swing_min_db": 6.0,
+       "rms_swing_win_s": 0.25
+      },
+      "ruling": "E2 stalker_breath_rattle_01: attempt 3 2HPV5CdxsyLEQgOG7vtK, normal loop steps; E1.2, 250 ms RMS swing >= 6 dB"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:06:27+00:00",
+      "kind": "loop",
+      "treatment": "none",
+      "notes": [
+       "peak limit (-6 dBFS) kept RMS at -21.03 dBFS, below -20 dBFS (E5.3)"
+      ],
+      "raw_duration_s": 8.0,
+      "trimmed_s": 0.0001,
+      "seam_tries": [
+       {
+        "crossfade_ms": 80.0,
+        "ok": true,
+        "channels": [
+         {
+          "step": 0.0044,
+          "slope": 0.0225,
+          "step_p95_k": 0.0403,
+          "slope_p95_k": 0.0521,
+          "step_limit": 0.0403,
+          "slope_limit": 0.0521,
+          "rms_head_db": -15.9664,
+          "rms_tail_db": -16.6858,
+          "rms_diff_db": 0.7194,
+          "median_inner_step": 0.0145,
+          "step_percentile": 17.1527,
+          "ok": true
+         }
+        ],
+        "reason": ""
+       }
+      ],
+      "crossfade_ms": 80.0,
+      "loop_rms_dbfs": -21.0261,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "rms_swing_min_db": 6.0,
+        "rms_swing_win_s": 0.25
+       },
+       "ruling": "E2 stalker_breath_rattle_01: attempt 3 2HPV5CdxsyLEQgOG7vtK, normal loop steps; E1.2, 250 ms RMS swing >= 6 dB"
+      },
+      "measure": {
+       "duration_s": 7.9199,
+       "channels": 1,
+       "peak_dbfs": -6.1251,
+       "rms_dbfs": -21.0642,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 2270.078,
+       "loud100_centroid_hz": 1714.7523,
+       "above_m20_run_s": 0.7125,
+       "attacks": 25,
+       "attack_times_s": [
+        0.0,
+        0.2725,
+        0.49,
+        0.6725,
+        0.9,
+        1.05,
+        1.235,
+        1.5875,
+        1.7575,
+        3.695,
+        3.8875,
+        4.1375
+       ],
+       "loudest_attack_s": 3.8875,
+       "env_max_s": 3.9,
+       "env_max_minus_median_db": 11.5001
+      },
+      "format": {
+       "codec": "vorbis",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "fltp",
+       "duration_s": 7.9199
+      },
+      "seam_after_encode": {
+       "ok": true,
+       "channels": [
+        {
+         "step": 0.0071,
+         "slope": 0.018,
+         "step_p95_k": 0.0394,
+         "slope_p95_k": 0.0508,
+         "step_limit": 0.0394,
+         "slope_limit": 0.0508,
+         "rms_head_db": -15.86,
+         "rms_tail_db": -16.7249,
+         "rms_diff_db": 0.865,
+         "median_inner_step": 0.0142,
+         "step_percentile": 27.277,
+         "ok": true
+        }
+       ],
+       "reason": ""
+      },
+      "length_change_samples": 0,
+      "accept": {
+       "rms_swing_min_db": {
+        "value": 14.7623,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_breath_rattle_01__a4.ogg",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_breath_rattle_01.ogg"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2270.078
+      }
+     },
+     "promoted_at": "2026-12-08T10:07:25+00:00"
     }
    ],
-   "left_out_at": "2026-12-08T06:11:46+00:00"
+   "reopened": [
+    {
+     "at": "2026-12-08T10:06:21+00:00",
+     "ruling": "Appendix E E2 stalker_breath_rattle_01 (kind a)",
+     "attempts_before": 3,
+     "was": {
+      "status": "left_out",
+      "verdict": "reroll",
+      "reason": "seam (80 and 100 ms): ch0 sample step 0.0320 > 0.02",
+      "left_out_by_hand": null,
+      "left_out_at": "2026-12-08T06:11:46+00:00"
+     }
+    }
+   ]
   },
   {
    "id": "stalker_breath_close_01",
@@ -1517,7 +1953,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_breath_close_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1600,6 +2036,100 @@
        "centroid_hz": 856.9292
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:20+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "7kkaDv8gaOxcsxp5tWso"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_stir_01__7kkaDv8gaOxcsxp5tWso.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.91 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:40+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -6.7809,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.2273,
+      "raw_duration_s": 3.0,
+      "lead_removed_s": 1.2252,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.001,
+      "raw_ends_there": false,
+      "end_db_before_fade": -60.1998,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.91 s)"
+      },
+      "measure": {
+       "duration_s": 1.5465,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.8789,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0125
+       ],
+       "centroid_hz": 845.838,
+       "loud100_centroid_hz": 824.9039,
+       "above_m20_run_s": 0.06,
+       "attacks": 2,
+       "attack_times_s": [
+        0.015,
+        0.1375
+       ],
+       "loudest_attack_s": 0.015,
+       "env_max_s": 0.05,
+       "env_max_minus_median_db": 43.5853
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.5465
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.0125,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_stir_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_stir_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 845.838
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -1669,7 +2199,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_stir_02.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1748,13 +2278,13 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_stir_03.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
        "centroid_hz": 794.4962,
        "max_corr": {
-        "stalker_stir_01": 0.0674,
+        "stalker_stir_01": 0.0675,
         "stalker_stir_02": 0.0741
        }
       }
@@ -1828,7 +2358,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_click_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -1914,6 +2444,106 @@
        }
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:16+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "abhqLqYUzuCvIZv1JMTt"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_click_02__abhqLqYUzuCvIZv1JMTt.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -22.5 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:40+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -22.4783,
+      "trim_dbfs": -52.4783,
+      "end_trimmed_s": 0.0178,
+      "raw_duration_s": 0.8,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0021,
+      "raw_ends_there": false,
+      "end_db_before_fade": -39.9599,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -22.5 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.6211,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -22.1923,
+       "onsets": 1,
+       "onset_times_s": [
+        0.14
+       ],
+       "centroid_hz": 1630.597,
+       "loud100_centroid_hz": 1538.5494,
+       "above_m20_run_s": 0.1375,
+       "attacks": 1,
+       "attack_times_s": [
+        0.145
+       ],
+       "loudest_attack_s": 0.145,
+       "env_max_s": 0.23,
+       "env_max_minus_median_db": 33.4015
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.6211
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -39.9611,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_click_02__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_click_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 1630.597,
+       "max_corr": {
+        "stalker_click_01": 0.1055
+       }
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -1983,7 +2613,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_inhale_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2069,6 +2699,104 @@
        }
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:16+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "l5KAKgiOdNewRiqted0p"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_inhale_02__l5KAKgiOdNewRiqted0p.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -21.3 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:40+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -21.2879,
+      "trim_dbfs": -51.2879,
+      "end_trimmed_s": 0.0763,
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0005,
+      "raw_ends_there": false,
+      "end_db_before_fade": -38.0782,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -21.3 dBFS)"
+      },
+      "measure": {
+       "duration_s": 1.8982,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.7746,
+       "onsets": 1,
+       "onset_times_s": [
+        0.155
+       ],
+       "centroid_hz": 4101.0832,
+       "loud100_centroid_hz": 3771.1083,
+       "above_m20_run_s": 0.72,
+       "attacks": 0,
+       "attack_times_s": [],
+       "loudest_attack_s": null,
+       "env_max_s": 1.29,
+       "env_max_minus_median_db": 12.08
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.8982
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -38.0786,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_inhale_02__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_inhale_02.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4101.0832,
+       "max_corr": {
+        "stalker_inhale_01": 0.0624
+       }
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -2138,7 +2866,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_hiss_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2221,6 +2949,101 @@
        "centroid_hz": 4033.3314
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:16+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "jOJaNKOKTvTnwW0omV4y"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_hand_drag_01__jOJaNKOKTvTnwW0omV4y.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -23.0 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:41+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -23.0405,
+      "trim_dbfs": -53.0405,
+      "end_trimmed_s": 0.0487,
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0005,
+      "raw_ends_there": false,
+      "end_db_before_fade": -42.443,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -23.0 dBFS)"
+      },
+      "measure": {
+       "duration_s": 1.8982,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -19.1439,
+       "onsets": 1,
+       "onset_times_s": [
+        0.1275
+       ],
+       "centroid_hz": 4032.9115,
+       "loud100_centroid_hz": 3831.1231,
+       "above_m20_run_s": 0.7825,
+       "attacks": 0,
+       "attack_times_s": [],
+       "loudest_attack_s": null,
+       "env_max_s": 0.875,
+       "env_max_minus_median_db": 8.7814
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.8982
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -42.4429,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_hand_drag_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_hand_drag_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 4032.9115
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -2297,6 +3120,101 @@
        "centroid_hz": 3659.2539
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:21+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "IXEPZVNtY7xJFGBMIoyt"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_shriek_01__IXEPZVNtY7xJFGBMIoyt.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.065 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:41+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 0.9158,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.2105,
+      "raw_duration_s": 3.0,
+      "lead_removed_s": 0.2913,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0014,
+      "raw_ends_there": false,
+      "end_db_before_fade": -56.3069,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.065 s)"
+      },
+      "measure": {
+       "duration_s": 2.4968,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.3029,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 3660.2129,
+       "loud100_centroid_hz": 3821.9927,
+       "above_m20_run_s": 0.98,
+       "attacks": 3,
+       "attack_times_s": [
+        0.7175,
+        2.0925,
+        2.3225
+       ],
+       "loudest_attack_s": 0.7175,
+       "env_max_s": 0.89,
+       "env_max_minus_median_db": 7.1679
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 2.4968
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_shriek_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_shriek_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3660.2129
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -2366,7 +3284,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_shriek_02.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2452,6 +3370,99 @@
        "centroid_hz": 2246.828
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:21+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "K9zdxfMTxVCC1OjEDFYs"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_snarl_01__K9zdxfMTxVCC1OjEDFYs.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.137 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:41+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": 1.4737,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0995,
+      "raw_duration_s": 1.0,
+      "lead_removed_s": 0.1444,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0004,
+      "raw_ends_there": false,
+      "end_db_before_fade": -54.609,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.137 s)"
+      },
+      "measure": {
+       "duration_s": 0.7558,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.9,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 2246.2589,
+       "loud100_centroid_hz": 2249.6822,
+       "above_m20_run_s": 0.09,
+       "attacks": 1,
+       "attack_times_s": [
+        0.02
+       ],
+       "loudest_attack_s": 0.02,
+       "env_max_s": 0.0575,
+       "env_max_minus_median_db": 29.9915
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.7558
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_snarl_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_snarl_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2246.2589
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -2528,6 +3539,100 @@
        "centroid_hz": 3108.0215
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:21+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "hfFocdlRLKNWqO1GoHdE"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/stalker_attack_01__hfFocdlRLKNWqO1GoHdE.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.06 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:42+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -12.3511,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.0663,
+      "raw_duration_s": 0.8,
+      "lead_removed_s": 0.1385,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0016,
+      "raw_ends_there": false,
+      "end_db_before_fade": -39.363,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.06 s)"
+      },
+      "measure": {
+       "duration_s": 0.5937,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -17.6188,
+       "onsets": 1,
+       "onset_times_s": [
+        0.01
+       ],
+       "centroid_hz": 3103.8054,
+       "loud100_centroid_hz": 3226.4098,
+       "above_m20_run_s": 0.275,
+       "attacks": 2,
+       "attack_times_s": [
+        0.0275,
+        0.26
+       ],
+       "loudest_attack_s": 0.26,
+       "env_max_s": 0.26,
+       "env_max_minus_median_db": 15.0385
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.5937
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/stalker_attack_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_attack_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3103.8054
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -2597,7 +3702,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_stagger_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2674,7 +3779,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_retreat_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2750,7 +3855,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/stalker/stalker_joint_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -2764,9 +3869,9 @@
    "id": "amb_rain_01",
    "node_id": "7IePIgPjbZlAAYpCQKhk",
    "flow_id": "IpjsjHWplp2nA1wfQbR9",
-   "status": "left_out",
-   "verdict": "reroll",
-   "reason": "seam (80 and 100 ms): ch0 sample step 0.0606 > 0.02; ch0 slope step 0.1903 > 0.02; ch1 sample step 0.0472 > 0.02; ch1 slope step 0.1754 > 0.02",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
    "attempts": [
     {
      "n": 1,
@@ -3079,9 +4184,175 @@
        "above_m20_run_s": 0.285
       }
      }
+    },
+    {
+     "n": 4,
+     "recorded_at": "2026-12-08T10:06:24+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "pnVR7wcQ72G4CjPj29Hl"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/amb_rain_01__pnVR7wcQ72G4CjPj29Hl.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E2 amb_rain_01: attempt 1 pnVR7wcQ72G4CjPj29Hl, normal loop steps; E1.2, loop level E5.3"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:06:27+00:00",
+      "kind": "loop",
+      "treatment": "none",
+      "notes": [],
+      "raw_duration_s": 10.0,
+      "trimmed_s": 0.0,
+      "seam_tries": [
+       {
+        "crossfade_ms": 80.0,
+        "ok": true,
+        "channels": [
+         {
+          "step": 0.0218,
+          "slope": 0.0147,
+          "step_p95_k": 0.1544,
+          "slope_p95_k": 0.2112,
+          "step_limit": 0.1544,
+          "slope_limit": 0.2112,
+          "rms_head_db": -14.2969,
+          "rms_tail_db": -14.3231,
+          "rms_diff_db": 0.0263,
+          "median_inner_step": 0.0592,
+          "step_percentile": 19.7581,
+          "ok": true
+         },
+         {
+          "step": 0.024,
+          "slope": 0.0102,
+          "step_p95_k": 0.1492,
+          "slope_p95_k": 0.2103,
+          "step_limit": 0.1492,
+          "slope_limit": 0.2103,
+          "rms_head_db": -14.4781,
+          "rms_tail_db": -14.4937,
+          "rms_diff_db": 0.0157,
+          "median_inner_step": 0.0584,
+          "step_percentile": 21.8545,
+          "ok": true
+         }
+        ],
+        "reason": ""
+       }
+      ],
+      "crossfade_ms": 80.0,
+      "loop_rms_dbfs": -20.0,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E2 amb_rain_01: attempt 1 pnVR7wcQ72G4CjPj29Hl, normal loop steps; E1.2, loop level E5.3"
+      },
+      "measure": {
+       "duration_s": 9.92,
+       "channels": 2,
+       "peak_dbfs": -6.2001,
+       "rms_dbfs": -20.2118,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 3859.997,
+       "loud100_centroid_hz": 3741.6548,
+       "above_m20_run_s": 9.9425,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0
+       ],
+       "loudest_attack_s": 0.0,
+       "env_max_s": 4.4425,
+       "env_max_minus_median_db": 3.2674
+      },
+      "format": {
+       "codec": "vorbis",
+       "sample_rate": 44100,
+       "channels": 2,
+       "sample_fmt": "fltp",
+       "duration_s": 9.92
+      },
+      "seam_after_encode": {
+       "ok": true,
+       "channels": [
+        {
+         "step": 0.0333,
+         "slope": 0.0214,
+         "step_p95_k": 0.1512,
+         "slope_p95_k": 0.2096,
+         "step_limit": 0.1512,
+         "slope_limit": 0.2096,
+         "rms_head_db": -14.5397,
+         "rms_tail_db": -14.4159,
+         "rms_diff_db": 0.1239,
+         "median_inner_step": 0.0582,
+         "step_percentile": 30.1924,
+         "ok": true
+        },
+        {
+         "step": 0.0064,
+         "slope": 0.0146,
+         "step_p95_k": 0.1457,
+         "slope_p95_k": 0.2101,
+         "step_limit": 0.1457,
+         "slope_limit": 0.2101,
+         "rms_head_db": -14.8547,
+         "rms_tail_db": -14.7153,
+         "rms_diff_db": 0.1394,
+         "median_inner_step": 0.0569,
+         "step_percentile": 5.9615,
+         "ok": true
+        }
+       ],
+       "reason": ""
+      },
+      "length_change_samples": 0,
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/amb_rain_01__a4.ogg",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/amb_rain_01.ogg"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 3859.997
+      }
+     },
+     "promoted_at": "2026-12-08T10:07:25+00:00"
     }
    ],
-   "left_out_at": "2026-12-08T06:11:46+00:00"
+   "reopened": [
+    {
+     "at": "2026-12-08T10:06:22+00:00",
+     "ruling": "Appendix E E2 amb_rain_01 (kind a)",
+     "attempts_before": 3,
+     "was": {
+      "status": "left_out",
+      "verdict": "reroll",
+      "reason": "seam (80 and 100 ms): ch0 sample step 0.0606 > 0.02; ch0 slope step 0.1903 > 0.02; ch1 sample step 0.0472 > 0.02; ch1 slope step 0.1754 > 0.02",
+      "left_out_by_hand": null,
+      "left_out_at": "2026-12-08T06:11:46+00:00"
+     }
+    }
+   ]
   },
   {
    "id": "amb_roomtone_house_01",
@@ -3231,7 +4502,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/amb_roomtone_house_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3364,7 +4635,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/amb_roomtone_cellar_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3475,7 +4746,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/amb_fridge_hum_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3586,7 +4857,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/amb_furnace_hiss_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3699,7 +4970,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/amb_wind_chimney_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3829,7 +5100,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/amb_rain_window_01.ogg"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3905,7 +5176,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/fridge_shudder_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -3990,6 +5261,107 @@
        "centroid_hz": 5170.3805
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:16+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "GASuyv8OznmWuOfONW6k"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/tap_drip_01__GASuyv8OznmWuOfONW6k.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -25.9 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:42+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -25.8555,
+      "trim_dbfs": -55.8555,
+      "end_trimmed_s": 0.0001,
+      "raw_duration_s": 0.48,
+      "lead_removed_s": 0.1339,
+      "cue": true,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0018,
+      "raw_ends_there": true,
+      "end_db_before_fade": -43.0012,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -25.9 dBFS)"
+      },
+      "measure": {
+       "duration_s": 0.3442,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -30.0705,
+       "onsets": 1,
+       "onset_times_s": [
+        0.015
+       ],
+       "centroid_hz": 5142.9265,
+       "loud100_centroid_hz": 5120.198,
+       "above_m20_run_s": 0.015,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0175
+       ],
+       "loudest_attack_s": 0.0175,
+       "env_max_s": 0.02,
+       "env_max_minus_median_db": 32.34
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.3442
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.015,
+        "ok": true
+       },
+       "tail_m30": {
+        "value": -42.9996,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/tap_drip_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/tap_drip_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 5142.9265
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -4059,13 +5431,126 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/metal_tick_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T10:06:03+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
        "centroid_hz": 2757.5125
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:06:24+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "lVMF6S26LBBJhNQJsayR"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/metal_tick_01__lVMF6S26LBBJhNQJsayR.mp3",
+     "plan": {
+      "treatment": "T5",
+      "params": {},
+      "accept": {
+       "onsets": 1,
+       "duration_s": [
+        0.085,
+        0.095
+       ],
+       "env_after_max": {
+        "after_s": 0.05,
+        "max_db": -12.0
+       }
+      },
+      "ruling": "E4.6 metal_tick_01: T5 on its raw attempt"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:06:28+00:00",
+      "kind": "oneshot",
+      "treatment": "T5",
+      "notes": [],
+      "raw_peak_dbfs": -34.3425,
+      "raw_peak_at_s": 0.029,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "T5",
+       "params": {},
+       "accept": {
+        "onsets": 1,
+        "duration_s": [
+         0.085,
+         0.095
+        ],
+        "env_after_max": {
+         "after_s": 0.05,
+         "max_db": -12.0
+        }
+       },
+       "ruling": "E4.6 metal_tick_01: T5 on its raw attempt"
+      },
+      "measure": {
+       "duration_s": 0.09,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -20.3946,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 2072.0556,
+       "loud100_centroid_hz": 2072.0556,
+       "above_m20_run_s": 0.015,
+       "attacks": 1,
+       "attack_times_s": [
+        0.0
+       ],
+       "loudest_attack_s": 0.0,
+       "env_max_s": 0.0025,
+       "env_max_minus_median_db": 22.3256
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.09
+      },
+      "accept": {
+       "onsets": {
+        "value": 1,
+        "ok": true
+       },
+       "duration_s": {
+        "value": 0.09,
+        "ok": true
+       },
+       "env_after_max": {
+        "value": -28.0791,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/metal_tick_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/metal_tick_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2072.0556
+      }
+     },
+     "promoted_at": "2026-12-08T10:07:25+00:00"
     }
    ]
   },
@@ -4073,9 +5558,9 @@
    "id": "pipes_knock_01",
    "node_id": "UPCtcTAomZrVlFamuomb",
    "flow_id": "IpjsjHWplp2nA1wfQbR9",
-   "status": "left_out",
-   "verdict": "reroll",
-   "reason": "1 onsets, expected 2-4",
+   "status": "ok",
+   "verdict": "ok",
+   "reason": "",
    "attempts": [
     {
      "n": 1,
@@ -4223,9 +5708,161 @@
        "above_m20_run_s": 0.14
       }
      }
+    },
+    {
+     "n": 4,
+     "recorded_at": "2026-12-08T10:06:23+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       2,
+       1
+      ],
+      "generation_ids": [
+       "W4422cUVtbUnfjLXVyIN",
+       "lR6aJhMGKtkLBLyKzZIw"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/pipes_knock_01__W4422cUVtbUnfjLXVyIN.mp3",
+     "plan": {
+      "treatment": "T3",
+      "params": {},
+      "accept": {
+       "attacks": [
+        3,
+        3
+       ],
+       "attack_times": {
+        "times": [
+         0.0,
+         0.36,
+         0.68
+        ],
+        "tol": 0.01
+       },
+       "duration_s": [
+        1.3,
+        1.8
+       ]
+      },
+      "ruling": "E2 pipes_knock_01: T3 from A = attempt 2 W4422cUVtbUnfjLXVyIN, B = attempt 1 lR6aJhMGKtkLBLyKzZIw"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:06:28+00:00",
+      "kind": "oneshot",
+      "treatment": "T3",
+      "notes": [],
+      "raw_peak_dbfs": -8.6347,
+      "raw_peak_b_dbfs": -11.5974,
+      "tail_removed_s": 0.071,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "T3",
+       "params": {},
+       "accept": {
+        "attacks": [
+         3,
+         3
+        ],
+        "attack_times": {
+         "times": [
+          0.0,
+          0.36,
+          0.68
+         ],
+         "tol": 0.01
+        },
+        "duration_s": [
+         1.3,
+         1.8
+        ]
+       },
+       "ruling": "E2 pipes_knock_01: T3 from A = attempt 2 W4422cUVtbUnfjLXVyIN, B = attempt 1 lR6aJhMGKtkLBLyKzZIw"
+      },
+      "measure": {
+       "duration_s": 1.5465,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.4713,
+       "onsets": 1,
+       "onset_times_s": [
+        0.0
+       ],
+       "centroid_hz": 2241.5629,
+       "loud100_centroid_hz": 2319.8206,
+       "above_m20_run_s": 0.09,
+       "attacks": 3,
+       "attack_times_s": [
+        0.0,
+        0.3575,
+        0.68
+       ],
+       "loudest_attack_s": 0.0,
+       "env_max_s": 0.0025,
+       "env_max_minus_median_db": 26.8273
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.5465
+      },
+      "accept": {
+       "attacks": {
+        "value": 3,
+        "ok": true
+       },
+       "attack_times": {
+        "value": [
+         0.0,
+         0.3575,
+         0.68
+        ],
+        "ok": true
+       },
+       "duration_s": {
+        "value": 1.5465,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/pipes_knock_01__a4.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/pipes_knock_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 2241.5629,
+       "attacks": 3,
+       "onsets": 3,
+       "loud100_centroid_hz": 2319.8206
+      }
+     },
+     "promoted_at": "2026-12-08T10:07:25+00:00"
     }
    ],
-   "left_out_at": "2026-12-08T06:11:47+00:00"
+   "reopened": [
+    {
+     "at": "2026-12-08T10:06:21+00:00",
+     "ruling": "Appendix E E2 pipes_knock_01 (kind a+b)",
+     "attempts_before": 3,
+     "was": {
+      "status": "left_out",
+      "verdict": "reroll",
+      "reason": "1 onsets, expected 2-4",
+      "left_out_by_hand": null,
+      "left_out_at": "2026-12-08T06:11:47+00:00"
+     }
+    }
+   ]
   },
   {
    "id": "shutter_knock_01",
@@ -4303,6 +5940,105 @@
        "loud100_centroid_hz": 1073.1406
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:21+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "lvH1D2p5Y51alEekf7oy"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/shutter_knock_01__lvH1D2p5Y51alEekf7oy.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {},
+      "ruling": "E4.2 re-process under E1.6 (first onset 0.017 s)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:42+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -7.7629,
+      "trim_dbfs": -50.0,
+      "end_trimmed_s": 0.489,
+      "raw_duration_s": 1.48,
+      "lead_removed_s": 0.3354,
+      "cue": true,
+      "raw_onsets": 2,
+      "raw_attacks": 2,
+      "tail_removed_s": 0.0021,
+      "raw_ends_there": false,
+      "end_db_before_fade": -48.9014,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {},
+       "ruling": "E4.2 re-process under E1.6 (first onset 0.017 s)"
+      },
+      "measure": {
+       "duration_s": 0.6535,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -22.5489,
+       "onsets": 2,
+       "onset_times_s": [
+        0.01,
+        0.335
+       ],
+       "centroid_hz": 1032.048,
+       "loud100_centroid_hz": 1073.1081,
+       "above_m20_run_s": 0.055,
+       "attacks": 2,
+       "attack_times_s": [
+        0.0125,
+        0.34
+       ],
+       "loudest_attack_s": 0.34,
+       "env_max_s": 0.345,
+       "env_max_minus_median_db": 29.5383
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 0.6535
+      },
+      "accept": {
+       "first_onset_max_s": {
+        "value": 0.01,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/shutter_knock_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/shutter_knock_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 1032.048,
+       "attacks": 2,
+       "onsets": 2,
+       "loud100_centroid_hz": 1073.1081
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -4372,7 +6108,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/cellar_drip_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -4448,7 +6184,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/wind_boards_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -4533,6 +6269,107 @@
        "loud100_centroid_hz": 1831.6858
       }
      }
+    },
+    {
+     "n": 2,
+     "recorded_at": "2026-12-08T10:04:16+00:00",
+     "pass": "fixes",
+     "session_id": null,
+     "generation_id": null,
+     "credits": 0.0,
+     "derived_from": {
+      "attempts": [
+       1
+      ],
+      "generation_ids": [
+       "aR130ZuUtzby2KsFuzvA"
+      ]
+     },
+     "raw": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/house_settle_01__aR130ZuUtzby2KsFuzvA.mp3",
+     "plan": {
+      "treatment": "none",
+      "params": {},
+      "accept": {
+       "tail_m30": true
+      },
+      "ruling": "E4.1 re-process under E1.5 (raw peak -27.8 dBFS)"
+     },
+     "verdict": "ok",
+     "reason": "",
+     "process": {
+      "processed_at": "2026-12-08T10:04:42+00:00",
+      "kind": "oneshot",
+      "treatment": "none",
+      "notes": [],
+      "raw_peak_dbfs": -27.8406,
+      "trim_dbfs": -57.8406,
+      "end_trimmed_s": 0.0223,
+      "raw_duration_s": 2.0,
+      "lead_ms": 1.9955,
+      "cue": false,
+      "raw_onsets": 1,
+      "tail_removed_s": 0.0024,
+      "raw_ends_there": false,
+      "end_db_before_fade": -32.3496,
+      "verdict": "ok",
+      "reason": "",
+      "plan": {
+       "treatment": "none",
+       "params": {},
+       "accept": {
+        "tail_m30": true
+       },
+       "ruling": "E4.1 re-process under E1.5 (raw peak -27.8 dBFS)"
+      },
+      "measure": {
+       "duration_s": 1.8807,
+       "channels": 1,
+       "peak_dbfs": -3.0,
+       "rms_dbfs": -23.0554,
+       "onsets": 1,
+       "onset_times_s": [
+        0.19
+       ],
+       "centroid_hz": 1771.2115,
+       "loud100_centroid_hz": 1831.6641,
+       "above_m20_run_s": 0.3,
+       "attacks": 3,
+       "attack_times_s": [
+        0.67,
+        1.0025,
+        1.3025
+       ],
+       "loudest_attack_s": 1.3025,
+       "env_max_s": 1.305,
+       "env_max_minus_median_db": 21.8514
+      },
+      "format": {
+       "codec": "pcm_s16le",
+       "sample_rate": 44100,
+       "channels": 1,
+       "sample_fmt": "s16",
+       "duration_s": 1.8807
+      },
+      "accept": {
+       "tail_m30": {
+        "value": -32.3496,
+        "ok": true
+       }
+      },
+      "output_staged": "/tmp/claude-0/s/197205128542/scratchpad/sfx_raw/staging/house_settle_01__a2.wav",
+      "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/house_settle_01.wav"
+     },
+     "check": {
+      "checked_at": "2026-12-08T15:26:49+00:00",
+      "verdict": "ok",
+      "reasons": [],
+      "info": {
+       "centroid_hz": 1771.2115,
+       "onsets": 1,
+       "loud100_centroid_hz": 1831.6641
+      }
+     },
+     "promoted_at": "2026-12-08T10:05:39+00:00"
     }
    ]
   },
@@ -4602,7 +6439,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/house_settle_02.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -4610,7 +6447,7 @@
        "onsets": 1,
        "loud100_centroid_hz": 3863.6709,
        "max_corr": {
-        "house_settle_01": 0.0715
+        "house_settle_01": 0.0714
        }
       }
      }
@@ -4683,7 +6520,7 @@
       "output": "/home/user/Xogot-projects/projects/not-a-sound/assets/audio/sfx/ambience/thunder_roll_01.wav"
      },
      "check": {
-      "checked_at": "2026-12-08T06:11:55+00:00",
+      "checked_at": "2026-12-08T15:26:49+00:00",
       "verdict": "ok",
       "reasons": [],
       "info": {
@@ -4694,6 +6531,6 @@
    ]
   }
  ],
- "updated_at": "2026-12-08T06:11:55+00:00",
+ "updated_at": "2026-12-08T15:26:49+00:00",
  "flow_id": "IpjsjHWplp2nA1wfQbR9"
 }

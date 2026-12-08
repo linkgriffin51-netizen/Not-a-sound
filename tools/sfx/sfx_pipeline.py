@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound-effect delivery pipeline for "Not a Sound" (docs/specs/sound.md, Appendix C).
+"""Sound-effect delivery pipeline for "Not a Sound" (docs/specs/sound.md, Appendix C as amended by Appendix E).
 
 Python 3 + NumPy + the ffmpeg/ffprobe binaries. No SciPy, no soundfile. Generates nothing and
 spends no credits: generation happens through the ElevenLabs tools, and the results are recorded
@@ -13,6 +13,9 @@ Commands
   process   <ledger> [ids...] [--force]         decode, treat, check, write the game file
   check     <ledger>                            group-level checks (compare clips with each other)
   leave-out <ledger> <id> --reason TEXT         leave a clip out by hand
+  reopen    <ledger> <id> --ruling TEXT         Appendix E: reopen a left-out clip (attempts kept)
+  derive    <ledger> <id> --from N [M] ...      Appendix E: attempt from earlier attempts + treatment
+  promote   <ledger> [ids...]                   Appendix E: staged outputs that passed replace game files
   status    [--ledger L ...]                    every manifest clip: file, duration, peak, format
   selftest                                      unit tests on synthetic signals (no files, no network)
 """
@@ -57,9 +60,11 @@ TAIL_DB = -60.0  # tail cut where the envelope stays below -60 dB
 TAIL_FADE_S = 0.020
 HIGHPASS_HZ = 30
 ONESHOT_PEAK_DBFS = -3.0
-LOOP_XFADE_S = (0.080, 0.100)  # first try, then retry once
-SEAM_MAX_STEP = 0.02
+LOOP_XFADE_S = (0.080, 0.100, 0.120, 0.160)  # E1.2: tried in this order, the first that passes wins
+SEAM_MAX_STEP = 0.02  # E1.2: floor of the limit; the limit is max(0.02, 95th percentile over K)
 SEAM_MAX_SLOPE = 0.02
+SEAM_K = 2205  # E1.2: K = the last 2205 and the first 2205 samples
+SEAM_PCT = 95.0
 SEAM_RMS_WIN_S = 0.050
 SEAM_RMS_MAX_DB = 3.0
 LOOP_RMS_DBFS = -20.0
@@ -97,9 +102,43 @@ FLASH_DB = -20.0
 
 STATUSES = ("pending", "generated", "ok", "left_out")
 
+# --- Appendix E (rulings after the first generation pass) -------------------------------------
+PASS_NAME = "fixes"  # attempts made under Appendix E carry "pass": "fixes"
+TRIM_BELOW_PEAK_DB = 30.0  # E1.5: one-shot trim threshold = min(-50 dBFS, raw peak - 30 dB)
+END_FADE_S = 0.020  # E1.5: every one-shot ends in a 20 ms raised-cosine fade-out
+CUE_PRE_S = 0.010  # E1.6: cue clips start 10 ms before the first onset ...
+CUE_FADE_IN_S = 0.005  # ... with a 5 ms raised-cosine fade-in
+CUE_MAX_FIRST_ONSET_S = 0.015  # E1.6 acceptance
+CUE_GROUPS = {  # E1.6 (plus every single-hit group)
+    "bank_smash", "wood_splinter", "board_break_free", "board_drop", "cellar_door_burst",
+    "padlock_skitter", "padlock_rattle", "door_locked_rattle", "window_rattle", "shutter_knock",
+    "pipes_knock", "cabinet_snap", "drawer_yank", "drawer_shut", "closet_door", "locker_door",
+    "sting_spotted", "stalker_stir", "stalker_snarl", "stalker_attack", "stalker_shriek", "heartbeat",
+    "flashlight_cap", "battery_slide", "flashlight_stutter", "casing_hard", "bulb_burst",
+    "pickup_pistol", "pickup_key", "pickup_ammo", "pickup_battery",
+}
+ATTACK_MIN_DB = -18.0  # E1.4 (i)
+ATTACK_RISE_DB = 10.0  # E1.4 (ii) a rise of 10 dB ...
+ATTACK_RISE_FRAMES = 16  # ... within 40 ms (16 frames)
+ATTACK_HOLD_FRAMES = 48  # E1.4 (iii) no attack in the 120 ms before
+STEP_THUMP_BAND = (30.0, 1100.0)  # E1.1 (i)
+FLOOR_FC_HZ = 420.0  # E1.1 (ii) H(f) = 1 / (1 + (f/420)^4)
+FLOOR_MIN_DB = -6.0
+DEBRIS_FP_OVER_DB = 10.0
+T6_SPLIT_HZ = 300.0
+T6_GAINS_DB = (-3.0, -6.0, -9.0, -12.0)
+T7_GAINS_DB = (3.0, 6.0, 9.0, 12.0)
+T7_MAX_RATIO = 1.30
+TREATMENTS = ("none", "T1", "T2", "T3", "T4", "T5", "T6", "T7")  # T8 is an acceptance option
+
 
 def is_single_hit(group: str) -> bool:
     return group.startswith(SINGLE_HIT_PREFIXES) or group in SINGLE_HIT_GROUPS
+
+
+def is_cue(group: str) -> bool:
+    """E1.6 cue groups: every single-hit group and the listed ones."""
+    return is_single_hit(group) or group in CUE_GROUPS
 
 
 def now() -> str:
@@ -163,6 +202,33 @@ def highpass(x: np.ndarray, hz: int = HIGHPASS_HZ) -> np.ndarray:
     if x.ndim > 1:
         y = y.reshape(-1, x.shape[1])
     return y[: len(x)]
+
+
+def _filter(x: np.ndarray, af: str) -> np.ndarray:
+    out = _pipe(x, ["-af", af, "-f", "f32le", "-"], capture=True)
+    y = np.frombuffer(out, dtype=np.float32).copy()
+    if x.ndim > 1:
+        y = y.reshape(-1, x.shape[1])
+    return y
+
+
+FIREQ_DELAY_S = 0.01
+
+
+def firequalizer(x: np.ndarray, entries: list[tuple[float, float]]) -> np.ndarray:
+    """T1 / T7: ffmpeg firequalizer with gain_entry 'entry(f,dB);...' (gain linear in dB over linear
+    frequency between entries), zero phase so nothing moves in time; same length as the input."""
+    ge = ";".join(f"entry({f:g},{g:g})" for f, g in entries)
+    d = int(round(FIREQ_DELAY_S * SR))  # firequalizer's linear-phase FIR delays by `delay`: removed here
+    y = _filter(x, f"firequalizer=gain_entry='{ge}':zero_phase=on:delay={FIREQ_DELAY_S}")[d:]
+    if len(y) < len(x):
+        y = np.concatenate([y, np.zeros((len(x) - len(y),) + y.shape[1:], np.float32)])
+    return y[: len(x)]
+
+
+def change_speed(x: np.ndarray, speed: float) -> np.ndarray:
+    """Play at `speed` (0.96 = 4 % lower and longer): asetrate + aresample back to 44.1 kHz."""
+    return _filter(x, f"asetrate={int(round(SR * speed))},aresample={SR}")
 
 
 def encode_wav(x: np.ndarray, path: Path) -> None:
@@ -262,14 +328,129 @@ def fade_out(x: np.ndarray, seconds: float) -> np.ndarray:
     return y
 
 
+def rc_fade_out(x: np.ndarray, seconds: float) -> np.ndarray:
+    """Raised-cosine fade-out over the last `seconds`; the last sample is 0."""
+    n = min(len(x), int(round(seconds * SR)))
+    if n <= 0:
+        return x
+    y = x.astype(np.float64).copy()
+    g = 0.5 * (1.0 + np.cos(np.pi * np.arange(1, n + 1) / n))
+    y[-n:] *= g if y.ndim == 1 else g[:, None]
+    return y.astype(np.float32)
+
+
+def rc_fade_in(x: np.ndarray, seconds: float = 0.0, samples: int | None = None) -> np.ndarray:
+    """Raised-cosine fade-in over the first `seconds` (or `samples`); the first sample is 0."""
+    n = min(len(x), int(round(seconds * SR)) if samples is None else int(samples))
+    if n <= 0:
+        return x
+    y = x.astype(np.float64).copy()
+    g = 0.5 * (1.0 - np.cos(np.pi * np.arange(n) / n))
+    y[:n] *= g if y.ndim == 1 else g[:, None]
+    return y.astype(np.float32)
+
+
 def tail_cut(x: np.ndarray) -> tuple[np.ndarray, float]:
-    """Cut where the envelope stays below -60 dB (re peak) to the end; 20 ms fade-out."""
+    """Cut where the envelope stays below -60 dB (re peak) to the end; then the 20 ms raised-cosine
+    fade-out that E1.5 gives every one-shot, whether or not anything was cut."""
     env = envelope_db(x)
     win, hop = int(round(ENV_WIN_S * SR)), int(round(ENV_HOP_S * SR))
     above = np.nonzero(env >= TAIL_DB)[0]
     end = len(x) if above.size == 0 else min(len(x), int(above[-1]) * hop + win)
     removed = (len(x) - end) / SR
-    return fade_out(x[:end], TAIL_FADE_S), removed
+    return rc_fade_out(x[:end], END_FADE_S), removed
+
+
+def attack_frames(env: np.ndarray) -> list[int]:
+    """E1.4: an attack starts at frame k when e[k] >= -18 dB, e[k] - min(e[k-16..k-1]) >= 10 dB
+    (frames before the file count as -120 dB) and no attack started in the 48 frames before."""
+    e = np.concatenate([np.full(ATTACK_RISE_FRAMES, -120.0), np.asarray(env, dtype=np.float64)])
+    out: list[int] = []
+    for k in range(len(env)):
+        v = e[k + ATTACK_RISE_FRAMES]
+        if v < ATTACK_MIN_DB:
+            continue
+        if v - e[k:k + ATTACK_RISE_FRAMES].min() < ATTACK_RISE_DB:
+            continue
+        if out and k - out[-1] <= ATTACK_HOLD_FRAMES:
+            continue
+        out.append(k)
+    return out
+
+
+def attacks_info(x: np.ndarray) -> dict:
+    """Attack times (E1.4) and the start of the loudest attack (highest envelope until the next one)."""
+    env = envelope_db(x)
+    at = attack_frames(env)
+    times = [k * ENV_HOP_S for k in at]
+    loud = None
+    if at:
+        peaks = [float(env[k:(at[i + 1] if i + 1 < len(at) else len(env))].max()) for i, k in enumerate(at)]
+        loud = times[int(np.argmax(peaks))]
+    return {"attacks": len(at), "attack_times_s": times[:12], "loudest_attack_s": loud}
+
+
+def _spectrum(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    m = mono(x).astype(np.float64)
+    return np.fft.rfftfreq(m.size, 1.0 / SR), np.abs(np.fft.rfft(m)) ** 2
+
+
+def band_energy(x: np.ndarray, lo: float, hi: float) -> float:
+    """E(a-b) of Appendix E: sum of |X(f)|^2 over the bins with a <= f <= b (whole-file FFT)."""
+    f, p = _spectrum(x)
+    return float(p[(f >= lo) & (f <= hi)].sum())
+
+
+def band_ratio_db(x: np.ndarray, num: tuple[float, float], den: tuple[float, float]) -> float:
+    return float(10.0 * np.log10(max(band_energy(x, *num), 1e-30) / max(band_energy(x, *den), 1e-30)))
+
+
+def air_ratio_db(x: np.ndarray) -> float:
+    """breath_fear_02 acceptance: 10*log10(E(8000-16000) / E(500-8000))."""
+    return band_ratio_db(x, (8000.0, 16000.0), (500.0, 8000.0))
+
+
+def body_share_db(x: np.ndarray) -> float:
+    """breath_hold_in_01 acceptance: 10*log10(E(100-2000) / E(100-16000))."""
+    return band_ratio_db(x, (100.0, 2000.0), (100.0, 16000.0))
+
+
+def thump_centroid_hz(x: np.ndarray) -> float:
+    """E1.1 (i): C_T = sum(f |X|^2) / sum(|X|^2) over 30-1100 Hz."""
+    f, p = _spectrum(x)
+    sel = (f >= STEP_THUMP_BAND[0]) & (f <= STEP_THUMP_BAND[1])
+    s = p[sel].sum()
+    return float((f[sel] * p[sel]).sum() / s) if s > 0 else 0.0
+
+
+def fft_filter(x: np.ndarray, kind: str, fc: float) -> np.ndarray:
+    """Zero-phase FFT-domain filter: 'lp' H = 1/(1+(f/fc)^4), 'hp' H = (f/fc)^4/(1+(f/fc)^4).
+    Zero-padded so the filter does not wrap around."""
+    m = mono(x).astype(np.float64)
+    n = 1 << int(np.ceil(np.log2(m.size + 8192)))
+    f = np.fft.rfftfreq(n, 1.0 / SR)
+    r = (f / fc) ** 4
+    h = 1.0 / (1.0 + r) if kind == "lp" else r / (1.0 + r)
+    return np.fft.irfft(np.fft.rfft(m, n) * h, n)[: m.size]
+
+
+def floor_survival_db(x: np.ndarray) -> float:
+    """E1.1 (ii): FP = 20 log10(max|y| / max|x|), y = x through 1/(1+(f/420)^4), zero phase."""
+    return db(peak_abs(fft_filter(x, "lp", FLOOR_FC_HZ)) / max(peak_abs(mono(x)), 1e-12))
+
+
+def fine_onset(x: np.ndarray) -> int:
+    """Sample-accurate first onset for T6 alignment: first sample where the 5 ms RMS (hop 1 sample)
+    rises above -30 dB re peak."""
+    m = mono(x).astype(np.float64)
+    win = int(round(ENV_WIN_S * SR))
+    pk = peak_abs(m)
+    if pk == 0 or m.size < win:
+        return 0
+    c = np.concatenate(([0.0], np.cumsum(m * m)))
+    rms = np.sqrt(np.maximum((c[win:] - c[:-win]) / win, 0.0))
+    idx = np.nonzero(rms > pk * undb(ONSET_UP_DB))[0]
+    return int(idx[0]) if idx.size else 0
 
 
 def longest_run_s(env: np.ndarray, thr_db: float) -> float:
@@ -318,15 +499,23 @@ def equal_power_crossfade(x: np.ndarray, seconds: float) -> np.ndarray:
     return y.astype(np.float32)
 
 
+def _d2(b: np.ndarray) -> np.ndarray:
+    """E1.2: d2[n] = |(s[n+2] - s[n+1]) - (s[n] - s[n-1])| inside one block."""
+    return np.abs((b[3:] - b[2:-1]) - (b[1:-2] - b[:-3]))
+
+
 def seam_check(x: np.ndarray) -> dict:
-    """Appendix C loop step 3, per channel, on samples scaled to +/-1."""
+    """Loop step 3 as amended by E1.2, per channel, on samples divided by the channel's sample peak.
+    K = the last 2205 and the first 2205 samples (differences inside each block only).
+    sample step |s[0]-s[N-1]| <= max(0.02, p95 of d1 over K); slope step <= max(0.02, p95 of d2 over K);
+    head and tail 50 ms RMS within 3 dB."""
     xs = x[:, None] if x.ndim == 1 else x
     n = int(round(SEAM_RMS_WIN_S * SR))
     chans, ok = [], True
     for c in range(xs.shape[1]):
         s = xs[:, c].astype(np.float64)
         pk = peak_abs(s)
-        if pk == 0.0 or len(s) < max(2 * n, 3):
+        if pk == 0.0 or len(s) < max(2 * n, 2 * SEAM_K, 3):
             chans.append({"error": "silent or too short"})
             ok = False
             continue
@@ -335,12 +524,18 @@ def seam_check(x: np.ndarray) -> dict:
         slope = abs((s[1] - s[0]) - (s[-1] - s[-2]))
         r_head = db(np.sqrt(np.mean(s[:n] ** 2)))
         r_tail = db(np.sqrt(np.mean(s[-n:] ** 2)))
+        head, tail = s[:SEAM_K], s[-SEAM_K:]
+        d1 = np.concatenate([np.abs(np.diff(head)), np.abs(np.diff(tail))])
+        d2 = np.concatenate([_d2(head), _d2(tail)])
+        p1, p2 = float(np.percentile(d1, SEAM_PCT)), float(np.percentile(d2, SEAM_PCT))
+        lim1, lim2 = max(SEAM_MAX_STEP, p1), max(SEAM_MAX_SLOPE, p2)
         # For information: how unusual the seam step is among all sample steps of the clip.
         steps = np.abs(np.diff(s))
         pct = float((steps < step).mean() * 100.0)
-        cok = step <= SEAM_MAX_STEP and slope <= SEAM_MAX_SLOPE and abs(r_head - r_tail) <= SEAM_RMS_MAX_DB
+        cok = step <= lim1 and slope <= lim2 and abs(r_head - r_tail) <= SEAM_RMS_MAX_DB
         ok = ok and cok
-        chans.append({"step": step, "slope": slope, "rms_head_db": r_head, "rms_tail_db": r_tail,
+        chans.append({"step": step, "slope": slope, "step_p95_k": p1, "slope_p95_k": p2,
+                      "step_limit": lim1, "slope_limit": lim2, "rms_head_db": r_head, "rms_tail_db": r_tail,
                       "rms_diff_db": abs(r_head - r_tail), "median_inner_step": float(np.median(steps)),
                       "step_percentile": pct, "ok": bool(cok)})
     reasons = []
@@ -348,10 +543,10 @@ def seam_check(x: np.ndarray) -> dict:
         if "error" in ch:
             reasons.append(f"ch{i} {ch['error']}")
             continue
-        if ch["step"] > SEAM_MAX_STEP:
-            reasons.append(f"ch{i} sample step {ch['step']:.4f} > {SEAM_MAX_STEP}")
-        if ch["slope"] > SEAM_MAX_SLOPE:
-            reasons.append(f"ch{i} slope step {ch['slope']:.4f} > {SEAM_MAX_SLOPE}")
+        if ch["step"] > ch["step_limit"]:
+            reasons.append(f"ch{i} sample step {ch['step']:.4f} > {ch['step_limit']:.4f}")
+        if ch["slope"] > ch["slope_limit"]:
+            reasons.append(f"ch{i} slope step {ch['slope']:.4f} > {ch['slope_limit']:.4f}")
         if ch["rms_diff_db"] > SEAM_RMS_MAX_DB:
             reasons.append(f"ch{i} head/tail RMS differ {ch['rms_diff_db']:.2f} dB > {SEAM_RMS_MAX_DB}")
     return {"ok": ok, "channels": chans, "reason": "; ".join(reasons)}
@@ -374,25 +569,25 @@ def drone_peak(x: np.ndarray) -> dict:
     mag = acc / frames
     f = np.fft.rfftfreq(nfft, 1.0 / SR)
     spec_db = 20 * np.log10(np.maximum(mag, 1e-12))
-    global_med = float(np.median(spec_db[1:]))
-    # Encoder low-pass (MP3/Vorbis cut near 16 kHz): above it the spectrum falls ~60 dB, so a bin whose
-    # +/-1/6-octave window reaches into that dead band looks like a peak although it is flat noise.
-    # Only test bins whose whole local window lies below the cut-off.
-    live = np.nonzero(spec_db > global_med - 40.0)[0]
+    # E1.3: encoder cut = the highest bin within 40 dB of the median of the whole spectrum;
+    # f_top = min(16 kHz, cut / 2^(1/6)); every bin from 150 Hz to f_top against the median of the
+    # bins within +/- 1/6 octave of it.
+    global_med = float(np.median(spec_db))
+    live = np.nonzero(spec_db >= global_med - 40.0)[0]
     cutoff = float(f[live[-1]]) if live.size else 16000.0
     top = min(16000.0, cutoff * 2 ** (-1 / 6))
-    band = np.nonzero((f > DRONE_MIN_HZ) & (f < top))[0]
+    band = np.nonzero((f >= DRONE_MIN_HZ) & (f <= top))[0]
     best = {"freq_hz": 0.0, "over_local_db": -999.0, "over_global_db": -999.0}
-    lo_edges = np.searchsorted(f, f[band] * 2 ** (-1 / 6))
-    hi_edges = np.searchsorted(f, f[band] * 2 ** (1 / 6))
+    lo_edges = np.searchsorted(f, f[band] * 2 ** (-1 / 6), side="left")
+    hi_edges = np.searchsorted(f, f[band] * 2 ** (1 / 6), side="right")
     for k, b in enumerate(band):
-        lo, hi = lo_edges[k], max(hi_edges[k], lo_edges[k] + 8)
-        local = float(np.median(spec_db[lo:hi + 1]))
+        local = float(np.median(spec_db[lo_edges[k]:hi_edges[k]]))
         over = spec_db[b] - local
         if over > best["over_local_db"]:
             best = {"freq_hz": float(f[b]), "over_local_db": float(over),
                     "over_global_db": float(spec_db[b] - global_med)}
     best["max_over_global_db"] = float(spec_db[band].max() - global_med) if band.size else 0.0
+    best["encoder_cut_hz"], best["f_top_hz"] = cutoff, top
     return best
 
 
@@ -422,6 +617,9 @@ def measure(x: np.ndarray) -> dict:
         "centroid_hz": centroid_hz(x),
         "loud100_centroid_hz": centroid_hz(loudest_window(x)),
         "above_m20_run_s": longest_run_s(env, FLASH_DB),
+        **attacks_info(x),
+        "env_max_s": float(np.argmax(env)) * ENV_HOP_S if env.size else 0.0,
+        "env_max_minus_median_db": float(env.max() - np.median(env)) if env.size else 0.0,
     }
 
 
@@ -430,14 +628,59 @@ def measure(x: np.ndarray) -> dict:
 # ---------------------------------------------------------------------------------------------
 
 
+def trim_threshold_dbfs(raw: np.ndarray) -> float:
+    """E1.5: one-shot trim threshold = min(-50 dBFS, raw sample peak - 30 dB)."""
+    return min(SILENCE_DBFS, db(peak_abs(raw)) - TRIM_BELOW_PEAK_DB)
+
+
+def trim_oneshot(raw: np.ndarray, pre_s: float = 0.0) -> tuple[np.ndarray, dict]:
+    """E1.5 decode trim of a one-shot (both ends); keeps up to pre_s before the first loud sample."""
+    thr = trim_threshold_dbfs(raw)
+    x, first = trim_silence(raw, thr, pre_s=pre_s)
+    a = np.abs(raw)
+    loud = np.nonzero(a > undb(thr))[0]
+    end_trim = (len(raw) - 1 - int(loud[-1])) / SR if loud.size else 0.0
+    return x, {"raw_peak_dbfs": db(peak_abs(raw)), "trim_dbfs": thr, "first": first,
+               "end_trimmed_s": end_trim, "raw_duration_s": len(raw) / SR}
+
+
+def end_level_db(x: np.ndarray) -> float:
+    """E4.1: the last envelope frame before the 20 ms fade-out (dB re peak)."""
+    win, hop = int(round(ENV_WIN_S * SR)), int(round(ENV_HOP_S * SR))
+    env = envelope_db(x)
+    k = (len(x) - int(round(END_FADE_S * SR)) - win) // hop
+    return float(env[max(0, min(k, len(env) - 1))])
+
+
+def step4(x: np.ndarray) -> np.ndarray | None:
+    """One-shot step 4: highpass 30 Hz, peak-normalise to -3 dBFS."""
+    x = highpass(x)
+    pk = peak_abs(x)
+    if pk == 0:
+        return None
+    return (x * (undb(ONESHOT_PEAK_DBFS) / pk)).astype(np.float32)
+
+
 def treat_oneshot(raw: np.ndarray, group: str) -> tuple[np.ndarray | None, dict]:
-    """Returns (processed float32 mono or None, info with verdict/reason/notes)."""
+    """Appendix C one-shot steps with E1.4-E1.6. Returns (processed float32 mono or None, info with
+    verdict/reason/notes)."""
     info: dict = {"notes": []}
-    x, first = trim_silence(raw, SILENCE_DBFS, pre_s=LEAD_MAX_S)
+    cue = is_cue(group)
+    x, tinfo = trim_oneshot(raw, pre_s=0.0 if cue else LEAD_MAX_S)
+    first = tinfo.pop("first")
+    info.update(tinfo)
     if first < 0:
-        return None, {**info, "verdict": "reroll", "reason": "silent: no sample above -50 dBFS"}
-    info["raw_duration_s"] = len(raw) / SR
-    info["lead_ms"] = min(first, int(round(LEAD_MAX_S * SR))) / SR * 1000
+        return None, {**info, "verdict": "reroll", "reason": f"silent: no sample above {info['trim_dbfs']:.1f} dBFS"}
+    if cue:  # E1.6: start 10 ms before the first onset with a 5 ms raised-cosine fade-in
+        ons = onset_samples(x)
+        start = max(0, (ons[0] if ons else 0) - int(round(CUE_PRE_S * SR)))
+        info["lead_removed_s"] = (first + start) / SR
+        x = rc_fade_in(x[start:], CUE_FADE_IN_S)
+    else:  # step 1 with the E1.5 threshold; the at most 2 ms of lead are faded in
+        lead = min(first, int(round(LEAD_MAX_S * SR)))
+        info["lead_ms"] = lead / SR * 1000
+        x = rc_fade_in(x, samples=lead)
+    info["cue"] = cue
     ons = onset_samples(x)
     info["raw_onsets"] = len(ons)
     if is_single_hit(group) and len(ons) >= 2:
@@ -448,23 +691,27 @@ def treat_oneshot(raw: np.ndarray, group: str) -> tuple[np.ndarray | None, dict]
                           "reason": f"second onset at {ons[1] / SR:.3f}s leaves {max(cut, 0) / SR:.3f}s "
                                     f"(< {MIN_AFTER_CUT_S}s)"}
         x = fade_out(x[:cut], SECOND_ONSET_FADE_S)
+        info["cut_at_second_onset"] = True
         ons = onset_samples(x)
-    if group in EXPECTED_ONSETS:
+    if group in EXPECTED_ONSETS:  # E1.4 replaces the onset count for these groups (ranges unchanged)
         lo, hi = EXPECTED_ONSETS[group]
-        if not lo <= len(ons) <= hi:
+        na = len(attack_frames(envelope_db(x)))
+        info["raw_attacks"] = na
+        if not lo <= na <= hi:
             return None, {**info, "verdict": "reroll",
-                          "reason": f"{len(ons)} onsets, expected {lo}-{hi}"}
+                          "reason": f"{na} attacks (E1.4), expected {lo}-{hi}"}
     x, removed = tail_cut(x)
     info["tail_removed_s"] = removed
-    x = highpass(x)
-    pk = peak_abs(x)
-    if pk == 0:
+    info["raw_ends_there"] = bool(not info.get("cut_at_second_onset")
+                                  and info["end_trimmed_s"] + removed <= 0.010)
+    x = step4(x)
+    if x is None:
         return None, {**info, "verdict": "reroll", "reason": "silent after high-pass"}
-    x = (x * (undb(ONESHOT_PEAK_DBFS) / pk)).astype(np.float32)
     if is_single_hit(group):
         n = len(onset_samples(x))
         if n != 1:
             return None, {**info, "verdict": "reroll", "reason": f"single-hit clip has {n} onsets after treatment"}
+    info["end_db_before_fade"] = end_level_db(x)
     return x, {**info, "verdict": "ok", "reason": ""}
 
 
@@ -486,13 +733,309 @@ def treat_loop(raw: np.ndarray) -> tuple[np.ndarray | None, dict]:
             info["crossfade_ms"] = xf * 1000
             break
     if not seam["ok"]:
-        return None, {**info, "verdict": "reroll", "reason": f"seam (80 and 100 ms): {seam['reason']}"}
+        tried = "/".join(f"{v * 1000:.0f}" for v in LOOP_XFADE_S)
+        return None, {**info, "verdict": "reroll", "reason": f"seam ({tried} ms): {seam['reason']}"}
     rms = float(np.sqrt(np.mean(np.square(y, dtype=np.float64))))
     pk = peak_abs(y)
     g = min(undb(LOOP_RMS_DBFS) / rms, undb(LOOP_PEAK_MAX_DBFS) * 0.999 / pk)
     if g < undb(LOOP_RMS_DBFS) / rms:
-        info["notes"].append("peak limit (-6 dBFS) kept RMS below -20 dBFS")
+        info["notes"].append(f"peak limit (-6 dBFS) kept RMS at {db(rms * g):.2f} dBFS, below -20 dBFS (E5.3)")
+    info["loop_rms_dbfs"] = db(rms * g)
     return (y * g).astype(np.float32), {**info, "verdict": "ok", "reason": ""}
+
+
+# ---------------------------------------------------------------------------------------------
+# Appendix E treatments (T1-T8) and acceptance
+# ---------------------------------------------------------------------------------------------
+
+T1_ENTRIES = lambda shelf_db: [(0, 0), (7000, 0), (9000, shelf_db), (22050, shelf_db)]  # noqa: E731
+T7_ENTRIES = lambda g: [(0, 0), (3500, 0), (7000, -g), (10000, -2 * g), (22050, -2 * g)]  # noqa: E731
+
+
+def _second_onset_cut(x: np.ndarray, group: str, info: dict) -> tuple[np.ndarray | None, str]:
+    """Step 2 for a single-hit clip: cut 10 ms before a second onset (re-roll if < 0.15 s is left)."""
+    ons = onset_samples(x)
+    if is_single_hit(group) and len(ons) >= 2:
+        cut = ons[1] - int(round(SECOND_ONSET_PRE_S * SR))
+        info["notes"].append(f"second onset at {ons[1] / SR:.3f}s: cut at {max(cut, 0) / SR:.3f}s")
+        if cut / SR < MIN_AFTER_CUT_S:
+            return None, f"second onset at {ons[1] / SR:.3f}s leaves {max(cut, 0) / SR:.3f}s (< {MIN_AFTER_CUT_S}s)"
+        x = fade_out(x[:cut], SECOND_ONSET_FADE_S)
+    return x, ""
+
+
+def treat_t2(raw: np.ndarray) -> tuple[np.ndarray | None, dict]:
+    """T2 rattle cut: on the trimmed raw (E1.5), start 10 ms before the first attack (E1.4) with a 5 ms
+    fade-in, end 0.42 s after the start of the last attack with an 80 ms raised-cosine fade-out; step 4."""
+    x, info = trim_oneshot(raw)
+    info["notes"] = []
+    if info.pop("first") < 0:
+        return None, {**info, "verdict": "reroll", "reason": "silent"}
+    at = attack_frames(envelope_db(x))
+    info["raw_attack_times_s"] = [k * ENV_HOP_S for k in at]
+    if not at:
+        return None, {**info, "verdict": "reroll", "reason": "no attack (E1.4)"}
+    hop = int(round(ENV_HOP_S * SR))
+    start = max(0, at[0] * hop - int(round(CUE_PRE_S * SR)))
+    end = min(len(x), at[-1] * hop + int(round(0.42 * SR)))
+    y = rc_fade_out(rc_fade_in(x[start:end], CUE_FADE_IN_S), 0.080)
+    y = step4(y)
+    if y is None:
+        return None, {**info, "verdict": "reroll", "reason": "silent after high-pass"}
+    return y, {**info, "verdict": "ok", "reason": ""}
+
+
+def _t3_part(raw: np.ndarray) -> np.ndarray:
+    x, _ = trim_oneshot(raw, pre_s=0.002)
+    x = rc_fade_out(x[: int(round(0.90 * SR))], 0.150).astype(np.float64)
+    pk = peak_abs(x)
+    return x / pk if pk else x
+
+
+def treat_t3(raw_a: np.ndarray, raw_b: np.ndarray) -> tuple[np.ndarray | None, dict]:
+    """T3 pipe assembly: A, B trimmed (E1.5) from 2 ms before the first loud sample, cut at 0.90 s with a
+    150 ms raised-cosine fade-out, peak 0 dBFS; C = A at 0.96 speed;
+    y = A(t) + 0.708 B(t - 0.360) + 0.501 C(t - 0.680); then steps 3 and 4."""
+    info: dict = {"notes": [], "raw_peak_dbfs": db(peak_abs(raw_a)),
+                  "raw_peak_b_dbfs": db(peak_abs(raw_b))}
+    a, b = _t3_part(raw_a), _t3_part(raw_b)
+    c = change_speed(a.astype(np.float32), 0.96).astype(np.float64)
+    parts = [(a, 0.0, 1.0), (b, 0.360, 0.708), (c, 0.680, 0.501)]
+    n = max(int(round(t * SR)) + len(p) for p, t, _ in parts)
+    y = np.zeros(n)
+    for p, t, g in parts:
+        i = int(round(t * SR))
+        y[i:i + len(p)] += g * p
+    y, removed = tail_cut(y.astype(np.float32))
+    info["tail_removed_s"] = removed
+    y = step4(y)
+    if y is None:
+        return None, {**info, "verdict": "reroll", "reason": "silent"}
+    return y, {**info, "verdict": "ok", "reason": ""}
+
+
+def treat_t4(raw: np.ndarray) -> tuple[np.ndarray | None, dict]:
+    """T4 stutter cut: start 2 ms before the first onset, 70 ms long, raised-cosine fade-out over the
+    last 40 ms; step 4."""
+    x, info = trim_oneshot(raw)
+    info["notes"] = []
+    if info.pop("first") < 0:
+        return None, {**info, "verdict": "reroll", "reason": "silent"}
+    ons = onset_samples(x)
+    start = max(0, (ons[0] if ons else 0) - int(round(0.002 * SR)))
+    y = rc_fade_out(x[start:start + int(round(0.070 * SR))], 0.040)
+    y = step4(y)
+    if y is None:
+        return None, {**info, "verdict": "reroll", "reason": "silent after high-pass"}
+    return y, {**info, "verdict": "ok", "reason": ""}
+
+
+def treat_t5(raw: np.ndarray) -> tuple[np.ndarray | None, dict]:
+    """T5 tick cut: start 3 ms before the sample peak with a 2 ms fade-in, 90 ms long, raised-cosine
+    fade-out over the last 60 ms; step 4."""
+    info: dict = {"notes": [], "raw_peak_dbfs": db(peak_abs(raw))}
+    m = mono(raw)
+    if peak_abs(m) == 0:
+        return None, {**info, "verdict": "reroll", "reason": "silent"}
+    i = int(np.argmax(np.abs(m)))
+    start = max(0, i - int(round(0.003 * SR)))
+    info["raw_peak_at_s"] = i / SR
+    y = rc_fade_out(rc_fade_in(m[start:start + int(round(0.090 * SR))], 0.002), 0.060)
+    y = step4(y)
+    if y is None:
+        return None, {**info, "verdict": "reroll", "reason": "silent after high-pass"}
+    return y, {**info, "verdict": "ok", "reason": ""}
+
+
+def step_weight(x: np.ndarray, players: list[np.ndarray], debris: bool = False) -> dict:
+    """E1.1 for one stalker step against the delivered player steps of its surface."""
+    ct, fp = thump_centroid_hz(x), floor_survival_db(x)
+    med_ct = float(np.median([thump_centroid_hz(p) for p in players])) if players else float("nan")
+    lim = FLOOR_MIN_DB
+    if debris and players:
+        lim = float(np.median([floor_survival_db(p) for p in players])) + DEBRIS_FP_OVER_DB
+    reasons = []
+    if not players:
+        reasons.append("no delivered player steps to compare")
+    elif not ct < med_ct:
+        reasons.append(f"thump centroid {ct:.0f} Hz >= player median {med_ct:.0f} Hz")
+    if not fp >= lim:
+        reasons.append(f"floor survival {fp:.1f} dB < {lim:.1f} dB")
+    return {"thump_centroid_hz": ct, "player_median_thump_hz": med_ct, "floor_survival_db": fp,
+            "floor_limit_db": lim, "ok": not reasons, "reasons": reasons}
+
+
+def treat_t6(body: np.ndarray, tops: list[tuple[int, np.ndarray]], group: str,
+             players: list[np.ndarray]) -> tuple[np.ndarray | None, dict]:
+    """T6 step layering: body = a delivered stalker step through 1/(1+(f/300)^4); top = the failed attempt
+    with the highest FP through (f/300)^4/(1+(f/300)^4); both peak 0 dBFS, first onsets aligned;
+    y = body + g top, g the largest of -3/-6/-9/-12 dB for which E1.1 passes; then steps 2-4."""
+    info: dict = {"notes": []}
+    debris = group.endswith("_debris")
+    fps = [(n, floor_survival_db(t)) for n, t in tops]
+    info["top_candidates_fp_db"] = {str(n): v for n, v in fps}
+    n_top = max(fps, key=lambda v: v[1])[0]
+    top = dict(tops)[n_top]
+    info["top_attempt"] = n_top
+    b = fft_filter(body, "lp", T6_SPLIT_HZ)
+    t = fft_filter(top, "hp", T6_SPLIT_HZ)
+    b, t = b / max(peak_abs(b), 1e-12), t / max(peak_abs(t), 1e-12)
+    ob, ot = fine_onset(b), fine_onset(t)
+    if ot > ob:
+        t = t[ot - ob:]
+    else:
+        t = np.concatenate([np.zeros(ob - ot), t])
+    info["onset_offset_ms"] = abs(fine_onset(t) - ob) / SR * 1000
+    n = max(len(b), len(t))
+    b, t = np.pad(b, (0, n - len(b))), np.pad(t, (0, n - len(t)))
+    tries = []
+    for g in T6_GAINS_DB:
+        y = (b + undb(g) * t).astype(np.float32)
+        y, why = _second_onset_cut(y, group, info)
+        if y is None:
+            tries.append({"gain_db": g, "ok": False, "reasons": [why]})
+            continue
+        y, _ = tail_cut(y)
+        y = step4(y)
+        if y is None:
+            continue
+        w = step_weight(y, players, debris)
+        w["onsets"] = len(onset_samples(y))
+        w["gain_db"] = g
+        tries.append(w)
+        if w["ok"] and w["onsets"] == 1:
+            info["t6_tries"] = tries
+            info["top_gain_db"] = g
+            return y, {**info, "verdict": "ok", "reason": ""}
+    info["t6_tries"] = tries
+    return None, {**info, "verdict": "reroll", "reason": "T6: no top gain of -3/-6/-9/-12 dB passes E1.1"}
+
+
+def treat_t7(raws: list[tuple[int, np.ndarray]], group: str,
+             other_voice_centroids: list[float]) -> tuple[np.ndarray | None, dict]:
+    """T7 voice tilt on the attempt with the lowest centroid (after the normal steps): firequalizer
+    entry(0,0);entry(3500,0);entry(7000,-G);entry(10000,-2G);entry(22050,-2G), G the smallest of
+    3/6/9/12 dB for which the voice rule gives a ratio of 1.30 or less."""
+    info: dict = {"notes": []}
+    cands = []
+    for n, raw in raws:
+        y, _ = treat_oneshot(raw, group)
+        if y is not None:
+            cands.append((centroid_hz(y), n, raw))
+    if not cands:
+        return None, {**info, "verdict": "reroll", "reason": "T7: no source attempt survives the normal steps"}
+    info["source_centroids_hz"] = {str(n): c for c, n, _ in cands}
+    _, n_src, raw = min(cands, key=lambda v: v[0])
+    info["source_attempt"] = n_src
+    info["raw_peak_dbfs"] = db(peak_abs(raw))
+    tries = []
+    for g in T7_GAINS_DB:
+        y, inf = treat_oneshot(firequalizer(raw, T7_ENTRIES(g)), group)
+        if y is None:
+            tries.append({"G_db": g, "reason": inf["reason"]})
+            continue
+        c = centroid_hz(y)
+        med = float(np.median(other_voice_centroids + [c]))
+        ratio = c / med if med else 0.0
+        tries.append({"G_db": g, "centroid_hz": c, "ratio": ratio})
+        if ratio <= T7_MAX_RATIO:
+            info["t7_tries"], info["tilt_G_db"] = tries, g
+            return y, {**info, **{k: v for k, v in inf.items() if k not in ("notes", "verdict", "reason")},
+                       "verdict": "ok", "reason": ""}
+    info["t7_tries"] = tries
+    return None, {**info, "verdict": "reroll", "reason": "T7: no G of 3/6/9/12 dB gives a voice ratio <= 1.30"}
+
+
+def t8_ring_fade(x: np.ndarray) -> np.ndarray:
+    """T8: 0 dB up to 0.30 s, then linear in dB to -40 dB at the end of the file."""
+    t = np.arange(len(x)) / SR
+    end = max(len(x) / SR, 0.3001)
+    g_db = np.where(t <= 0.30, 0.0, -40.0 * (t - 0.30) / (end - 0.30))
+    return (x * 10.0 ** (g_db / 20.0)).astype(np.float32)
+
+
+def ring_drop_db(x: np.ndarray, seconds: float = 0.3) -> float:
+    """RMS of the first `seconds` minus RMS of the last `seconds` (dB)."""
+    m = mono(x).astype(np.float64)
+    n = int(round(seconds * SR))
+    return db(np.sqrt(np.mean(m[:n] ** 2))) - db(np.sqrt(np.mean(m[-n:] ** 2)))
+
+
+def rms_swing_db(x: np.ndarray, win_s: float = 0.25) -> float:
+    """Max minus min of the RMS in consecutive `win_s` windows (dB)."""
+    m = mono(x).astype(np.float64)
+    n = int(round(win_s * SR))
+    k = len(m) // n
+    if k < 2:
+        return 0.0
+    r = np.sqrt(np.mean(m[: k * n].reshape(k, n) ** 2, axis=1))
+    return db(r.max()) - db(max(r.min(), 1e-12))
+
+
+def evaluate_accept(acc: dict, x: np.ndarray, meas: dict, info: dict) -> dict:
+    """Appendix E acceptance options measured on the delivered (decoded) file. Returns
+    {name: {"value": ..., "ok": bool}}."""
+    res: dict = {}
+    env = envelope_db(x)
+
+    def put(name, value, ok_):
+        res[name] = {"value": value, "ok": bool(ok_)}
+
+    if "onsets" in acc:
+        put("onsets", meas["onsets"], meas["onsets"] == acc["onsets"])
+    if "attacks" in acc:
+        lo, hi = acc["attacks"]
+        put("attacks", meas["attacks"], lo <= meas["attacks"] <= hi)
+    if "attack_times" in acc:
+        want, tol = acc["attack_times"]["times"], acc["attack_times"]["tol"]
+        got = meas["attack_times_s"]
+        put("attack_times", got, len(got) == len(want) and all(abs(g - w) <= tol + 1e-9 for g, w in zip(got, want)))
+    if "first_attack_max_s" in acc:
+        v = meas["attack_times_s"][0] if meas["attack_times_s"] else None
+        put("first_attack_max_s", v, v is not None and v <= acc["first_attack_max_s"] + 1e-9)
+    if "loudest_attack_max_s" in acc:
+        v = meas["loudest_attack_s"]
+        put("loudest_attack_max_s", v, v is not None and v <= acc["loudest_attack_max_s"] + 1e-9)
+    if "duration_s" in acc:
+        lo, hi = acc["duration_s"]
+        put("duration_s", meas["duration_s"], lo - 1e-9 <= meas["duration_s"] <= hi + 1e-9)
+    if "first_onset_max_s" in acc:
+        v = meas["onset_times_s"][0] if meas["onset_times_s"] else None
+        put("first_onset_max_s", v, v is not None and v <= acc["first_onset_max_s"] + 1e-9)
+    if "env_max_within_s" in acc:
+        put("env_max_within_s", meas["env_max_s"], meas["env_max_s"] <= acc["env_max_within_s"] + 1e-9)
+    if "raw_peak_min_dbfs" in acc:
+        v = info.get("raw_peak_dbfs")
+        put("raw_peak_min_dbfs", v, v is not None and v >= acc["raw_peak_min_dbfs"])
+    if "air_ratio_db" in acc:
+        lo, hi = acc["air_ratio_db"]
+        v = air_ratio_db(x)
+        put("air_ratio_db", v, lo <= v <= hi)
+    if "body_share_min_db" in acc:
+        v = body_share_db(x)
+        put("body_share_min_db", v, v >= acc["body_share_min_db"])
+    if "env_after_max" in acc:
+        k = int(np.argmax(env)) + int(round(acc["env_after_max"]["after_s"] / ENV_HOP_S))
+        v = float(env[k]) if k < len(env) else -200.0
+        put("env_after_max", v, v <= acc["env_after_max"]["max_db"])
+    if "dynamic_min_db" in acc:
+        put("dynamic_min_db", meas["env_max_minus_median_db"], meas["env_max_minus_median_db"] >= acc["dynamic_min_db"])
+    if "no_frame_below" in acc:
+        nf = acc["no_frame_below"]
+        t = np.arange(len(env)) * ENV_HOP_S
+        sel = env[(t >= nf["from"]) & (t <= nf["to"])]
+        v = float(sel.min()) if sel.size else -200.0
+        put("no_frame_below", v, sel.size > 0 and v >= nf["db"])
+    if "ring_fade" in acc:
+        v = ring_drop_db(x, acc["ring_fade"]["window_s"])
+        put("ring_fade", v, v >= acc["ring_fade"]["min_db"])
+    if acc.get("tail_m30"):
+        v = end_level_db(x)
+        put("tail_m30", v, v <= -30.0 or bool(info.get("raw_ends_there")))
+    if "rms_swing_min_db" in acc:
+        v = rms_swing_db(x, acc.get("rms_swing_win_s", 0.25))
+        put("rms_swing_min_db", v, v >= acc["rms_swing_min_db"])
+    return res
 
 
 # ---------------------------------------------------------------------------------------------
@@ -578,31 +1121,63 @@ def failed_count(clip: dict) -> int:
     return sum(1 for a in clip["attempts"] if a.get("verdict") in ("reroll", "failed"))
 
 
+def is_source(att: dict) -> bool:
+    """An attempt that can be processed: a generation, or a derived attempt (Appendix E, no credits)."""
+    return bool(att.get("generation_id") or att.get("derived_from"))
+
+
+def live_attempt(clip: dict) -> dict | None:
+    """The latest processable attempt that is not closed. A pass attempt is closed by `promote` when it
+    did not pass, so the attempt whose output is the game file becomes live again (E5.4)."""
+    return next((x for x in reversed(clip["attempts"]) if is_source(x) and not x.get("closed")), None)
+
+
+def in_pass(clip: dict) -> bool:
+    return bool(clip.get("reopened")) or any(x.get("pass") for x in clip["attempts"])
+
+
 def refresh_clip(clip: dict, out_root: Path, man: dict[str, dict]) -> None:
     """Derive clip status/verdict from its attempts. A clip with MAX_FAILED_ATTEMPTS failed
-    attempts and no ok latest attempt is left out (and its game file removed so Sfx skips it)."""
+    attempts and no ok latest attempt is left out (and its game file removed so Sfx skips it).
+    Appendix E: a clip touched by the pass (reopened, or with an attempt of the pass) is never left out
+    automatically, only by hand (`leave-out`), and a game file whose attempt was only flagged by a group
+    check is never removed automatically (E5.4)."""
     att = clip["attempts"]
+    m = man.get(clip["id"])
+    game = res_to_path(m["file"], out_root) if m else None
     if clip.get("left_out_by_hand"):
         clip["status"] = "left_out"
-    elif not att:
-        clip["status"] = "pending"
-    elif att[-1].get("verdict") == "ok":
-        clip["status"] = "ok"
-    elif failed_count(clip) >= MAX_FAILED_ATTEMPTS and att[-1].get("verdict") in ("reroll", "failed"):
-        clip["status"] = "left_out"
+        last = att[-1] if att else {}
+    elif in_pass(clip):
+        last = live_attempt(clip) or (att[-1] if att else {})
+        since = clip["reopened"][-1]["attempts_before"] if clip.get("reopened") else 0
+        if not att:
+            clip["status"] = "pending"
+        elif last.get("verdict") == "ok":
+            clip["status"] = "ok"
+        elif clip.get("reopened") and len(att) <= since:
+            clip["status"] = "pending"
+        else:
+            clip["status"] = "generated"
     else:
-        clip["status"] = "generated"
-    last = att[-1] if att else {}
+        last = att[-1] if att else {}
+        flagged_only = (last.get("process") or {}).get("verdict") == "ok" and game is not None and game.exists()
+        if not att:
+            clip["status"] = "pending"
+        elif last.get("verdict") == "ok":
+            clip["status"] = "ok"
+        elif failed_count(clip) >= MAX_FAILED_ATTEMPTS and last.get("verdict") in ("reroll", "failed") \
+                and not flagged_only:
+            clip["status"] = "left_out"
+        else:
+            clip["status"] = "generated"
     clip["verdict"] = last.get("verdict")
     clip["reason"] = last.get("reason")
     if clip["status"] == "left_out":
         clip.setdefault("left_out_at", now())
-        m = man.get(clip["id"])
-        if m:
-            p = res_to_path(m["file"], out_root)
-            if p.exists():
-                p.unlink()
-                clip.setdefault("notes", []).append(f"{now()} removed {p} (left out)")
+        if game is not None and game.exists():
+            game.unlink()
+            clip.setdefault("notes", []).append(f"{now()} removed {game} (left out)")
 
 
 def set_verdict(att: dict) -> None:
@@ -618,6 +1193,8 @@ def set_verdict(att: dict) -> None:
         att["verdict"], att["reason"] = "ok", ""
     else:
         att["verdict"], att["reason"] = None, None
+    if att.get("derived_from") and att["verdict"] == "reroll":
+        att["verdict"] = "rejected"  # a derived attempt cost nothing; it is not a failed generation
 
 
 # ---------------------------------------------------------------------------------------------
@@ -662,6 +1239,13 @@ def cmd_record(a) -> None:
             c["node_id"] = a.node
         if a.flow:
             c["flow_id"] = a.flow
+        if a.node and getattr(a, "pass_", None):
+            c.setdefault("pass_nodes", {})[a.pass_] = {"node_id": a.node, "flow_id": a.flow or c.get("flow_id"),
+                                                       "at": now()}
+        if not a.session and not a.generation:  # node only: written as soon as the node exists
+            lg.save()
+            print(f"{a.id}: node {a.node} recorded (no session yet)")
+            return
         att = None
         for x in c["attempts"]:
             if (a.session and x.get("session_id") == a.session) or \
@@ -686,8 +1270,66 @@ def cmd_record(a) -> None:
             if att.get("url") != a.url:
                 att["url"] = a.url
                 att["url_at"] = now()
+        if getattr(a, "pass_", None):
+            att["pass"] = a.pass_
+        plan = make_plan(a)
+        if plan:
+            att["plan"] = plan
         refresh_clip(c, lg.out_root(), man)
         lg.save()
+
+
+def make_plan(a) -> dict | None:
+    """Treatment / acceptance plan of an Appendix E attempt, from --treatment --params --accept --ruling."""
+    if not any(getattr(a, k, None) for k in ("treatment", "params", "accept", "ruling")):
+        return None
+    tr = getattr(a, "treatment", None) or "none"
+    if tr not in TREATMENTS:
+        raise SystemExit(f"unknown treatment {tr} (one of {', '.join(TREATMENTS)})")
+    return {"treatment": tr, "params": json.loads(a.params) if getattr(a, "params", None) else {},
+            "accept": json.loads(a.accept) if getattr(a, "accept", None) else {}, "ruling": a.ruling}
+
+
+def cmd_derive(a) -> None:
+    """Appendix E kind a/b: a new attempt made from earlier attempts (no generation, no credits)."""
+    lg = Ledger(a.ledger)
+    with lg.locked():
+        man = load_manifest(lg.manifest_path())
+        c = lg.clip(a.id)
+        by_n = {x["n"]: x for x in c["attempts"]}
+        srcs = [int(v) for v in a.source]
+        for n in srcs:
+            if n not in by_n or not by_n[n].get("generation_id"):
+                raise SystemExit(f"{a.id}: attempt {n} has no generation")
+        if not a.ruling:
+            raise SystemExit("--ruling is required")
+        plan = make_plan(a)
+        att = {"n": len(c["attempts"]) + 1, "recorded_at": now(), "pass": a.pass_ or PASS_NAME,
+               "session_id": None, "generation_id": None, "credits": 0.0,
+               "derived_from": {"attempts": srcs, "generation_ids": [by_n[n]["generation_id"] for n in srcs]},
+               "raw": by_n[srcs[0]].get("raw"), "plan": plan, "verdict": None, "reason": None}
+        c["attempts"].append(att)
+        refresh_clip(c, lg.out_root(), man)
+        lg.save()
+        print(f"{a.id}: attempt {att['n']} derived from {srcs} ({plan['treatment']})")
+
+
+def cmd_reopen(a) -> None:
+    """Reopen a left-out clip under a ruling. Every earlier attempt is kept; the reopen is recorded."""
+    lg = Ledger(a.ledger)
+    with lg.locked():
+        man = load_manifest(lg.manifest_path())
+        c = lg.clip(a.id)
+        if c.get("status") != "left_out":
+            raise SystemExit(f"{a.id} is {c.get('status')}, not left_out")
+        rec = {"at": now(), "ruling": a.ruling, "attempts_before": len(c["attempts"]),
+               "was": {k: c.get(k) for k in ("status", "verdict", "reason", "left_out_by_hand", "left_out_at")}}
+        c.setdefault("reopened", []).append(rec)
+        c.pop("left_out_by_hand", None)
+        c.pop("left_out_at", None)
+        refresh_clip(c, lg.out_root(), man)
+        lg.save()
+        print(f"{a.id}: reopened ({a.ruling}); {len(c['attempts'])} earlier attempt(s) kept; status {c['status']}")
 
 
 def cmd_failed(a) -> None:
@@ -774,24 +1416,100 @@ def cmd_fetch(a) -> int:
     return 1 if bad else 0
 
 
-def process_clip(c: dict, att: dict, man_c: dict, out_root: Path) -> dict:
+def staging_path(raw_dir: Path, cid: str, n: int, suffix: str) -> Path:
+    return raw_dir / "staging" / f"{cid}__a{n}{suffix}"
+
+
+def _game_audio(man: dict[str, dict], out_root: Path, ids: list[str]) -> list[np.ndarray]:
+    out = []
+    for cid in ids:
+        p = res_to_path(man[cid]["file"], out_root)
+        if p.exists():
+            out.append(decode(p))
+    return out
+
+
+def _treat_planned(c: dict, att: dict, man_c: dict, man: dict[str, dict], out_root: Path,
+                   raw_dir: Path) -> tuple[np.ndarray | None, dict]:
+    """Run the attempt's Appendix E plan (treatment) on its source attempt(s)."""
+    plan = att.get("plan") or {}
+    tr, params = plan.get("treatment") or "none", plan.get("params") or {}
+    group = man_c["group"]
+    by_n = {x["n"]: x for x in c["attempts"]}
+    srcs = [by_n[n] for n in (att.get("derived_from") or {}).get("attempts", [])] or [att]
+    for x in srcs:
+        if not x.get("raw") or not Path(x["raw"]).exists():
+            raise RuntimeError(f"raw file of attempt {x['n']} is missing (run fetch)")
+    if tr in ("none", "T1"):
+        raw = decode(srcs[0]["raw"])
+        if tr == "T1":
+            raw = firequalizer(raw, T1_ENTRIES(float(params.get("shelf_db", -9.0))))
+        y, info = treat_oneshot(raw, group)
+        info["raw_peak_dbfs"] = db(peak_abs(decode(srcs[0]["raw"]))) if tr == "T1" else info.get("raw_peak_dbfs")
+        return y, info
+    if tr == "T2":
+        return treat_t2(decode(srcs[0]["raw"]))
+    if tr == "T3":
+        return treat_t3(decode(srcs[0]["raw"]), decode(srcs[1]["raw"]))
+    if tr == "T4":
+        return treat_t4(decode(srcs[0]["raw"]))
+    if tr == "T5":
+        return treat_t5(decode(srcs[0]["raw"]))
+    if tr == "T6":
+        body = decode(res_to_path(man[params["body"]]["file"], out_root))
+        if params.get("body_speed"):
+            body = change_speed(body, float(params["body_speed"]))
+        tops = []
+        for x in srcs:  # the failed attempts: their processed output if there is one, else the trimmed raw
+            o = (x.get("process") or {}).get("output_staged")
+            tops.append((x["n"], decode(o) if o and Path(o).exists() else trim_oneshot(decode(x["raw"]))[0]))
+        surface = group[len("stalker_step_"):]
+        players = _game_audio(man, out_root, [k for k, v in man.items() if v["group"] == f"footstep_{surface}"])
+        return treat_t6(body, tops, group, players)
+    if tr == "T7":
+        voices = [k for k, v in man.items() if v["group"] in PLAYER_VOICE_GROUPS and k != c["id"]]
+        others = [centroid_hz(x) for x in _game_audio(man, out_root, voices)]
+        return treat_t7([(x["n"], decode(x["raw"])) for x in srcs], group, others)
+    raise RuntimeError(f"unknown treatment {tr}")
+
+
+def process_clip(c: dict, att: dict, man_c: dict, out_root: Path, man: dict[str, dict] | None = None,
+                 raw_dir: Path = DEFAULT_RAW_DIR) -> dict:
     loop = bool(man_c["loop"])
     out = res_to_path(man_c["file"], out_root)
     want_ext = ".ogg" if loop else ".wav"
     if out.suffix != want_ext:
         return {"verdict": "reroll", "reason": f"manifest file {out.name} should be {want_ext}"}
     ch = 2 if (loop and man_c.get("spatial") == "2d") else 1
-    raw = decode(att["raw"], channels=ch)
+    staged = bool(att.get("pass"))  # Appendix E: output is staged; `promote` replaces the game file
+    plan = att.get("plan") or {}
+    tr = plan.get("treatment") or "none"
+    acc = dict(plan.get("accept") or {})
     if loop:
+        if tr != "none":
+            return {"verdict": "reroll", "reason": f"treatment {tr} is for one-shots"}
+        src = att
+        if att.get("derived_from"):
+            src = {x["n"]: x for x in c["attempts"]}[att["derived_from"]["attempts"][0]]
+        raw = decode(src["raw"], channels=ch)
         y, info = treat_loop(raw)
+    elif staged or plan:
+        y, info = _treat_planned(c, att, man_c, man or {}, out_root, raw_dir)
+        if tr in ("none", "T1", "T7") and is_cue(man_c["group"]):
+            acc.setdefault("first_onset_max_s", CUE_MAX_FIRST_ONSET_S)  # E1.6 acceptance
     else:
+        raw = decode(att["raw"], channels=ch)
         y, info = treat_oneshot(raw, man_c["group"])
-    result = {"processed_at": now(), "kind": "loop" if loop else "oneshot", **info}
+        if is_cue(man_c["group"]):
+            acc.setdefault("first_onset_max_s", CUE_MAX_FIRST_ONSET_S)
+    result = {"processed_at": now(), "kind": "loop" if loop else "oneshot", "treatment": tr, **info}
+    if plan:
+        result["plan"] = plan
     if y is None:
-        result["measure_untreated"] = measure(trim_silence(raw)[0]) if raw.size else {}
         return result
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_name(f".{out.stem}.tmp{out.suffix}")
+    dest = staging_path(raw_dir, c["id"], att["n"], out.suffix) if staged else out
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f".{dest.stem}.tmp{dest.suffix}")
     (encode_ogg if loop else encode_wav)(y, tmp)
     back = decode(tmp, channels=ch)
     meas = measure(back)
@@ -812,8 +1530,29 @@ def process_clip(c: dict, att: dict, man_c: dict, out_root: Path) -> dict:
             tmp.unlink(missing_ok=True)
             result.update(verdict="reroll", reason=f"{meas['onsets']} onsets after encode")
             return result
-    os.replace(tmp, out)
-    result["output"] = str(out)
+    if acc:
+        ar = evaluate_accept(acc, back, meas, info)
+        bad = [k for k, v in ar.items() if not v["ok"]]
+        if bad == ["ring_fade"] and (plan.get("params") or {}).get("t8_if_only_ring_fade_fails"):
+            result["notes"].append("only ring_fade failed: T8 applied and measured again")
+            result["accept_before_t8"] = ar
+            y = t8_ring_fade(back)
+            y = (y * (undb(ONESHOT_PEAK_DBFS) / max(peak_abs(y), 1e-12))).astype(np.float32)
+            encode_wav(y, tmp)
+            back = decode(tmp)
+            meas = measure(back)
+            result["measure"], result["t8_applied"] = meas, True
+            ar = evaluate_accept(acc, back, meas, info)
+            bad = [k for k, v in ar.items() if not v["ok"]]
+        result["accept"] = ar
+        if bad:
+            tmp.unlink(missing_ok=True)
+            result.update(verdict="reroll", reason="acceptance: " + "; ".join(
+                f"{k} {ar[k]['value'] if not isinstance(ar[k]['value'], float) else round(ar[k]['value'], 4)}"
+                for k in bad))
+            return result
+    os.replace(tmp, dest)
+    result["output_staged" if staged else "output"] = str(dest)
     return result
 
 
@@ -826,7 +1565,7 @@ def cmd_process(a) -> int:
         for c in lg.data["clips"]:
             if a.ids and c["id"] not in a.ids:
                 continue
-            att = next((x for x in reversed(c["attempts"]) if x.get("generation_id")), None)
+            att = live_attempt(c)
             if att is None or not att.get("raw") or not Path(att["raw"]).exists():
                 if att is not None and att.get("url"):
                     print(f"{c['id']}: no raw file for attempt {att['n']} (run fetch)")
@@ -835,8 +1574,13 @@ def cmd_process(a) -> int:
             if att.get("process") and not (a.force or a.ids):
                 n_skip += 1
                 continue
+            if in_pass(c) and not att.get("pass"):
+                print(f"{c['id']}: live attempt {att['n']} predates the Appendix E pass; not re-processed in "
+                      f"place (use derive)")
+                n_skip += 1
+                continue
             try:
-                res = process_clip(c, att, man[c["id"]], out_root)
+                res = process_clip(c, att, man[c["id"]], out_root, man, lg.raw_dir())
             except Exception as e:  # keep going; record it
                 res = {"processed_at": now(), "verdict": "error", "reason": f"{type(e).__name__}: {e}"}
             att["process"] = r4(res)
@@ -861,7 +1605,11 @@ def _ok_clips(lg: Ledger, man: dict[str, dict]) -> dict[str, tuple[dict, dict, d
     """id -> (clip, latest attempt, manifest entry) for clips whose latest attempt processed ok."""
     out = {}
     for c in lg.data["clips"]:
-        att = next((x for x in reversed(c["attempts"]) if x.get("generation_id")), None)
+        att = live_attempt(c)
+        if c.get("status") == "left_out":
+            continue
+        if c.get("reopened") and att and att["n"] <= c["reopened"][-1]["attempts_before"]:
+            continue  # reopened: its earlier attempts have no game file; only attempts since count
         if att and (att.get("process") or {}).get("verdict") == "ok" and c["id"] in man:
             out[c["id"]] = (c, att, man[c["id"]])
     return out
@@ -887,8 +1635,16 @@ def group_checks(clips: dict[str, dict], audio: dict[str, np.ndarray]) -> tuple[
         put(cid, "centroid_hz", cen[cid])
         g = m["group"]
         x = audio[cid]
+        if g in EXPECTED_ONSETS:  # E1.4 (re-check E4.5): attack count on the delivered file
+            na = len(attack_frames(envelope_db(x)))
+            put(cid, "attacks", na)
+            lo, hi = EXPECTED_ONSETS[g]
+            if not lo <= na <= hi:
+                flag(cid, f"{na} attacks (E1.4), expected {lo}-{hi}")
         if g in AMBIENCE_NO_THUD:
-            n = len(onset_frames(envelope_db(x)))
+            # onsets; for the groups whose count E1.4 replaced (shutter_knock, pipes_knock): attacks
+            env_x = envelope_db(x)
+            n = len(attack_frames(env_x)) if g in EXPECTED_ONSETS else len(onset_frames(env_x))
             lc = centroid_hz(loudest_window(x))
             put(cid, "onsets", n)
             put(cid, "loud100_centroid_hz", lc)
@@ -910,15 +1666,16 @@ def group_checks(clips: dict[str, dict], audio: dict[str, np.ndarray]) -> tuple[
             if dp["over_local_db"] > DRONE_MAX_PEAK_DB:
                 flag(cid, f"tonal: peak at {dp['freq_hz']:.0f} Hz stands {dp['over_local_db']:.1f} dB "
                           f"over the spectrum around it (> 20)")
-    for s in SURFACES:
-        players = [cen[c] for c in by_group.get(f"footstep_{s}", [])]
+    for s in SURFACES:  # E1.1 stalker step weight (thump centroid and floor survival)
+        players = [audio[c] for c in by_group.get(f"footstep_{s}", [])]
         if not players:
             continue
-        med = float(np.median(players))
         for cid in by_group.get(f"stalker_step_{s}", []):
-            put(cid, "player_median_centroid_hz", med)
-            if not cen[cid] < med:
-                flag(cid, f"stalker step not heavier: centroid {cen[cid]:.0f} Hz >= player {s} median {med:.0f} Hz")
+            w = step_weight(audio[cid], players, debris=(s == "debris"))
+            for k in ("thump_centroid_hz", "player_median_thump_hz", "floor_survival_db", "floor_limit_db"):
+                put(cid, k, w[k])
+            for r in w["reasons"]:
+                flag(cid, f"stalker step not heavier (E1.1): {r}")
     voices = [cid for g in PLAYER_VOICE_GROUPS for cid in sorted(by_group.get(g, []))]
     if len(voices) >= 2:
         med = float(np.median([cen[c] for c in voices]))
@@ -954,7 +1711,8 @@ def cmd_check(a) -> int:
         for cid, m in man.items():  # manifest order
             p = res_to_path(m["file"], out_root)
             if cid in okc:
-                p = Path(okc[cid][1]["process"].get("output") or p)
+                pr = okc[cid][1]["process"]
+                p = Path(pr.get("output") or pr.get("output_staged") or p)  # staged candidate (Appendix E)
             elif not p.exists():
                 continue
             if not p.exists():
@@ -984,6 +1742,53 @@ def cmd_check(a) -> int:
     return 0
 
 
+def cmd_promote(a) -> int:
+    """Appendix E replacement rule: a staged output replaces the game file only when its attempt passed
+    process, its acceptance and the group check. Staged attempts that did not pass are closed, so the
+    attempt whose output is the game file is live again."""
+    lg = Ledger(a.ledger)
+    n_prom = n_closed = 0
+    with lg.locked():
+        man = load_manifest(lg.manifest_path())
+        out_root = lg.out_root()
+        for c in lg.data["clips"]:
+            if a.ids and c["id"] not in a.ids:
+                continue
+            live = live_attempt(c)
+            for att in c["attempts"]:
+                if not att.get("pass") or att.get("closed") or att.get("promoted_at"):
+                    continue
+                pr = att.get("process") or {}
+                if att.get("generation_failed"):
+                    att["closed"] = f"{now()} generation failed"
+                    n_closed += 1
+                    continue
+                if not pr:
+                    continue  # not processed yet
+                if pr.get("verdict") == "ok" and not att.get("check"):
+                    print(f"{c['id']} #{att['n']}: processed ok but not checked yet (run check)")
+                    continue
+                if att.get("verdict") == "ok" and att is live and pr.get("output_staged"):
+                    src = Path(pr["output_staged"])
+                    dest = res_to_path(man[c["id"]]["file"], out_root)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    tmp = dest.with_name(f".{dest.stem}.promote{dest.suffix}")
+                    tmp.write_bytes(src.read_bytes())
+                    os.replace(tmp, dest)
+                    pr["output"] = str(dest)
+                    att["promoted_at"] = now()
+                    n_prom += 1
+                    print(f"{c['id']} #{att['n']}: promoted -> {dest}")
+                elif att.get("verdict") in ("reroll", "rejected", "failed") or pr.get("verdict") in ("reroll", "error"):
+                    att["closed"] = f"{now()} not promoted: {att.get('reason') or pr.get('reason')}"
+                    n_closed += 1
+                    print(f"{c['id']} #{att['n']}: closed ({att.get('reason') or pr.get('reason')})")
+            refresh_clip(c, out_root, man)
+        lg.save()
+    print(f"promote: {n_prom} promoted, {n_closed} closed")
+    return 0
+
+
 def cmd_leave_out(a) -> None:
     lg = Ledger(a.ledger)
     with lg.locked():
@@ -1000,12 +1805,13 @@ def cmd_status(a) -> None:
     out_root = Path(a.out_root or PROJECT_DIR)
     man = load_manifest(man_path)
     led: dict[str, dict] = {}
-    credits = 0.0
+    credits = pass_credits = 0.0
     for lp in a.ledger or sorted(TOOL_DIR.glob("ledger_*.json")):
         d = json.loads(Path(lp).read_text())
         for c in d["clips"]:
             led[c["id"]] = c
             credits += sum(float(x.get("credits") or 0) for x in c["attempts"])
+            pass_credits += sum(float(x.get("credits") or 0) for x in c["attempts"] if x.get("pass"))
     rows, summ = [], {}
     for cid, m in man.items():
         p = res_to_path(m["file"], out_root)
@@ -1034,7 +1840,8 @@ def cmd_status(a) -> None:
         h = sum(v[0] for (cc, pp), v in summ.items() if pp == pri)
         t = sum(v[1] for (cc, pp), v in summ.items() if pp == pri)
         print(f"{'all':15s} {pri:8s}  {h}/{t}")
-    print(f"TOTAL {tot[0]}/{tot[1]} files present; ledger credits recorded: {credits:.1f}")
+    print(f"TOTAL {tot[0]}/{tot[1]} files present; ledger credits recorded: {credits:.1f} "
+          f"(Appendix E pass '{PASS_NAME}': {pass_credits:.2f})")
     if led:
         from collections import Counter
         print("ledger status:", dict(Counter(c["status"] for c in led.values())))
@@ -1174,11 +1981,203 @@ def cmd_selftest(_a) -> int:
     rs, _ = group_checks(clips, audio)
     ok(set(rs) == {"breath_gasp_01", "flashlight_buzz_01", "flashlight_stutter_01", "tension_low_01"},
        f"check: voice outlier, short buzz, long stutter, tonal drone flagged ({sorted(rs)})")
+    # ---- Appendix E: each amended rule and treatment, one signal it passes and one it still rejects ----
+    rng = np.random.default_rng(21)
+    tv = np.arange(int(0.5 * SR)) / SR
+
+    def thump(f0=70.0, amp=0.9, hiss=0.0, seed=0):
+        r = np.random.default_rng(seed)
+        x = amp * np.exp(-12 * tv) * np.sin(2 * np.pi * f0 * tv)
+        return x + hiss * np.exp(-30 * tv) * r.standard_normal(tv.size)
+
+    def slap(seed=0):  # thin slap: noise burst high-passed at 2 kHz, no body
+        r = np.random.default_rng(seed)
+        return fft_filter(np.exp(-60 * tv) * r.standard_normal(tv.size), "hp", 2000.0)
+
+    players = [thump(f0=400.0, seed=s) + 0.3 * slap(s) for s in (1, 2, 3)]
+    heavy = thump(f0=70.0, hiss=0.25, seed=4)  # thump with hiss and a tick: old centroid reads it bright
+    ok(centroid_hz(heavy) > np.median([centroid_hz(p) for p in players]) and step_weight(heavy, players)["ok"],
+       "E1.1: heavy step with hiss passes (old whole-band centroid would have refused it)")
+    ok(not step_weight(slap(5), players)["ok"], "E1.1: thin slap with no body rejected")
+    w = step_weight(thump(f0=70.0) * 0 + slap(6) * 0.2 + 0.05 * thump(f0=70.0), players)
+    ok(not w["ok"] and any("floor survival" in r for r in w["reasons"]),
+       f"E1.1: step that vanishes through the floor rejected (FP {w['floor_survival_db']:.1f} dB)")
+    # E1.2 seam: a noisy texture (rain) passes on its own 95th percentile; a click at the seam fails
+    rain = (0.3 * rng.standard_normal(int(3 * SR))).astype(np.float32)
+    rx = equal_power_crossfade(rain, 0.080)
+    sc_old = abs(rx[0] / peak_abs(rx) - rx[-1] / peak_abs(rx))
+    ok(seam_check(rx)["ok"], f"E1.2: crossfaded rain passes (seam step {sc_old:.3f}, limit "
+                             f"{seam_check(rx)['channels'][0]['step_limit']:.3f})")
+    smooth = (0.5 * np.sin(2 * np.pi * 50 * np.arange(int(3 * SR)) / SR)).astype(np.float32)
+    clicked = smooth.copy()
+    clicked[-1] += 0.3  # a click in a smooth loop: the limit is still 0.02
+    ok(not seam_check(clicked)["ok"], "E1.2: step in a smooth loop rejected")
+    rc = rx.copy()
+    rc[-1] = np.sign(rc[0]) * -peak_abs(rx)  # a jump larger than the texture makes 19 times in 20
+    ok(not seam_check(rc)["ok"], "E1.2: seam step larger than the texture rejected")
+    y, inf = treat_loop(rain)
+    ok(y is not None and inf.get("crossfade_ms") == 80.0, "E1.2: rain loop accepted at 80 ms")
+    # E1.3 drone: a low rumble (brown noise) passes; a note fails
+    brown = np.cumsum(rng.standard_normal(SR * 6))
+    brown = fft_filter(brown - brown.mean(), "hp", 20.0)
+    ok(drone_peak(brown)["over_local_db"] <= 20.0, f"E1.3: brown-noise drone passes "
+                                                    f"({drone_peak(brown)['over_local_db']:.1f} dB)")
+    ok(drone_peak(brown / peak_abs(brown) * 0.3 + 0.2 * np.sin(2 * np.pi * 660 * np.arange(brown.size) / SR))
+       ["over_local_db"] > 20.0, "E1.3: drone with a 660 Hz note rejected")
+    # E1.4 attacks: two rattle hits 0.18 s apart with no -40 dB gap = 2 attacks (old onset count: 1)
+    t1 = np.arange(int(0.8 * SR)) / SR
+    ring = 0.05 * np.sin(2 * np.pi * 900 * t1)
+    rattle = ring + _hit(0.02, 0.3, 0.8, f=900, amp=0.3, decay=15) + _hit(0.20, 0.4, 0.8, f=1100, amp=0.9, decay=12, seed=7)
+    ok(len(onset_samples(rattle)) == 1 and len(attack_frames(envelope_db(rattle))) == 2,
+       "E1.4: double rattle = 2 attacks (old onset rule counted 1)")
+    ok(len(attack_frames(envelope_db(_hit(0, 0.6, 0.8, decay=6)))) == 1, "E1.4: single clack = 1 attack")
+    scrape = 0.5 * np.minimum(1.0, t1 / 0.3) * rng.standard_normal(t1.size)
+    ok(len(attack_frames(envelope_db(scrape))) <= 1, "E1.4: slowly rising scrape has no second attack")
+    _, inf = treat_oneshot(rattle.astype(np.float32), "door_locked_rattle")
+    ok(inf["verdict"] == "ok", f"E1.4: door_locked_rattle with 2 attacks accepted ({inf['reason']})")
+    _, inf = treat_oneshot(_hit(0, 0.6, 0.8, decay=6).astype(np.float32), "door_locked_rattle")
+    ok(inf["verdict"] == "reroll" and "attacks" in inf["reason"], "E1.4: single clack rejected for the rattle")
+    # E1.5 trim: a quiet raw (-38 dBFS) keeps its decay; padding/silence is still removed
+    quiet = np.concatenate([np.zeros(2205), _hit(0, 1.0, 1.0, decay=6) * undb(-38) / 0.8, np.zeros(4410)])
+    y, inf = treat_oneshot(quiet.astype(np.float32), "door_creak_slow")
+    old_len = len(trim_silence(quiet, SILENCE_DBFS)[0]) / SR
+    ok(y is not None and len(y) / SR > old_len + 0.2 and inf["trim_dbfs"] < -60,
+       f"E1.5: quiet raw keeps its decay ({len(y) / SR:.2f}s vs {old_len:.2f}s at -50 dBFS)")
+    ok(y is not None and abs(y[0]) < 1e-4 and abs(y[-1]) < 1e-4, "E1.5: faded in and out")
+    loud = np.concatenate([np.zeros(4410), _hit(0, 0.5, 0.5, decay=10), np.zeros(4410)])
+    _, inf2 = treat_oneshot(loud.astype(np.float32), "door_creak_slow")
+    ok(inf2["trim_dbfs"] == SILENCE_DBFS and inf2["lead_ms"] <= 2.0 + 1e-9,
+       "E1.5: loud raw still trimmed at -50 dBFS with at most 2 ms lead")
+    ok(evaluate_accept({"tail_m30": True}, y, measure(y), inf)["tail_m30"]["ok"], "E4.1: decayed tail passes")
+    cut = rc_fade_out(_hit(0, 0.3, 0.3, decay=2).astype(np.float32), END_FADE_S)
+    ok(not evaluate_accept({"tail_m30": True}, cut, measure(cut), {})["tail_m30"]["ok"],
+       "E4.1: clip cut mid-decay rejected")
+    # E1.6 cue: room noise lead-in at -35 dB for 0.6 s, then the slam: the file starts on the slam
+    lead = np.concatenate([0.9 * undb(-35) * rng.standard_normal(int(0.6 * SR)), _hit(0, 0.4, 0.4, amp=0.9)])
+    y, inf = treat_oneshot(lead.astype(np.float32), "door_slam")
+    m = measure(y)
+    ok(m["onset_times_s"][0] <= CUE_MAX_FIRST_ONSET_S and inf["lead_removed_s"] > 0.55,
+       f"E1.6: cue clip starts on the hit (first onset {m['onset_times_s'][0]:.4f}s)")
+    old_y, _ = trim_silence(lead, SILENCE_DBFS, pre_s=LEAD_MAX_S)
+    ok(not evaluate_accept({"first_onset_max_s": 0.015}, old_y, measure(old_y), {})["first_onset_max_s"]["ok"],
+       "E1.6: late hit (old trim) rejected")
+    # T1 air shelf: -9 dB at 12 kHz, 0 dB at 1 kHz, nothing moves in time
+    tt = np.arange(SR) / SR
+    sig = (0.3 * np.sin(2 * np.pi * 1000 * tt) + 0.3 * np.sin(2 * np.pi * 12000 * tt)).astype(np.float32)
+    f1 = firequalizer(sig, T1_ENTRIES(-9.0))
+    sp_in, sp_out = np.abs(np.fft.rfft(sig[4410:-4410])), np.abs(np.fft.rfft(f1[4410:-4410]))
+    fr = np.fft.rfftfreq(len(sig) - 8820, 1 / SR)
+    lo_i, hi_i = int(np.argmin(abs(fr - 1000))), int(np.argmin(abs(fr - 12000)))
+    ok(abs(db(sp_out[lo_i] / sp_in[lo_i])) < 0.5 and abs(db(sp_out[hi_i] / sp_in[hi_i]) + 9) < 0.7
+       and len(f1) == len(sig), "T1: 0 dB at 1 kHz, -9 dB at 12 kHz, same length")
+    imp = np.zeros(SR, np.float32)
+    imp[SR // 2] = 1.0
+    ok(int(np.argmax(np.abs(firequalizer(imp, T1_ENTRIES(-9.0))))) == SR // 2, "T1: zero phase (no delay)")
+    hissy = (rng.standard_normal(SR) * 0.3).astype(np.float32)  # white noise: air ratio about 0 dB
+    ok(not -24 <= air_ratio_db(hissy) <= -12, "T1 acceptance: hiss with too much air rejected")
+    # T2 rattle cut
+    y, inf = treat_t2(np.concatenate([0.9 * undb(-40) * rng.standard_normal(9000), rattle]).astype(np.float32))
+    m = measure(y)
+    acc2 = {"attacks": [2, 3], "first_attack_max_s": 0.015, "loudest_attack_max_s": 0.35, "duration_s": [0.4, 1.0]}
+    r2 = evaluate_accept(acc2, y, m, inf)
+    ok(all(v["ok"] for v in r2.values()), f"T2: rattle cut accepted ({m['attack_times_s']}, {m['duration_s']:.2f}s)")
+    y, inf = treat_t2(_hit(0, 0.7, 0.8, decay=6).astype(np.float32))
+    ok(not evaluate_accept(acc2, y, measure(y), inf)["attacks"]["ok"], "T2: single clack still rejected")
+    # T3 pipe assembly: two single clunks -> 3 knocks at 0, 0.36, 0.68 s
+    ca = np.concatenate([np.zeros(500), _hit(0, 1.5, 1.5, f=180, decay=8, seed=12)]).astype(np.float32)
+    cb = np.concatenate([np.zeros(900), _hit(0, 1.5, 1.5, f=220, decay=8, seed=13)]).astype(np.float32)
+    y, inf = treat_t3(ca, cb)
+    m = measure(y)
+    acc3 = {"attack_times": {"times": [0.0, 0.36, 0.68], "tol": 0.010}, "duration_s": [1.3, 1.8]}
+    r3 = evaluate_accept(acc3, y, m, inf)
+    ok(all(v["ok"] for v in r3.values()), f"T3: assembled knocks accepted ({m['attack_times_s']}, {m['duration_s']:.2f}s)")
+    hum = (0.5 * np.sin(2 * np.pi * 120 * np.arange(int(1.5 * SR)) / SR)).astype(np.float32)
+    y, inf = treat_t3(hum, hum)
+    ok(not evaluate_accept(acc3, y, measure(y), inf)["attack_times"]["ok"], "T3: steady hum gives no 3 knocks: rejected")
+    # T4 stutter cut
+    tick = np.concatenate([np.zeros(3000), _hit(0, 0.4, 0.4, f=3000, decay=80)]).astype(np.float32)
+    y, inf = treat_t4(tick)
+    acc4 = {"onsets": 1, "env_max_within_s": 0.015, "raw_peak_min_dbfs": -30.0}
+    ok(abs(len(y) / SR - 0.070) < 1e-3 and all(v["ok"] for v in evaluate_accept(acc4, y, measure(y), inf).values())
+       and longest_run_s(envelope_db(y), FLASH_DB) < STUTTER_MAX_S, "T4: 70 ms tick accepted")
+    crackle = (undb(-52) * rng.standard_normal(int(0.4 * SR))).astype(np.float32)  # peak near -40 dBFS
+    y, inf = treat_t4(crackle)
+    ok(not evaluate_accept(acc4, y, measure(y), inf)["raw_peak_min_dbfs"]["ok"], "T4: crackle at -40 dBFS rejected")
+    # T5 tick cut
+    tn = np.concatenate([_hit(0, 0.02, 0.02, f=4000, amp=0.9, decay=300),
+                         0.9 * undb(-12) * rng.standard_normal(int(0.45 * SR))]).astype(np.float32)
+    y, inf = treat_t5(tn * undb(-37))
+    acc5 = {"onsets": 1, "duration_s": [0.085, 0.095], "env_after_max": {"after_s": 0.05, "max_db": -12.0}}
+    ok(all(v["ok"] for v in evaluate_accept(acc5, y, measure(y), inf).values()),
+       f"T5: tick cut accepted ({len(y) / SR:.3f}s)")
+    y, inf = treat_t5((0.5 * np.sin(2 * np.pi * 300 * np.arange(int(0.5 * SR)) / SR)).astype(np.float32))
+    ok(not evaluate_accept(acc5, y, measure(y), inf)["env_after_max"]["ok"], "T5: steady hum (no tick) rejected")
+    # T6 step layering
+    body = thump(f0=70.0, seed=8)
+    y, inf = treat_t6(body, [(1, slap(9)), (2, 0.5 * slap(10) + 0.5 * thump(f0=150.0))], "stalker_step_tile", players)
+    ok(y is not None and inf["top_attempt"] == 2 and step_weight(y, players)["ok"] and inf["onset_offset_ms"] <= 1.0,
+       f"T6: layered step passes E1.1 (top gain {inf.get('top_gain_db')} dB)")
+    y, inf = treat_t6(slap(11), [(1, slap(12))], "stalker_step_tile", players)
+    ok(y is None, "T6: a body with no low end is still rejected")
+    # T7 voice tilt
+    vt = np.arange(int(0.5 * SR)) / SR
+    bright = (0.5 * np.sin(2 * np.pi * 900 * vt) + 0.25 * np.sin(2 * np.pi * 7000 * vt)) * np.hanning(vt.size)
+    others = [1500.0, 1600.0, 1700.0, 1800.0, 1650.0, 1550.0, 1750.0, 1600.0]
+    y, inf = treat_t7([(1, bright.astype(np.float32))], "breath_hold_in", others)
+    ok(y is not None and inf["t7_tries"][-1]["ratio"] <= 1.30, f"T7: tilted breath accepted (G {inf.get('tilt_G_db')} dB)")
+    whistle = (0.5 * np.sin(2 * np.pi * 8000 * vt) * np.hanning(vt.size)).astype(np.float32)
+    y, inf = treat_t7([(1, whistle)], "breath_hold_in", others)
+    ok(y is None, "T7: a clip no tilt can bring into the voice band is rejected")
+    # T8 ring fade
+    rt = np.arange(int(3.0 * SR)) / SR
+    tone = (0.5 * np.sin(2 * np.pi * 6000 * rt)).astype(np.float32)
+    acc8 = {"no_frame_below": {"from": 0.05, "to": 1.0, "db": -30.0}, "ring_fade": {"window_s": 0.3, "min_db": 10.0}}
+    r8 = evaluate_accept(acc8, tone, measure(tone), {})
+    y = t8_ring_fade(tone)
+    r8b = evaluate_accept(acc8, y, measure(y), {})
+    ok(not r8["ring_fade"]["ok"] and all(v["ok"] for v in r8b.values()), "T8: steady ring passes after the fade")
+    bursts = tone * (np.sin(2 * np.pi * 2 * rt) > 0)
+    y = t8_ring_fade(bursts.astype(np.float32))
+    ok(not evaluate_accept(acc8, y, measure(y), {})["no_frame_below"]["ok"], "T8: bursts with gaps still rejected")
+    # reopen / replacement rule (ledger logic on a scratch ledger)
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        man_p = tdp / "m.json"
+        man_p.write_text(json.dumps({"clips": [{"id": "x_01", "group": "x", "file": "res://x_01.wav",
+                                                 "loop": False, "category": "c", "priority": "P0"}]}))
+        lp = tdp / "ledger_t.json"
+        main(["init", str(lp), "x_01", "--batch", "t", "--manifest", str(man_p), "--out-root", td, "--raw-dir", td])
+        d = json.loads(lp.read_text())
+        d["clips"][0]["attempts"] = [{"n": i, "generation_id": f"g{i}", "verdict": "reroll", "reason": "r"}
+                                     for i in (1, 2, 3)]
+        d["clips"][0]["status"] = "left_out"
+        lp.write_text(json.dumps(d))
+        main(["reopen", str(lp), "x_01", "--ruling", "E2 test"])
+        c = json.loads(lp.read_text())["clips"][0]
+        ok(c["status"] == "pending" and len(c["attempts"]) == 3 and c["reopened"][0]["ruling"] == "E2 test"
+           and c["reopened"][0]["attempts_before"] == 3, "reopen: earlier attempts kept, ruling recorded")
+        try:
+            main(["reopen", str(lp), "x_01", "--ruling", "again"])
+            ok(False, "reopen: a clip that is not left out is refused")
+        except SystemExit:
+            ok(True, "reopen: a clip that is not left out is refused")
+    cl = {"id": "y", "attempts": [{"n": 1, "generation_id": "g", "verdict": "ok"},
+                                  {"n": 2, "derived_from": {"attempts": [1]}, "pass": "fixes", "verdict": "rejected",
+                                   "closed": "not promoted"}]}
+    ok(live_attempt(cl)["n"] == 1, "promote: a closed candidate leaves the delivered attempt live (E5.4)")
     print(f"\n{len(fails)} failure(s)")
     return 1 if fails else 0
 
 
 # ---------------------------------------------------------------------------------------------
+
+
+def _plan_args(s) -> None:
+    s.add_argument("--pass", dest="pass_", help=f"mark the attempt as part of a pass (Appendix E: {PASS_NAME})")
+    s.add_argument("--treatment", help="none, T1-T7 (Appendix E3)")
+    s.add_argument("--params", help='JSON, e.g. {"shelf_db": -9} or {"body": "stalker_step_carpet_01"}')
+    s.add_argument("--accept", help='JSON acceptance, e.g. {"attacks": [2, 3], "duration_s": [0.4, 1.0]}')
+    s.add_argument("--ruling", help="the ruling this attempt follows")
 
 
 def main(argv=None) -> int:
@@ -1203,6 +2202,19 @@ def main(argv=None) -> int:
     s.add_argument("--flow")
     s.add_argument("--node")
     s.add_argument("--model")
+    _plan_args(s)
+    s = sp.add_parser("derive", help="Appendix E: new attempt from earlier attempts (no credits)")
+    s.add_argument("ledger")
+    s.add_argument("id")
+    s.add_argument("--from", dest="source", nargs="+", required=True, help="attempt number(s) used")
+    _plan_args(s)
+    s = sp.add_parser("reopen", help="Appendix E: reopen a left-out clip, keeping every attempt")
+    s.add_argument("ledger")
+    s.add_argument("id")
+    s.add_argument("--ruling", required=True)
+    s = sp.add_parser("promote", help="Appendix E: staged outputs that passed replace the game files")
+    s.add_argument("ledger")
+    s.add_argument("ids", nargs="*")
     s = sp.add_parser("failed")
     s.add_argument("ledger")
     s.add_argument("id")
@@ -1231,6 +2243,7 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     fn = {"init": cmd_init, "record": cmd_record, "failed": cmd_failed, "fetch": cmd_fetch,
           "process": cmd_process, "check": cmd_check, "leave-out": cmd_leave_out, "status": cmd_status,
+          "derive": cmd_derive, "reopen": cmd_reopen, "promote": cmd_promote,
           "selftest": cmd_selftest}[a.cmd]
     return fn(a) or 0
 
