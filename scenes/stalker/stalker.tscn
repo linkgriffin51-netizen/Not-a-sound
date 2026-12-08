@@ -1,0 +1,405 @@
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="Script" path="res://scripts/stalker/stalker.gd" id="1_stalker"]
+[ext_resource type="Script" path="res://scripts/stalker/stalker_visual.gd" id="2_visual"]
+[ext_resource type="Script" path="res://scripts/stalker/stalker_senses.gd" id="3_senses"]
+[ext_resource type="Script" path="res://scripts/stalker/stalker_locomotion.gd" id="4_loco"]
+[ext_resource type="Script" path="res://scripts/stalker/stalker_brain.gd" id="5_brain"]
+[ext_resource type="Script" path="res://scripts/stalker/stalker_audio.gd" id="6_audio"]
+[ext_resource type="Material" path="res://assets/materials/stalker_skin.tres" id="7_skin"]
+[ext_resource type="Material" path="res://assets/materials/stalker_skin_pale.tres" id="8_pale"]
+[ext_resource type="Material" path="res://assets/materials/stalker_face.tres" id="9_face"]
+[ext_resource type="Material" path="res://assets/materials/flat_ink.tres" id="10_ink"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_dormant.gd" id="11_dormant"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_breakout.gd" id="12_breakout"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_patrol.gd" id="13_patrol"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_investigate.gd" id="14_investigate"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_search.gd" id="15_search"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_chase.gd" id="16_chase"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_attack.gd" id="17_attack"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_stagger.gd" id="18_stagger"]
+[ext_resource type="Script" path="res://scripts/stalker/states/state_retreat.gd" id="19_retreat"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_pelvis"]
+material = ExtResource("7_skin")
+size = Vector3(0.24, 0.14, 0.14)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_abdomen"]
+material = ExtResource("7_skin")
+top_radius = 0.085
+bottom_radius = 0.1
+height = 0.26
+radial_segments = 6
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ribcage"]
+material = ExtResource("7_skin")
+top_radius = 0.2
+bottom_radius = 0.11
+height = 0.3
+radial_segments = 6
+rings = 0
+cap_top = true
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+material = ExtResource("7_skin")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.16
+radial_segments = 5
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_face"]
+material = ExtResource("9_face")
+radius = 0.085
+height = 0.21
+radial_segments = 8
+rings = 2
+is_hemisphere = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_back"]
+material = ExtResource("7_skin")
+radius = 0.085
+height = 0.21
+radial_segments = 8
+rings = 2
+is_hemisphere = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_seam"]
+material = ExtResource("10_ink")
+size = Vector3(0.004, 0.16, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_upper_arm"]
+material = ExtResource("7_skin")
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.44
+radial_segments = 5
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_forearm"]
+material = ExtResource("7_skin")
+top_radius = 0.03
+bottom_radius = 0.022
+height = 0.44
+radial_segments = 5
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_palm"]
+material = ExtResource("8_pale")
+size = Vector3(0.07, 0.09, 0.025)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_finger"]
+material = ExtResource("8_pale")
+top_radius = 0.009899
+bottom_radius = 0.009899
+height = 0.075
+radial_segments = 4
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_thumb"]
+material = ExtResource("8_pale")
+top_radius = 0.009899
+bottom_radius = 0.009899
+height = 0.08
+radial_segments = 4
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_thigh"]
+material = ExtResource("7_skin")
+top_radius = 0.05
+bottom_radius = 0.04
+height = 0.45
+radial_segments = 6
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shin"]
+material = ExtResource("8_pale")
+top_radius = 0.04
+bottom_radius = 0.03
+height = 0.42
+radial_segments = 6
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_foot"]
+material = ExtResource("8_pale")
+size = Vector3(0.08, 0.05, 0.26)
+
+[node name="Stalker" type="CharacterBody3D" groups=["stalker"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_stalker")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("2_visual")
+
+[node name="Hips" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Pelvis" type="MeshInstance3D" parent="Visual/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_pelvis")
+
+[node name="Spine" type="Node3D" parent="Visual/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+
+[node name="Abdomen" type="MeshInstance3D" parent="Visual/Hips/Spine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7, 0, 0.13, 0)
+mesh = SubResource("CylinderMesh_abdomen")
+
+[node name="Chest" type="Node3D" parent="Visual/Hips/Spine"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0.26, 0)
+
+[node name="Ribcage" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_ribcage")
+
+[node name="Neck" type="Node3D" parent="Visual/Hips/Spine/Chest"]
+transform = Transform3D(1, 0, 0, 0, 0.97437, 0.224951, 0, -0.224951, 0.97437, 0, 0.3, -0.03)
+
+[node name="NeckMesh" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/Neck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_neck")
+
+[node name="Head" type="Node3D" parent="Visual/Hips/Spine/Chest/Neck"]
+transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0.14, -0.05)
+
+[node name="Face" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 0, 1.647, 0, -1, 0, 0, 0, 0)
+mesh = SubResource("SphereMesh_face")
+
+[node name="BackOfHead" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/Neck/Head"]
+transform = Transform3D(-1, 0, 0, 0, 0, 1.647, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("SphereMesh_back")
+
+[node name="Seam" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.103)
+mesh = SubResource("BoxMesh_seam")
+
+[node name="ShoulderL" type="Node3D" parent="Visual/Hips/Spine/Chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.26, 0)
+
+[node name="UpperArmL" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("CylinderMesh_upper_arm")
+
+[node name="ElbowL" type="Node3D" parent="Visual/Hips/Spine/Chest/ShoulderL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+
+[node name="ForearmL" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("CylinderMesh_forearm")
+
+[node name="WristL" type="Node3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+
+[node name="PalmL" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
+mesh = SubResource("BoxMesh_palm")
+
+[node name="FingerL11" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.022, -0.1275, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerL12" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.022, -0.2025, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerL21" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, -0.1275, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerL22" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, -0.2025, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerL31" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.022, -0.1275, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerL32" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.022, -0.2025, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="ThumbL" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderL/ElbowL/WristL"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.04, -0.08, -0.012)
+mesh = SubResource("CylinderMesh_thumb")
+
+[node name="ShoulderR" type="Node3D" parent="Visual/Hips/Spine/Chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.26, 0)
+
+[node name="UpperArmR" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("CylinderMesh_upper_arm")
+
+[node name="ElbowR" type="Node3D" parent="Visual/Hips/Spine/Chest/ShoulderR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+
+[node name="ForearmR" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("CylinderMesh_forearm")
+
+[node name="WristR" type="Node3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+
+[node name="PalmR" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
+mesh = SubResource("BoxMesh_palm")
+
+[node name="FingerR11" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.022, -0.1275, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerR12" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.022, -0.2025, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerR21" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, -0.1275, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerR22" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, -0.2025, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerR31" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.022, -0.1275, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="FingerR32" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.022, -0.2025, 0)
+mesh = SubResource("CylinderMesh_finger")
+
+[node name="ThumbR" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/ShoulderR/ElbowR/WristR"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -0.04, -0.08, -0.012)
+mesh = SubResource("CylinderMesh_thumb")
+
+[node name="HipL" type="Node3D" parent="Visual/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.02, 0)
+
+[node name="ThighL" type="MeshInstance3D" parent="Visual/Hips/HipL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.225, 0)
+mesh = SubResource("CylinderMesh_thigh")
+
+[node name="KneeL" type="Node3D" parent="Visual/Hips/HipL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+
+[node name="ShinL" type="MeshInstance3D" parent="Visual/Hips/HipL/KneeL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+mesh = SubResource("CylinderMesh_shin")
+
+[node name="AnkleL" type="Node3D" parent="Visual/Hips/HipL/KneeL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+
+[node name="FootL" type="MeshInstance3D" parent="Visual/Hips/HipL/KneeL/AnkleL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, -0.07)
+mesh = SubResource("BoxMesh_foot")
+
+[node name="HipR" type="Node3D" parent="Visual/Hips"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, -0.02, 0)
+
+[node name="ThighR" type="MeshInstance3D" parent="Visual/Hips/HipR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.225, 0)
+mesh = SubResource("CylinderMesh_thigh")
+
+[node name="KneeR" type="Node3D" parent="Visual/Hips/HipR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+
+[node name="ShinR" type="MeshInstance3D" parent="Visual/Hips/HipR/KneeR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+mesh = SubResource("CylinderMesh_shin")
+
+[node name="AnkleR" type="Node3D" parent="Visual/Hips/HipR/KneeR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+
+[node name="FootR" type="MeshInstance3D" parent="Visual/Hips/HipR/KneeR/AnkleR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, -0.07)
+mesh = SubResource("BoxMesh_foot")
+
+[node name="Head" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.4
+target_desired_distance = 0.5
+path_max_distance = 1.5
+height = 1.8
+radius = 0.35
+
+[node name="DoorRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, 0, -1.1)
+collision_mask = 2
+
+[node name="Senses" type="Node" parent="."]
+script = ExtResource("3_senses")
+
+[node name="Locomotion" type="Node" parent="."]
+script = ExtResource("4_loco")
+
+[node name="Brain" type="Node" parent="."]
+script = ExtResource("5_brain")
+
+[node name="Dormant" type="Node" parent="Brain"]
+script = ExtResource("11_dormant")
+state_id = &"dormant"
+
+[node name="Breakout" type="Node" parent="Brain"]
+script = ExtResource("12_breakout")
+state_id = &"breakout"
+
+[node name="Patrol" type="Node" parent="Brain"]
+script = ExtResource("13_patrol")
+state_id = &"patrol"
+
+[node name="Investigate" type="Node" parent="Brain"]
+script = ExtResource("14_investigate")
+state_id = &"investigate"
+
+[node name="Search" type="Node" parent="Brain"]
+script = ExtResource("15_search")
+state_id = &"search"
+
+[node name="Chase" type="Node" parent="Brain"]
+script = ExtResource("16_chase")
+state_id = &"chase"
+
+[node name="Attack" type="Node" parent="Brain"]
+script = ExtResource("17_attack")
+state_id = &"attack"
+
+[node name="Stagger" type="Node" parent="Brain"]
+script = ExtResource("18_stagger")
+state_id = &"stagger"
+
+[node name="Retreat" type="Node" parent="Brain"]
+script = ExtResource("19_retreat")
+state_id = &"retreat"
+
+[node name="Audio" type="Node3D" parent="."]
+script = ExtResource("6_audio")
