@@ -1,0 +1,112 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/test/test_gun.gd" id="1_test"]
+[ext_resource type="Script" path="res://scripts/core/floor_surface.gd" id="2_floor"]
+[ext_resource type="Script" path="res://scripts/test/test_gun_player.gd" id="3_player"]
+[ext_resource type="Script" path="res://scripts/core/stalker_base.gd" id="4_stalker"]
+[ext_resource type="Script" path="res://scripts/core/hiding_spot_base.gd" id="5_spot"]
+[ext_resource type="PackedScene" path="res://scenes/gun/pistol.tscn" id="6_pistol"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(60, 0.2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(60, 0.2, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_carpet"]
+size = Vector3(2, 0.02, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_carpet"]
+size = Vector3(2, 0.02, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stalker"]
+size = Vector3(0.5, 2, 0.3)
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="TestGun" type="Node"]
+script = ExtResource("1_test")
+test_name = "test_gun"
+timeout_s = 90.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+collision_mask = 0
+script = ExtResource("2_floor")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CarpetPatch" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.01, 0)
+collision_mask = 0
+script = ExtResource("2_floor")
+surface_id = "carpet"
+
+[node name="Shape" type="CollisionShape3D" parent="CarpetPatch"]
+shape = SubResource("BoxShape3D_carpet")
+
+[node name="Mesh" type="MeshInstance3D" parent="CarpetPatch"]
+mesh = SubResource("BoxMesh_carpet")
+
+[node name="Wall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 30)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Wall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="Mesh" type="MeshInstance3D" parent="Wall"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("3_player")
+
+[node name="Head" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera" type="Camera3D" parent="Player/Head"]
+cull_mask = 1032191
+current = true
+fov = 68.0
+near = 0.05
+far = 30.0
+
+[node name="Viewmodel" type="Node3D" parent="Player/Head/Camera"]
+
+[node name="WeaponMount" type="Node3D" parent="Player/Head/Camera/Viewmodel"]
+
+[node name="Pistol" parent="Player/Head/Camera/Viewmodel/WeaponMount" instance=ExtResource("6_pistol")]
+
+[node name="Stalker" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("4_stalker")
+
+[node name="Body" type="MeshInstance3D" parent="Stalker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_stalker")
+
+[node name="HidingSpot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+script = ExtResource("5_spot")
+instance_id = &"hide_test_closet"
+interactable_type = &"hiding_spot"

@@ -1,0 +1,266 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/gun/pistol.gd" id="1_pistol"]
+[ext_resource type="Script" path="res://scripts/gun/muzzle_flash.gd" id="2_flash"]
+[ext_resource type="Material" path="res://assets/materials/viewmodel_atlas.tres" id="3_atlas"]
+[ext_resource type="Material" path="res://assets/materials/muzzle_flash.tres" id="4_flash_mat"]
+[ext_resource type="PackedScene" path="res://scenes/fx/casing_speck.tscn" id="5_casing"]
+[ext_resource type="PackedScene" path="res://scenes/fx/impact_specks.tscn" id="6_impact"]
+[ext_resource type="Material" path="res://assets/materials/flat_soot.tres" id="7_soot"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_slide"]
+size = Vector3(0.018, 0.018, 0.115)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_muzzle"]
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.004
+radial_segments = 6
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_sight"]
+size = Vector3(0.003, 0.003, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(0.016, 0.012, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grip"]
+size = Vector3(0.016, 0.06, 0.028)
+
+[sub_resource type="BoxMesh" id="BoxMesh_guard_upright"]
+size = Vector3(0.003, 0.022, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_guard_bottom"]
+size = Vector3(0.003, 0.003, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hammer"]
+size = Vector3(0.006, 0.006, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fist"]
+size = Vector3(0.04, 0.05, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_finger"]
+size = Vector3(0.01, 0.01, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_thumb"]
+size = Vector3(0.01, 0.01, 0.035)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sleeve"]
+top_radius = 0.025
+bottom_radius = 0.035
+height = 0.16
+radial_segments = 4
+rings = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_cross"]
+size = Vector2(0.09, 0.09)
+
+[sub_resource type="QuadMesh" id="QuadMesh_front"]
+size = Vector2(0.12, 0.12)
+
+[sub_resource type="QuadMesh" id="QuadMesh_decal"]
+size = Vector2(0.05, 0.05)
+
+[node name="Pistol" type="Node3D"]
+editor_description = "The pistol and right hand (tech.md 5.5, level_art B5.1). Instance under the player's Head/Camera/Viewmodel/WeaponMount; the parent must sit at the camera. Gun parts are built with the muzzle at the Meshes origin and the barrel along -Z."
+script = ExtResource("1_pistol")
+
+[node name="Meshes" type="Node3D" parent="."]
+transform = Transform3D(0.996197, -0.069661, 0.052336, 0.069756, 0.997564, 0, -0.052208, 0.003651, 0.99863, 0.07, -0.1, -0.24)
+visible = false
+
+[node name="Slide" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.0575)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_slide")
+material_override = ExtResource("3_atlas")
+
+[node name="MuzzleStub" type="MeshInstance3D" parent="Meshes/Slide"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.003, -0.0595)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("CylinderMesh_muzzle")
+material_override = ExtResource("3_atlas")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Meshes/Slide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0105, -0.0515)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_sight")
+material_override = ExtResource("3_atlas")
+
+[node name="RearSightLeft" type="MeshInstance3D" parent="Meshes/Slide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, 0.0105, 0.0525)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_sight")
+material_override = ExtResource("3_atlas")
+
+[node name="RearSightRight" type="MeshInstance3D" parent="Meshes/Slide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, 0.0105, 0.0525)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_sight")
+material_override = ExtResource("3_atlas")
+
+[node name="Frame" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012, 0.058)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_frame")
+material_override = ExtResource("3_atlas")
+
+[node name="Grip" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, -0.047, 0.0998)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_grip")
+material_override = ExtResource("3_atlas")
+
+[node name="GuardFront" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.029, 0.052)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_guard_upright")
+material_override = ExtResource("3_atlas")
+
+[node name="GuardBottom" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0405, 0.067)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_guard_bottom")
+material_override = ExtResource("3_atlas")
+
+[node name="GuardBack" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.029, 0.082)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_guard_upright")
+material_override = ExtResource("3_atlas")
+
+[node name="Hammer" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, 0.009, 0.117)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_hammer")
+material_override = ExtResource("3_atlas")
+
+[node name="Fist" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0.002, -0.047, 0.1)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.25, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_fist")
+material_override = ExtResource("3_atlas")
+
+[node name="IndexFinger" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, -0.014, 0.062)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.25, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_finger")
+material_override = ExtResource("3_atlas")
+
+[node name="Thumb" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, -0.02, 0.085)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.25, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_thumb")
+material_override = ExtResource("3_atlas")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Meshes"]
+transform = Transform3D(0.849316, -0.227456, -0.476367, 0.527884, 0.365956, 0.76643, 0, -0.902408, 0.430883, 0.024196, -0.103276, 0.190193)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0, 0, 0.25, 1)
+mesh = SubResource("CylinderMesh_sleeve")
+material_override = ExtResource("3_atlas")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(0.996197, -0.069661, 0.052336, 0.069756, 0.997564, 0, -0.052208, 0.003651, 0.99863, 0.07, -0.1, -0.24)
+
+[node name="MuzzleFlash" type="Node3D" parent="."]
+script = ExtResource("2_flash")
+
+[node name="Light" type="OmniLight3D" parent="MuzzleFlash"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
+visible = false
+light_color = Color(1, 0.85098, 0.627451, 1)
+light_energy = 6.0
+omni_range = 8.0
+
+[node name="Sprite" type="Node3D" parent="MuzzleFlash"]
+transform = Transform3D(0.996197, -0.069661, 0.052336, 0.069756, 0.997564, 0, -0.052208, 0.003651, 0.99863, 0.07, -0.1, -0.24)
+visible = false
+
+[node name="CrossVertical" type="MeshInstance3D" parent="MuzzleFlash/Sprite"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -0.02)
+layers = 8192
+cast_shadow = 0
+mesh = SubResource("QuadMesh_cross")
+material_override = ExtResource("4_flash_mat")
+
+[node name="CrossHorizontal" type="MeshInstance3D" parent="MuzzleFlash/Sprite"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.02)
+layers = 8192
+cast_shadow = 0
+mesh = SubResource("QuadMesh_cross")
+material_override = ExtResource("4_flash_mat")
+
+[node name="Front" type="MeshInstance3D" parent="MuzzleFlash/Sprite"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.008)
+layers = 8192
+cast_shadow = 0
+mesh = SubResource("QuadMesh_front")
+material_override = ExtResource("4_flash_mat")
+
+[node name="Casing" parent="." instance=ExtResource("5_casing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, -0.095, -0.18)
+scale_amount_min = 0.12
+scale_amount_max = 0.12
+
+[node name="Impact" parent="." instance=ExtResource("6_impact")]
+
+[node name="ImpactDecals" type="Node3D" parent="."]
+editor_description = "level_art B4 / B5.3: four reusable 0.05 m soot dots, placed in turn at the point a miss strikes (top_level: they stay in the world)."
+
+[node name="Dot1" type="MeshInstance3D" parent="ImpactDecals"]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_decal")
+material_override = ExtResource("7_soot")
+
+[node name="Dot2" type="MeshInstance3D" parent="ImpactDecals"]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_decal")
+material_override = ExtResource("7_soot")
+
+[node name="Dot3" type="MeshInstance3D" parent="ImpactDecals"]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_decal")
+material_override = ExtResource("7_soot")
+
+[node name="Dot4" type="MeshInstance3D" parent="ImpactDecals"]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_decal")
+material_override = ExtResource("7_soot")
