@@ -89,7 +89,9 @@ other batches. It loads delivered files from disk; it does not use the stored nu
 Drone check: the spec compares a peak against "the median of the spectrum". Measured against the median of
 the whole spectrum, any non-tonal drone fails (brown noise scores 37 dB). So the verdict uses the median
 within +/-1/6 octave of each bin, on a spectrum averaged over 8192-point Hann frames. Both numbers are
-stored (`drone_peak.over_local_db`, `over_global_db`).
+stored (`drone_peak.over_local_db`, `over_global_db`). Bins are only tested up to 1/6 octave below the
+encoder low-pass (the highest bin within 40 dB of the global median, at most 16 kHz): Vorbis cuts near
+16 kHz, and the flat noise just under the cut otherwise scored 25 dB "over" the dead band beside it.
 
 Loop seam: the spec requires a sample step of at most 0.02 of peak. Bright, noisy loops such as rain can
 fail this on a normal sample-to-sample step. `seam_tries[].channels[].step_percentile` and

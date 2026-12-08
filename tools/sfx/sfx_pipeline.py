@@ -375,7 +375,13 @@ def drone_peak(x: np.ndarray) -> dict:
     f = np.fft.rfftfreq(nfft, 1.0 / SR)
     spec_db = 20 * np.log10(np.maximum(mag, 1e-12))
     global_med = float(np.median(spec_db[1:]))
-    band = np.nonzero((f > DRONE_MIN_HZ) & (f < 16000))[0]
+    # Encoder low-pass (MP3/Vorbis cut near 16 kHz): above it the spectrum falls ~60 dB, so a bin whose
+    # +/-1/6-octave window reaches into that dead band looks like a peak although it is flat noise.
+    # Only test bins whose whole local window lies below the cut-off.
+    live = np.nonzero(spec_db > global_med - 40.0)[0]
+    cutoff = float(f[live[-1]]) if live.size else 16000.0
+    top = min(16000.0, cutoff * 2 ** (-1 / 6))
+    band = np.nonzero((f > DRONE_MIN_HZ) & (f < top))[0]
     best = {"freq_hz": 0.0, "over_local_db": -999.0, "over_global_db": -999.0}
     lo_edges = np.searchsorted(f, f[band] * 2 ** (-1 / 6))
     hi_edges = np.searchsorted(f, f[band] * 2 ** (1 / 6))
