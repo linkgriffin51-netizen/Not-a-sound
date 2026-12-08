@@ -59,14 +59,16 @@ var _level: int = 0
 var _silenced: bool = false  # after the death cut or the escape, until the next run
 var _pause_left_s: float = 0.0  # cue s6_stair_pause hold
 var _swell_left_s: float = 0.0
-var _layers: Array[Dictionary] = []  # per layer: handle, current, goal, rate
+var _layers: Array[Dictionary] = []  # per layer: handle, current, goal, rate, tried
 
 
 func setup(runtime: AudioRuntime, director: AudioDirector) -> void:
 	_runtime = runtime
 	_director = director
 	for i: int in 2:
-		_layers.append({"handle": -1, "current": SILENT_DB, "goal": OFF_DB, "rate": 0.0})
+		_layers.append(
+			{"handle": -1, "current": SILENT_DB, "goal": OFF_DB, "rate": 0.0, "tried": false}
+		)
 	Game.stalker_state_changed.connect(_on_stalker_state_changed)
 	Game.stalker_registered.connect(_on_stalker_registered)
 	Game.cue_fired.connect(_on_cue_fired)
@@ -212,6 +214,7 @@ func _set_goals(first: float, second: float, fade: float) -> void:
 		var layer: Dictionary = _layers[i]
 		var goal: float = goals[i]
 		layer["goal"] = goal
+		layer["tried"] = false
 		var span: float = absf(maxf(goal, SILENT_DB) - float(layer["current"]))
 		layer["rate"] = INF if fade <= 0.0 else span / fade
 
@@ -226,6 +229,11 @@ func _update_layer(index: int, delta: float) -> void:
 		return
 	var trim: float = _trim_db() if index == 0 else 0.0
 	if not playing:
+		# One start per target: a cut group (no file, no fallback) or a full pool is not retried
+		# every frame, which would emit Sfx.sound_played 60 times a second.
+		if bool(layer["tried"]):
+			return
+		layer["tried"] = true
 		var group: StringName = _group_of(index + 1)
 		layer["current"] = SILENT_DB
 		handle = Sfx.play_loop(group, Sfx.NO_POSITION, 0.0, SILENT_DB) if group != &"" else -1

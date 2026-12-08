@@ -60,6 +60,11 @@ func run_audit(strict_mode: bool) -> int:
 		audit_scene_file(path)
 	audit_references()
 	print_report()
+	return exit_code(strict_mode)
+
+
+## 1 when run with --strict and any [err] line was found, else 0 (tech.md 4.13).
+func exit_code(strict_mode: bool) -> int:
 	return 1 if strict_mode and not errors.is_empty() else 0
 
 
@@ -173,7 +178,9 @@ func audit_node_tree(root: Node, where: String) -> void:
 	var stack: Array[Node] = [root]
 	while not stack.is_empty():
 		var node: Node = stack.pop_back()
-		var node_where: String = "%s:%s" % [where, root.get_path_to(node)]
+		var node_where: String = (
+			where if node == root else "%s:%s" % [where, root.get_path_to(node)]
+		)
 		audit_object(node, node_where)
 		for child: Node in node.get_children(true):
 			stack.append(child)

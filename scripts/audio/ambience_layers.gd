@@ -98,8 +98,13 @@ func reset_run() -> void:
 	_settle_left_s = _random_interval()
 
 
+## A new run: the settling timer restarts, and the tracked room's layers are applied again. The room
+## change of a reload can arrive while the state is still `dead` or `escaped` (begin_play comes after
+## level_ready), when apply_room ignores it; without this a restart after death would have no beds.
 func on_run_started() -> void:
 	_settle_left_s = maxf(_random_interval(), settle_first_after_s)
+	if Level.player_room != &"":
+		apply_room(Level.player_room)
 
 
 func _set_layer(group: StringName, volume_db: float, fade_s: float) -> void:

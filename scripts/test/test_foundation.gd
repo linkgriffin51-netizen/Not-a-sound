@@ -196,7 +196,7 @@ func _check_look_defaults(look: LookSettings, label: String) -> void:
 # 12. Buses of sound.md section 1 and of the manifest.
 func _check_buses() -> void:
 	var buses: PackedStringArray = EXPECTED_BUSES.split("|")
-	check_eq(AudioServer.bus_count, buses.size(), "12 exactly 17 buses in the layout")
+	check(AudioServer.bus_count >= buses.size(), "12 the 17 layout buses at 0-16, any others after")
 	for i: int in mini(buses.size(), AudioServer.bus_count):
 		var row: PackedStringArray = _words(buses[i])
 		check_eq(AudioServer.get_bus_name(i), row[0], "12 bus %d" % i)

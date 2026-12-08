@@ -1,9 +1,10 @@
 extends TestCase
 ## Acceptance test of package `audio_runtime` (tech.md 10.2). Items 1-17 run on clips registered with
 ## Sfx.register_clip and tiny generated AudioStreamWAVs; foundation base classes stand in for the player,
-## the stalker, rooms, a door and hiding spots. A last check loads the real manifest: every clip whose
-## file exists loads as an AudioStream with the right loop flag; the missing ones are printed.
-## Order: 1, 3, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16 (+ house settling), 14, 17, manifest.
+## the stalker, rooms, a door and hiding spots. test_audio_runtime_spec.gd (loaded by path, split out for
+## gdlint's line limit) adds: every exported default against sound.md, the rules the numbered items do
+## not reach, item 17's audit checks and the real manifest (every clip whose file exists loads with the
+## right loop flag; the missing ones are printed).
 
 
 ## A stalker stand-in whose inspect sub-step can be set (the base class has no setter).
@@ -31,11 +32,11 @@ class HookFixture:
 	var ducks: Array[Dictionary] = [{"start": "sound:no_such_group_duck", "bus": &"Ambience"}]
 
 
+const SPEC_SCRIPT: GDScript = preload("res://scripts/test/test_audio_runtime_spec.gd")
 const SHORT_S: float = 0.3
 const LONG_S: float = 4.0
 const MIX_RATE: int = 8000
 const STEP_POINT_B: Vector3 = Vector3(5.0, 0.5, 0.0)
-const SFX_ROOT: String = "res://assets/audio/sfx/"
 
 var runtime: AudioRuntime = null
 var director: AudioDirector = null
@@ -43,6 +44,7 @@ var player: PlayerBase = null
 var stalker: TestStalker = null
 var door: DoorBase = null
 var spots: Dictionary = {}  # kind -> HidingSpotBase
+var spec: RefCounted = null  # test_audio_runtime_spec.gd
 var _cue_log: Array[Dictionary] = []  # { "cue": StringName, "frame": int }
 var _sound_log: Array[Dictionary] = []  # { "group": StringName, "frame": int, "position": Vector3 }
 var _saved: Dictionary = {}  # node path -> { property: value } restored at the end
@@ -54,6 +56,8 @@ func run() -> void:
 	if runtime == null:
 		return
 	director = runtime.get_director()
+	spec = SPEC_SCRIPT.new(self, runtime)
+	spec.check_tables()
 	Game.cue_fired.connect(
 		func(cue_id: StringName) -> void: _cue_log.append({"cue": cue_id, "frame": _frame()})
 	)
@@ -66,19 +70,31 @@ func run() -> void:
 	await _test_pools()
 	await _test_loop_and_follow()
 	_build_house()
+	spec.set_fixture(player, stalker, spots)
 	await _test_occlusion()
+	spec.check_twins()
+	await spec.check_listener_at_feet()
 	await _test_ambience()
 	await _test_pause_rule()
 	await _test_tension()
+	await spec.check_tension_rules()
 	await _test_heartbeat()
+	spec.check_heartbeat_levels()
 	await _test_muffle()
 	await _test_ducks()
 	await _test_rain()
 	_test_fallbacks()
+	await spec.check_one_shot_fade()
+	await spec.check_loop_pool()
+	await spec.check_leave_and_sash()
+	await spec.check_level_cleared()
+	await spec.check_settle_quiet_and_cut_thunder()
 	await _test_thunder_and_settling()
+	await spec.check_escape_layers()
 	await _test_end_state()
-	_test_audit()
-	await _test_real_manifest()
+	await spec.check_beds_back("14 after the death cut and a new run")
+	spec.check_audit(HookFixture.new())
+	await spec.check_real_manifest()
 	_restore()
 
 
@@ -586,11 +602,17 @@ func _test_heartbeat() -> void:
 		check(intervals.size() >= 2, "10 beats at %s m (%d)" % [case[0], intervals.size()])
 		for interval: float in intervals:
 			check_near(interval, float(case[1]), 0.05, "10 interval at %s m" % case[0])
-	var buses: Dictionary = {}
-	for handle: int in runtime.get_voice_handles(director.heartbeat.sfx_heartbeat):
-		buses[_bus_of(handle)] = true
-	check(buses.has("Body"), "10 the heartbeat plays on its clip's bus Body")
-	check(not buses.has(String(runtime.tension_bus)), "10 never on the tension bus")
+	var handles: Array[int] = []
+	for i: int in 60:  # a 0.3 s beat every 0.43 s: wait for one that is sounding
+		handles = runtime.get_voice_handles(director.heartbeat.sfx_heartbeat)
+		if not handles.is_empty():
+			break
+		await wait_frames(1)
+	check(not handles.is_empty(), "10 fixture: a heartbeat voice is sounding")
+	for handle: int in handles:
+		check_eq(
+			_bus_of(handle), "Body", "10 the heartbeat plays on its clip's bus Body, not Tension"
+		)
 	player.exit_hiding()
 	stalker.global_position = Vector3(40.0, 0.0, 0.0)
 
@@ -905,85 +927,3 @@ func _test_death() -> void:
 	)
 	await wait_s(director.death_drone_fade_out_s + 0.1)
 	check(not Sfx.is_playing(drone), "14 the death drone fades out on run_requested")
-
-
-func _has_error(audit: AuditSfx, needle: String) -> bool:
-	for line: String in audit.errors:
-		if line.contains(needle):
-			return true
-	return false
-
-
-func _test_audit() -> void:
-	var audit: AuditSfx = AuditSfx.new()
-	audit.run_on_ready = false
-	add_child(audit)
-	audit.audit_manifest(AuditSfx.MANIFEST_PATH)
-	check(audit.errors.is_empty(), "17 the manifest passes the audit: %s" % ", ".join(audit.errors))
-	audit.clear()
-	audit.audit_scene_file("res://scenes/audio/audio_runtime.tscn")
-	check(
-		not _has_error(audit, "unknown group"),
-		"17 audio_runtime.tscn hooks: %s" % ", ".join(audit.errors)
-	)
-	check(
-		audit.referenced.has("tension_low") and audit.referenced.has("pickup_battery"),
-		"17 walks Dictionaries"
-	)
-	check(audit.referenced.has("pistol_shot"), "17 walks the ducks triggers")
-	audit.clear()
-	var fixture: HookFixture = HookFixture.new()
-	audit.audit_node_tree(fixture, "fixture")
-	audit.audit_references()
-	fixture.free()
-	for needle: String in [
-		"sfx_bogus",
-		"no_such_prefix_wood",
-		"no_such_group_tension",
-		"no_such_group_layer",
-		"no_such_group_fallback",
-		"no_such_group_target",
-		"no_such_group_duck",
-		"silent: group 't_silent'",
-	]:
-		check(_has_error(audit, needle), "17 the audit reports %s" % needle)
-	audit.queue_free()
-
-
-func _loops(stream: AudioStream) -> bool:
-	if stream is AudioStreamWAV:
-		return (stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED
-	return bool(stream.get(&"loop")) if &"loop" in stream else false
-
-
-func _test_real_manifest() -> void:
-	await Sfx.preload_all()
-	var missing: PackedStringArray = PackedStringArray()
-	var loaded: int = 0
-	for group: StringName in Sfx.call(&"get_groups"):
-		for clip: SfxClip in Sfx.get_clips(group):
-			if not clip.file.begins_with(SFX_ROOT):
-				continue
-			if clip.missing:
-				check(
-					not ResourceLoader.exists(clip.file),
-					"manifest: %s marked missing but exists" % clip.id
-				)
-				missing.append(String(clip.id))
-				continue
-			check(load(clip.file) is AudioStream, "manifest: %s loads as an AudioStream" % clip.id)
-			var stream: AudioStream = runtime.prepare_stream(clip)
-			check(stream != null, "manifest: %s is prepared by the backend" % clip.id)
-			if stream != null:
-				loaded += 1
-				check_eq(
-					_loops(stream), clip.loop, "manifest: %s loops iff it is a loop clip" % clip.id
-				)
-	missing.sort()
-	print(
-		(
-			"Real manifest: %d clips load, %d missing: %s"
-			% [loaded, missing.size(), ", ".join(missing)]
-		)
-	)
-	check(loaded > 0, "manifest: clips load")
