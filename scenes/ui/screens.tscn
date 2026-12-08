@@ -1,0 +1,792 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/screens.gd" id="1_screens"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="3_title"]
+[ext_resource type="Script" path="res://scripts/ui/pause_screen.gd" id="4_pause"]
+[ext_resource type="Script" path="res://scripts/ui/options_panel.gd" id="5_options"]
+[ext_resource type="Script" path="res://scripts/ui/note_screen.gd" id="6_note"]
+[ext_resource type="Script" path="res://scripts/ui/death_screen.gd" id="7_death"]
+[ext_resource type="Script" path="res://scripts/ui/escape_screen.gd" id="8_escape"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_headphones.png" id="9_headphones"]
+[ext_resource type="Texture2D" path="res://assets/ui/overlays/ui_paper.png" id="10_paper"]
+[ext_resource type="Texture2D" path="res://assets/textures/crayon_drawing.png" id="11_crayon"]
+[ext_resource type="Texture2D" path="res://assets/textures/rain_streak.png" id="12_rain"]
+
+[sub_resource type="FontVariation" id="FontVariation_title"]
+spacing_glyph = 28
+
+[sub_resource type="FontVariation" id="FontVariation_escaped"]
+spacing_glyph = 16
+
+[sub_resource type="FontVariation" id="FontVariation_heading"]
+spacing_glyph = 8
+
+[node name="Screens" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_screens")
+
+[node name="Title" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_title")
+
+[node name="Wash" type="ColorRect" parent="Title"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0196078, 0.0235294, 0.0313726, 0.3)
+
+[node name="Heading" type="RichTextLabel" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -940.0
+offset_top = -300.0
+offset_right = 940.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_title")
+theme_override_font_sizes/normal_font_size = 132
+bbcode_enabled = true
+text = "[center]NOT A SOUND[/center]"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Rule" type="ColorRect" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -121.0
+offset_right = 260.0
+offset_bottom = -119.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.909804, 0.894118, 0.847059, 0.7)
+
+[node name="Chapter" type="Label" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -92.0
+offset_right = 800.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "Chapter One: The Coyle House"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 1, 1, 0.7)
+
+[node name="Begin" type="Button" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 58.0
+offset_right = 180.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "BEGIN"
+
+[node name="Options" type="Button" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 158.0
+offset_right = 180.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "OPTIONS"
+
+[node name="Headphones" type="HBoxContainer" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = 416.0
+offset_right = 500.0
+offset_bottom = 456.0
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(1, 1, 1, 0.5)
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Title/Headphones"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_headphones")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Title/Headphones"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Headphones strongly recommended"
+vertical_alignment = 1
+
+[node name="Pause" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+script = ExtResource("4_pause")
+
+[node name="Shade" type="ColorRect" parent="Pause"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.0196078, 0.0235294, 0.0313726, 0.7)
+
+[node name="Heading" type="Label" parent="Pause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -330.0
+offset_right = 800.0
+offset_bottom = -250.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 64
+theme_override_fonts/font = SubResource("FontVariation_heading")
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Objective" type="Label" parent="Pause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -220.0
+offset_right = 800.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 30
+text = "Find a way out."
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 1, 1, 0.8)
+
+[node name="Resume" type="Button" parent="Pause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -112.0
+offset_right = 180.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RESUME"
+
+[node name="Restart" type="Button" parent="Pause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -12.0
+offset_right = 180.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RESTART"
+
+[node name="Options" type="Button" parent="Pause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 88.0
+offset_right = 180.0
+offset_bottom = 172.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "OPTIONS"
+
+[node name="Quit" type="Button" parent="Pause"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = 188.0
+offset_right = 210.0
+offset_bottom = 272.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "QUIT TO TITLE"
+
+[node name="Options" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+script = ExtResource("5_options")
+
+[node name="Shade" type="ColorRect" parent="Options"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.0196078, 0.0235294, 0.0313726, 0.0)
+
+[node name="Panel" type="PanelContainer" parent="Options"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -310.0
+offset_right = 450.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"InkPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Options/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Sensitivity" type="HBoxContainer" parent="Options/Panel/Rows"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Options/Panel/Rows/Sensitivity"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Look sensitivity"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Options/Panel/Rows/Sensitivity"]
+custom_minimum_size = Vector2(380, 28)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Brightness" type="HBoxContainer" parent="Options/Panel/Rows"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Options/Panel/Rows/Brightness"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Brightness"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Options/Panel/Rows/Brightness"]
+custom_minimum_size = Vector2(380, 28)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Volume" type="HBoxContainer" parent="Options/Panel/Rows"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Options/Panel/Rows/Volume"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master volume"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Options/Panel/Rows/Volume"]
+custom_minimum_size = Vector2(380, 28)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="NoiseRing" type="HBoxContainer" parent="Options/Panel/Rows"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Options/Panel/Rows/NoiseRing"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Noise ring"
+vertical_alignment = 1
+
+[node name="Toggle" type="Button" parent="Options/Panel/Rows/NoiseRing"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_type_variation = &"ToggleBox"
+toggle_mode = true
+button_pressed = true
+
+[node name="Vibration" type="HBoxContainer" parent="Options/Panel/Rows"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Options/Panel/Rows/Vibration"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vibration"
+vertical_alignment = 1
+
+[node name="Toggle" type="Button" parent="Options/Panel/Rows/Vibration"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_type_variation = &"ToggleBox"
+toggle_mode = true
+button_pressed = true
+
+[node name="Back" type="Button" parent="Options/Panel/Rows"]
+custom_minimum_size = Vector2(360, 84)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "BACK"
+
+[node name="Note" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+script = ExtResource("6_note")
+
+[node name="Shade" type="ColorRect" parent="Note"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0196078, 0.0235294, 0.0313726, 0.6)
+
+[node name="CloseArea" type="Button" parent="Note"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"FlatArea"
+
+[node name="Paper" type="NinePatchRect" parent="Note"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -380.0
+offset_right = 500.0
+offset_bottom = 380.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0261799
+pivot_offset = Vector2(500, 380)
+texture_filter = 1
+mouse_filter = 2
+texture = ExtResource("10_paper")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+
+[node name="Body" type="Label" parent="Note/Paper"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 80.0
+offset_right = 920.0
+offset_bottom = 610.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.101961, 0.0862745, 0.0705882, 1)
+theme_override_constants/outline_size = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 36
+text = "To whoever got in: Every way out is nailed shut and I'm the one who nailed it."
+autowrap_mode = 3
+
+[node name="Signature" type="Label" parent="Note/Paper"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 620.0
+offset_right = 920.0
+offset_bottom = 680.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.101961, 0.0862745, 0.0705882, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 36
+text = "- A. Coyle"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Drawing" type="TextureRect" parent="Note/Paper"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 180.0
+offset_top = 50.0
+offset_right = 820.0
+offset_bottom = 530.0
+mouse_filter = 2
+texture = ExtResource("11_crayon")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Note/Paper"]
+visible = false
+layout_mode = 0
+offset_left = 80.0
+offset_top = 550.0
+offset_right = 920.0
+offset_bottom = 700.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.101961, 0.0862745, 0.0705882, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 30
+text = "(A child's crayon drawing.)"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Note"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = 422.0
+offset_right = 800.0
+offset_bottom = 458.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "tap to close"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="Death" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+script = ExtResource("7_death")
+
+[node name="Black" type="ColorRect" parent="Death"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Line" type="Label" parent="Death"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -110.0
+offset_right = 800.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 64
+text = "It heard you."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="Death"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = 0.0
+offset_right = 800.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 30
+text = "Time survived 0:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 1, 1, 0.6)
+
+[node name="TryAgain" type="Button" parent="Death"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = 178.0
+offset_right = -20.0
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TRY AGAIN"
+
+[node name="Title" type="Button" parent="Death"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = 178.0
+offset_right = 380.0
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TITLE"
+
+[node name="Escape" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+script = ExtResource("8_escape")
+
+[node name="Black" type="ColorRect" parent="Escape"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 1)
+
+[node name="Rain" type="TextureRect" parent="Escape"]
+modulate = Color(1, 1, 1, 0.15)
+texture_filter = 1
+layout_mode = 0
+offset_right = 481.0
+offset_bottom = 334.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+texture = ExtResource("12_rain")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Heading" type="Label" parent="Escape"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -170.0
+offset_right = 800.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 96
+theme_override_fonts/font = SubResource("FontVariation_escaped")
+text = "YOU GOT OUT."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RunTime" type="Label" parent="Escape"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = -22.0
+offset_right = 800.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "0:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DoorLine" type="Label" parent="Escape"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = 78.0
+offset_right = 800.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = "You left the door open."
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 1, 1, 0.0)
+
+[node name="PlayAgain" type="Button" parent="Escape"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = 238.0
+offset_right = -20.0
+offset_bottom = 322.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAY AGAIN"
+
+[node name="Title" type="Button" parent="Escape"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = 238.0
+offset_right = 380.0
+offset_bottom = 322.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TITLE"
+
+[node name="Cover" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

@@ -1,0 +1,137 @@
+[gd_resource type="Theme" load_steps=14 format=3]
+
+[sub_resource type="FontVariation" id="FontVariation_caps"]
+spacing_glyph = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.909804, 0.894118, 0.847059, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.909804, 0.894118, 0.847059, 0.35)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.909804, 0.894118, 0.847059, 0.15)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.909804, 0.894118, 0.847059, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_disabled"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.909804, 0.894118, 0.847059, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.909804, 0.894118, 0.847059, 0.15)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.909804, 0.894118, 0.847059, 0.7)
+
+[sub_resource type="Gradient" id="Gradient_white"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.909804, 0.894118, 0.847059, 1, 0.909804, 0.894118, 0.847059, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_handle"]
+gradient = SubResource("Gradient_white")
+width = 28
+height = 28
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toggle_off"]
+bg_color = Color(0.909804, 0.894118, 0.847059, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.909804, 0.894118, 0.847059, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toggle_on"]
+bg_color = Color(0.909804, 0.894118, 0.847059, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.909804, 0.894118, 0.847059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ink_panel"]
+content_margin_left = 60.0
+content_margin_top = 40.0
+content_margin_right = 60.0
+content_margin_bottom = 40.0
+bg_color = Color(0.0196078, 0.0235294, 0.0313726, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0196078, 0.0235294, 0.0313726, 0.5)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_flat_area"]
+bg_color = Color(0, 0, 0, 0)
+
+[resource]
+default_font_size = 30
+Button/colors/font_color = Color(0.909804, 0.894118, 0.847059, 1)
+Button/colors/font_disabled_color = Color(0.909804, 0.894118, 0.847059, 0.15)
+Button/colors/font_focus_color = Color(0.909804, 0.894118, 0.847059, 1)
+Button/colors/font_hover_color = Color(0.909804, 0.894118, 0.847059, 1)
+Button/colors/font_hover_pressed_color = Color(0.909804, 0.894118, 0.847059, 1)
+Button/colors/font_pressed_color = Color(0.909804, 0.894118, 0.847059, 1)
+Button/font_sizes/font_size = 40
+Button/fonts/font = SubResource("FontVariation_caps")
+Button/styles/disabled = SubResource("StyleBoxFlat_button_disabled")
+Button/styles/focus = SubResource("StyleBoxEmpty_none")
+Button/styles/hover = SubResource("StyleBoxFlat_button_normal")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_button_pressed")
+Button/styles/normal = SubResource("StyleBoxFlat_button_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+FlatArea/base_type = &"Button"
+FlatArea/styles/focus = SubResource("StyleBoxEmpty_none")
+FlatArea/styles/hover = SubResource("StyleBoxFlat_flat_area")
+FlatArea/styles/hover_pressed = SubResource("StyleBoxFlat_flat_area")
+FlatArea/styles/normal = SubResource("StyleBoxFlat_flat_area")
+FlatArea/styles/pressed = SubResource("StyleBoxFlat_flat_area")
+HSlider/icons/grabber = SubResource("GradientTexture2D_handle")
+HSlider/icons/grabber_disabled = SubResource("GradientTexture2D_handle")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_handle")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_slider")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider")
+HSlider/styles/slider = SubResource("StyleBoxFlat_slider")
+InkPanel/base_type = &"PanelContainer"
+InkPanel/styles/panel = SubResource("StyleBoxFlat_ink_panel")
+Label/colors/font_color = Color(0.909804, 0.894118, 0.847059, 1)
+Label/colors/font_outline_color = Color(0.0196078, 0.0235294, 0.0313726, 0.6)
+Label/constants/outline_size = 4
+Label/font_sizes/font_size = 30
+RichTextLabel/colors/default_color = Color(0.909804, 0.894118, 0.847059, 1)
+TutorialPill/base_type = &"PanelContainer"
+TutorialPill/styles/panel = SubResource("StyleBoxFlat_pill")
+ToggleBox/base_type = &"Button"
+ToggleBox/styles/focus = SubResource("StyleBoxEmpty_none")
+ToggleBox/styles/hover = SubResource("StyleBoxFlat_toggle_off")
+ToggleBox/styles/hover_pressed = SubResource("StyleBoxFlat_toggle_on")
+ToggleBox/styles/normal = SubResource("StyleBoxFlat_toggle_off")
+ToggleBox/styles/pressed = SubResource("StyleBoxFlat_toggle_on")

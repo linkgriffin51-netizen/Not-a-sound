@@ -1,0 +1,240 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_controls"]
+[ext_resource type="Script" path="res://scripts/ui/touch_stick.gd" id="2_stick"]
+[ext_resource type="Script" path="res://scripts/ui/touch_button.gd" id="3_button"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_breath.png" id="4_breath"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_crouch.png" id="5_crouch"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_exit.png" id="6_exit"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_fire.png" id="7_fire"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_flashlight.png" id="8_flashlight"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_hand.png" id="9_hand"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_pause.png" id="10_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_peek.png" id="11_peek"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_pistol.png" id="12_pistol"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_reload.png" id="13_reload"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ui_icon_sprint.png" id="14_sprint"]
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_controls")
+
+[node name="Stick" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_stick")
+
+[node name="Interact" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -356.0
+offset_top = -396.0
+offset_right = -184.0
+offset_bottom = -224.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"interact"
+size_px = 172.0
+ref_position = Vector2(1650, 770)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("9_hand")
+
+[node name="Fire" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -606.0
+offset_top = -346.0
+offset_right = -434.0
+offset_bottom = -174.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"fire"
+size_px = 172.0
+ref_position = Vector2(1400, 820)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("7_fire")
+
+[node name="Reload" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -372.0
+offset_top = -582.0
+offset_right = -248.0
+offset_bottom = -458.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"reload"
+size_px = 124.0
+ref_position = Vector2(1610, 560)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("13_reload")
+
+[node name="Crouch" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -204.0
+offset_right = -72.0
+offset_bottom = -80.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"crouch"
+size_px = 124.0
+ref_position = Vector2(1786, 938)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("5_crouch")
+
+[node name="Sprint" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -422.0
+offset_top = -204.0
+offset_right = -298.0
+offset_bottom = -80.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"sprint"
+size_px = 124.0
+ref_position = Vector2(1560, 938)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("14_sprint")
+
+[node name="Flashlight" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -552.0
+offset_right = -72.0
+offset_bottom = -428.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"flashlight"
+size_px = 124.0
+ref_position = Vector2(1786, 590)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("8_flashlight")
+
+[node name="Pistol" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -722.0
+offset_right = -72.0
+offset_bottom = -598.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"pistol"
+size_px = 124.0
+ref_position = Vector2(1786, 420)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("12_pistol")
+
+[node name="Pause" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 48.0
+offset_right = -72.0
+offset_bottom = 172.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"pause"
+size_px = 124.0
+ref_position = Vector2(1786, 110)
+h_anchor = "right"
+v_anchor = "top"
+icon = ExtResource("10_pause")
+idle_alpha = 0.25
+
+[node name="Peek" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_top = -360.0
+offset_right = 400.0
+offset_bottom = -160.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"peek"
+size_px = 200.0
+ref_position = Vector2(300, 820)
+h_anchor = "left"
+v_anchor = "bottom"
+icon = ExtResource("11_peek")
+
+[node name="HoldBreath" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -360.0
+offset_right = -200.0
+offset_bottom = -160.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"hold_breath"
+size_px = 200.0
+ref_position = Vector2(1620, 820)
+h_anchor = "right"
+v_anchor = "bottom"
+icon = ExtResource("4_breath")
+
+[node name="Exit" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 88.0
+offset_top = -542.0
+offset_right = 212.0
+offset_bottom = -418.0
+mouse_filter = 2
+script = ExtResource("3_button")
+action = &"exit_hide"
+size_px = 124.0
+ref_position = Vector2(150, 600)
+h_anchor = "left"
+v_anchor = "bottom"
+icon = ExtResource("6_exit")
