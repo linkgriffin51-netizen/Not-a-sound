@@ -11,14 +11,16 @@ extends TestCase
 ##  3 seen      - it senses the bot going into a closet: it tears the spot open (saw_hiding)
 ##  4 caught    - seen in the open: the chase through a slammed door, the kill, the death screen, the
 ##                silence, RETRY by a touch and a clean new run
-##  5 armed     - the pistol: draw, sprint refusals, a miss that brings it, a hit in the chase, stagger,
-##                retreat, dry fire, the reload, holstered by hiding, its return
-##  6 light     - dark and still, the bulb it kills, the light lure, the beam on its body
+##  5 armed     - the pistol: draw and holster, a hit in the chase, stagger, retreat, sprint refusals,
+##                a miss that brings it from across the house, dry fire, the staged reload, a second
+##                hit, holstered by hiding, its return
+##  6 light     - the light lure and the bulb it kills, dark and still, the beam on its back
 ##  7 way out   - from the finale start: three boards, the answer, hiding, the deadbolt, the drag, the
 ##                escape screen, back to the title by a touch
-##  8 whole     - BEGIN to the escape in one run with the stalker loose
-## Cases 3-4 and the death checks are in test_playthrough_encounters_death.gd, cases 5-8 in
-## test_playthrough_encounters_late.gd (gdlint's file limit).
+## (A whole game in one run with the stalker loose is not written yet.)
+## Cases 3-4 and the death checks are in test_playthrough_encounters_death.gd, cases 5-6 in
+## test_playthrough_encounters_late.gd, case 7 in test_playthrough_encounters_exit.gd (gdlint's
+## file limit).
 ##
 ## Run: godot --headless --fixed-fps 60 --path P res://scenes/test/test_playthrough_encounters.tscn
 ##      [-- --log-dir=<dir>] [--case=<n>]
@@ -29,9 +31,7 @@ const DEATH: GDScript = preload("res://scripts/test/test_playthrough_encounters_
 const LATE: GDScript = preload("res://scripts/test/test_playthrough_encounters_late.gd")
 const MAIN_SCENE: String = "res://scenes/main.tscn"
 const SEED: int = 20261208
-const CASES: Array[String] = [
-	"", "waking", "heard", "seen", "caught", "armed", "light", "way_out", "whole_game"
-]
+const CASES: Array[String] = ["", "waking", "heard", "seen", "caught", "armed", "light", "way_out"]
 ## Groups the player's own body and hands make (a world sound is anything else).
 const PLAYER_GROUP_PREFIXES: Array[String] = [
 	"footstep_",
@@ -143,8 +143,6 @@ func _run_case(n: int) -> void:
 			await late.case_light()
 		7:
 			await late.case_way_out()
-		8:
-			await late.case_whole_game()
 	for finding: String in bot.findings:
 		check(false, "the bot could not play: " + finding)
 	bot.abort_when = Callable()
@@ -949,10 +947,7 @@ func _case_heard() -> void:
 		"it did not see the bot go in"
 	)
 	# It comes: brisk feet from where it really is, the rattle, the tension, the heartbeat rising.
-	for i: int in 30:
-		if is_finite(event_time(t0, "stalker search")):
-			break
-		await bot.wait_s(0.5)
+	await bot.wait_until(func() -> bool: return is_finite(event_time(t0, "stalker search")), 15.0)
 	var t_search: float = event_time(t0, "stalker search")
 	check(is_finite(t_search), "it arrives and searches")
 	await bot.wait_s(1.0)
@@ -969,9 +964,9 @@ func _case_heard() -> void:
 		hearts.size() >= 3 and hearts[hearts.size() - 1] > hearts[0] + 15.0,
 		"sound.md 7.2: the heartbeat quickens as it comes (%s)" % [hearts]
 	)
-	var investigate_speed: float = _mean_speed(t_heard + 1.0, t_search - 0.5)
-	bot.log_event("TEST: it came at %.2f m/s" % investigate_speed)
-	check_near(investigate_speed, 3.4, 0.35, "brief 6.5: alert investigate speed at menace 1")
+	var investigate_speed: float = late.stalker_speed(t_heard, t_search)
+	bot.log_event("TEST: it came at up to %.2f m/s" % investigate_speed)
+	check_near(investigate_speed, 3.4, 0.25, "brief 6.5: alert investigate speed at menace 1")
 	check_stalker_steps(t_heard, t_search, "investigate")
 	check(
 		not sounds_in(&"stalker_breath_rattle", t_heard, t_heard + 1.0).is_empty(),

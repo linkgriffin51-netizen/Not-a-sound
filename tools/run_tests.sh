@@ -5,9 +5,10 @@
 #
 # Runs `--import`, the harness self-test (scenes/test/selftest/: three deliberately broken tests must
 # FAIL, a clean one must PASS), then the nine package tests, test_integration, and the playthrough bot
-# (test_playthrough_route). Each Godot run is wrapped in the shared lock and a timeout and gets
-# --fixed-fps 60; test_level also gets `-- --strict` (tech.md 11 step 7) and the playthrough
-# `-- --log-dir=OUT_DIR/playthrough_route` (its sounds.tsv and events.tsv). Each output is saved as
+# (test_playthrough_route, test_playthrough_encounters). Each Godot run is wrapped in the shared lock
+# and a timeout and gets --fixed-fps 60; test_level also gets `-- --strict` (tech.md 11 step 7) and
+# the playthroughs `-- --log-dir=OUT_DIR/playthrough_route` / `OUT_DIR/playthrough_encounters` (their
+# sounds.tsv and events.tsv; the encounters one subfolder per case). Each output is saved as
 # OUT_DIR/<name>.txt.
 # A test passes only if it exits 0, prints "TEST PASS", and its whole output contains none of
 # "SCRIPT ERROR", "ERROR:", "Parse Error", "SHADER ERROR", "TEST FAIL" (exit-time leak errors included).
@@ -41,7 +42,7 @@ if [ -z "${GODOT_LOCK:-}" ]; then
 fi
 
 # Package tests in build order, test_integration last (tech.md 11 steps 7-8).
-TESTS=(foundation look audio_runtime interactables player gun stalker level ui integration playthrough_route)
+TESTS=(foundation look audio_runtime interactables player gun stalker level ui integration playthrough_route playthrough_encounters)
 # Harness self-test: scene name and the outcome it must have.
 SELFTESTS=(error_in_run:fail error_in_helper:fail error_in_game_code:fail clean:pass)
 FAILURE_PATTERN='SCRIPT ERROR|ERROR:|Parse Error|SHADER ERROR|TEST FAIL'
@@ -133,6 +134,7 @@ run_test() {
 	local extra=()
 	[ "$id" = "level" ] && extra=(-- --strict)
 	[ "$id" = "playthrough_route" ] && extra=(-- "--log-dir=$OUT_DIR/playthrough_route")
+	[ "$id" = "playthrough_encounters" ] && extra=(-- "--log-dir=$OUT_DIR/playthrough_encounters")
 	local start=$SECONDS
 	godot_run "$out" --fixed-fps 60 "res://scenes/test/test_$id.tscn" "${extra[@]}"
 	local code=$?

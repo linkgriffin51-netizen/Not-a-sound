@@ -1,11 +1,14 @@
 extends RefCounted
-## Part three of test_playthrough_encounters.gd: cases 5-8 (the pistol, light, the way out, one whole
-## game). `t` is the test (its checks carry the case's name, its helpers drive the bot).
+## Part three of test_playthrough_encounters.gd: cases 5 and 6 (the pistol, light); case 7 is in
+## test_playthrough_encounters_exit.gd. `t` is the test (its checks carry the case's name, its
+## helpers drive the bot).
 
 ## Where the bot stands for the pistol case: the study's east side, facing the study door 3.2 m away.
 const GUN_STAND: Vector3 = Vector3(13.0, 0, 6.4)
 ## The study floor in front of the bot, where the miss goes (never near the stalker).
 const MISS_AT: Vector3 = Vector3(11.4, 0, 5.3)
+
+const EXIT: GDScript = preload("res://scripts/test/test_playthrough_encounters_exit.gd")
 
 var t: PlaythroughEncountersTest = null
 var pistol: Pistol = null
@@ -118,12 +121,41 @@ func _shots() -> void:
 	t.check(Game.is_playing() and Game.player.is_hiding(), "alive and hidden at the end")
 
 
+## Its fastest half second (m/s, horizontal) in [t0, t1], after the fact: from where it was at each
+## sound the bot heard (every record carries its position).
+func stalker_speed(t0: float, t1: float) -> float:
+	var times: Array[float] = []
+	var places: Array[Vector3] = []
+	for snd: Dictionary in t.bot.sounds_since(t0):
+		var at: float = float(snd["t"])
+		var where: Vector3 = snd["stalker"]
+		if at > t1 or not where.is_finite():
+			continue
+		times.append(at)
+		places.append(where)
+	var best: float = 0.0
+	for i: int in times.size():
+		for j: int in range(i + 1, times.size()):
+			var dt: float = times[j] - times[i]
+			if dt >= 0.45 and dt <= 0.8:
+				best = maxf(best, t._flat(places[i], places[j]) / dt)
+	return best
+
+
 ## Watches it for `seconds`: its fastest half second (m/s, horizontal).
 func _measure_speed(seconds: float) -> float:
+	var t_end: float = t.bot.clock_s + seconds
+	return await measure_until(func() -> bool: return t.bot.clock_s >= t_end - 0.001, seconds + 1.0)
+
+
+## Watches it until `done` (or `limit_s`): its fastest half second (m/s, horizontal).
+func measure_until(done: Callable, limit_s: float) -> float:
 	var s: Stalker = t.stalker()
 	var trail: Array[Vector3] = []
 	var best: float = 0.0
-	for i: int in roundi(seconds * 60.0):
+	for i: int in roundi(limit_s * 60.0):
+		if done.call():
+			break
 		trail.append(s.global_position)
 		if trail.size() > 30:
 			var a: Vector3 = trail[trail.size() - 31]
@@ -472,9 +504,12 @@ func _dark_and_still(t_on: float) -> void:
 	t.check(nearest > 1.5, "it stayed beyond the 1.5 m of a crouched player (%.2f m)" % nearest)
 	t.check(nearest <= 4.0, "it came close past the bot (%.2f m)" % nearest)
 	t.check(Game.player.get_movement_state() == Ids.MOVE_CROUCH_IDLE, "the bot stayed crouched")
-	# While it searches the master bedroom: into the child's closet (out of its way afterwards).
-	await t.bot.set_crouched(false)
-	await t.hide_in(&"hide_child_closet")
+	# While it searches the master bedroom: creep (crouched, 0.048) into the child's closet, out of
+	# its way afterwards.
+	var closet: HidingSpotBase = Level.get_by_id(&"hide_child_closet") as HidingSpotBase
+	if await t.bot.approach(closet, &"child_bedroom", closet.get_exit_position(), &"crouch"):
+		await t.bot.interact(closet)
+		await t.bot.wait_until(func() -> bool: return closet.get_occupant() == Game.player, 3.0)
 	var back: bool = await t.bot.wait_until(
 		func() -> bool: return is_finite(t.event_time(t_on + 0.5, "stalker patrol")), 30.0
 	)
@@ -529,14 +564,17 @@ func _beam() -> void:
 	var away: Callable = func() -> bool:
 		var where: Vector3 = s.global_position
 		var d: float = t._flat(where, at)
+		var to_bot: Vector3 = at - where
+		to_bot.y = 0.0
+		var turned: bool = rad_to_deg(s.get_facing().angle_to(to_bot.normalized())) > 75.0
 		return (
 			Level.room_at(where) == &"hallway"
-			and s.get_facing().x < -0.5
+			and turned
 			and d >= 3.0
-			and d <= 7.0
+			and d <= 8.0
 			and _clear_line(at + Vector3.UP * 1.6, t.bot.stalker_chest())
 		)
-	var ok: bool = await t.lie_low(&"hide_child_closet", away, 300.0, 6.0, 6.5)
+	var ok: bool = await t.lie_low(&"hide_child_closet", away, 300.0, 5.0, 5.5)
 	t.check(ok, "it walks off down the hallway")
 	if not ok:
 		return
@@ -573,8 +611,4 @@ func _beam() -> void:
 
 
 func case_way_out() -> void:
-	pass
-
-
-func case_whole_game() -> void:
-	pass
+	await EXIT.new(t).case_way_out()

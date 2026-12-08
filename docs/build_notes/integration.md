@@ -135,3 +135,51 @@ What it does not cover: anything with the stalker awake (S3 lesson, searches, ch
 the crowbar, the front door boards, deadbolt and escape: the second half); the gunshot; the pause
 menu; the low-battery stutter and `tut_battery_swap`, `tut_hold_breath` (the torch never runs low;
 breath is taught in the lesson); what anything looks or sounds like.
+
+### The second half: `test_playthrough_encounters`
+
+`test_playthrough_encounters` (scene `scenes/test/test_playthrough_encounters.tscn`; cases 1-2 and the
+shared helpers in `test_playthrough_encounters.gd` (class `PlaythroughEncountersTest`), cases 3-4 and
+the death / RETRY checks in `test_playthrough_encounters_death.gd`, cases 5-6 in
+`test_playthrough_encounters_late.gd`, case 7 in `test_playthrough_encounters_exit.gd`) plays against
+the real, unscripted stalker. Nothing is forced: no state, no position, no flag. Each numbered case is
+a fresh run (seed 20261208 + case number), started from the title by a real touch on BEGIN (case 1) or
+from a debug start of tech.md 7 applied once the run is `playing` (`after_breakout`, `armed`,
+`finale`); between cases the test goes back to the title (test setup, not play). It runs last in
+`tools/run_tests.sh`; logs in `OUT_DIR/playthrough_encounters/case_<n>_<name>/` (the same
+`sounds.tsv` / `events.tsv`), or on its own:
+
+```
+flock <lock> timeout 600 godot --headless --fixed-fps 60 --path projects/not-a-sound \
+    res://scenes/test/test_playthrough_encounters.tscn -- --log-dir=<dir> [--case=<n>]
+```
+
+What the bot added for this half: `abort_when` (a callable that breaks off a walk - also used to press a
+button at the moment a sprint is running), and once a second while the stalker is awake a `where:` line
+(both positions and rooms, its state, its speed, the distance); the tension key and layer targets, the
+heartbeat in 10 bpm steps and the ambience duck in 10 dB steps as they change; in `sounds.tsv` a sound
+the runtime's end-state gate refuses is marked `(refused by the gate)`, and every sound record carries
+where the stalker was (speeds are measured from those, or frame by frame). Aiming at the stalker
+(`aim_at_stalker`) aims at its 1.5 m aim point (StalkerBase.AIM_HEIGHTS_M): close in, a point between
+two aim points can sit outside the 4 degree cone.
+
+How the bot plays it (what a careful player does): it lies low - hidden whenever the stalker comes
+within a set path distance or into the spot's room, out again once it has gone - and moves only when
+the stalker is far off on patrol; it crosses the hallway on a slalom round the creaky boards and the
+glass with the torch off; it holds its breath only while the stalker inspects its own spot.
+
+| Case | Start | What happens (numbers from the final run) | Checks |
+|---|---|---|---|
+| 1 waking | title, BEGIN by touch | utility room, kitchen, hallway to the bank (S1 stirs to each loud noise, the hasp 0.35 s after); the smash with the child's door shut; in the child's closet 3.55 s after; S2 cue by cue (blows, burst, startle only if not hidden, ambience duck, bulbs: kitchen at 5.5 s, hallway from 8.97 s - the 4 m rule), its feet by surface from where it is, the door shoved at 12.97 s; the S3 lesson in the closet (cue, tutorial, pulsing, inspected first, 3 s, close breath, palm, no gasp, tension and heartbeat), it leaves | S1, S2, S3, sound.md 7.2-8.3, 10 |
+| 2 heard | after_breakout | lies low in the child's closet, crosses to the hall closet, waits until it is 12 m+ off and out of sight, sprints over the hallway glass (0.864, house-wide), in the hall closet 2.23 s later, unseen; it comes at alert speed (3.52 m/s peak, its rattle, tension level 1, heartbeat 81 -> 105 bpm), searches the hallway: the S3 lesson; it leaves | brief 6.2, 6.5, 6.7; sound.md 7.2, 8.1, 10 |
+| 3 seen | after_breakout | at the hall closet with the torch off until it comes into view down the hallway, torch on, it senses the bot at 5.5 m, the bot gets in: it walks straight to the spot, tears it open 1.0 s later (`saw_hiding`, "It saw where you hid."), the death sequence | brief 5.5, 6.7, 7; sound.md 7.3 |
+| 4 caught | after_breakout | seen in the open (chase from 10.7 m, its sting, shriek, snarls), the bot slams a door in its way (shoved), the kill at 4.2 m/s; the death sequence and the silence rule (nothing after the 0.9 s cut but the drone at 2.9 s, delayed sounds included), the death screen; TRY AGAIN by a real touch -> a clean new run (inventory, flags, doors, lights, pickups, the stalker dormant, beds and emitters, HUD) | brief 5.5, 9.4; sound.md 7.3, 9, 11; tech.md 3.4 |
+| 5 armed | armed | draw / holster (0.4 / 0.3 s, HUD ammo); at menace 2 it heads for the study: drawn, torch on, facing the door - it shoves in, the chase, hit 1 (stagger 2.5 s, the tension out, the retreat cry, flight at 5.4-5.5 m/s); FIRE / RELOAD / PISTOL refused while sprinting; once it cowers in the cellar (27 m of path) a miss: shot 1.0, ear ring at 0.05 s, casing by surface at 0.5 s, ducks D2 (-12 / -6 dB, gone after 2.95 s); the retreat ends at once and it comes at chase speed (4.2 m/s); dry fire (0.10); the staged reload (0.25 out, in at 1.2, slide at 1.95, ready 2.2, reserve moved); hit 2 in the chase at 2.3 m; into the foyer closet drawn: holstered at once, silently, the gun refused inside; it cowers 20 s after the second hit and comes back with one click | brief 5.4, 6.1, 6.5, 6.6; sound.md 5, 8.1, 10, 12.2 |
+| 6 light | after_breakout | the master bedroom light switched on while it patrols 12.6 m away: lured at once at quiet speed (2.6 m/s); the bot crouched in the dark at the hallway's east end - it passes 2.77 m away without sensing it; the bulb flickers with it 3.93 m away and bursts 1.50 s later; the lure search 8 s with no inspections; patrol; from the child's closet, once it walks off down the hallway, the bot steps into the doorway and puts the beam on its back (8.1 m): noticed 0.3 s + the 10 Hz sense tick later, the chase, the kill (`saw_light`) | brief 6.4; sound.md 8.1 |
+| 7 way out | finale | creeps (crouched) into the dark living room's far corner out of its way, waits until it is far; board 1 in one hold (pry start 0.30 when the hold is recognised, strain at +0.15, free 0.90 at 3.0 s, menace 3, the board lands against the west wall 0.4 s later), back in the foyer closet 2.35 s after; the answer (stops at once, 3.0 s, an inhale, silent feet), then 3.8 m/s to the foyer, the search, its inspection of the closet with the breath held; boards 2 and 3 the same way; the deadbolt (0.20, 1.5 s), the drag (0.50, 2.0 s, cues), the step out; the escape screen (heading, run time, the door creak and line at 4 s, buttons at 6 s, nothing but rain), TITLE by a real touch | brief S7, S8, 9.4; sound.md 4.3, 10, 12.1 |
+
+Not written yet: case 8, BEGIN to the escape in one run with the stalker loose.
+
+Known: a lightning flash in flight when the level is left for the title leaks its timer and the shared
+night materials at exit (`lightning_flash.gd` awaits `create_timer` in a coroutine of a node that is
+freed); the test waits half a second after each case before going to the title so the runs end clean.
