@@ -1,0 +1,205 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/player_head.gd" id="2_head"]
+[ext_resource type="Script" path="res://scripts/player/viewmodel.gd" id="3_viewmodel"]
+[ext_resource type="Script" path="res://scripts/player/flashlight.gd" id="4_flashlight"]
+[ext_resource type="Script" path="res://scripts/player/player_movement.gd" id="5_movement"]
+[ext_resource type="Script" path="res://scripts/player/player_footsteps.gd" id="6_footsteps"]
+[ext_resource type="Script" path="res://scripts/player/player_interaction.gd" id="7_interaction"]
+[ext_resource type="Script" path="res://scripts/player/player_hiding.gd" id="8_hiding"]
+[ext_resource type="Script" path="res://scripts/player/player_breath.gd" id="9_breath"]
+[ext_resource type="Script" path="res://scripts/player/player_death.gd" id="10_death"]
+[ext_resource type="Material" path="res://assets/materials/viewmodel_atlas.tres" id="11_atlas"]
+[ext_resource type="Material" path="res://assets/materials/flat_lens_on.tres" id="12_lens_on"]
+[ext_resource type="Texture2D" path="res://assets/textures/flashlight_cookie.png" id="13_cookie"]
+[ext_resource type="PackedScene" path="res://scenes/fx/beam_dust.tscn" id="14_beam_dust"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+resource_local_to_scene = true
+radius = 0.3
+height = 1.75
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_headroom"]
+radius = 0.28
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lens"]
+top_radius = 0.021
+bottom_radius = 0.021
+height = 0.002
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_head"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.04
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.11
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_switch"]
+size = Vector3(0.008, 0.008, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fist"]
+size = Vector3(0.05, 0.045, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_thumb"]
+size = Vector3(0.012, 0.012, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sleeve"]
+top_radius = 0.025
+bottom_radius = 0.035
+height = 0.16
+radial_segments = 4
+rings = 0
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 4
+collision_mask = 11
+floor_constant_speed = true
+floor_max_angle = 0.802851
+floor_snap_length = 0.3
+script = ExtResource("1_player")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Headroom" type="ShapeCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+shape = SubResource("SphereShape3D_headroom")
+target_position = Vector3(0, 0.65, 0)
+max_results = 1
+collision_mask = 3
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("2_head")
+
+[node name="Camera" type="Camera3D" parent="Head"]
+cull_mask = 1032191
+current = true
+fov = 68.0
+near = 0.05
+far = 30.0
+
+[node name="Glow" type="OmniLight3D" parent="Head/Camera"]
+light_color = Color(0.352941, 0.415686, 0.509804, 1)
+light_energy = 0.12
+light_specular = 0.0
+omni_range = 3.2
+omni_attenuation = 1.5
+
+[node name="Viewmodel" type="Node3D" parent="Head/Camera"]
+script = ExtResource("3_viewmodel")
+
+[node name="TorchHand" type="Node3D" parent="Head/Camera/Viewmodel"]
+transform = Transform3D(0.999657, 0, -0.0261769, 0, 1, 0, 0.0261769, 0, 0.999657, -0.1, -0.11, -0.22)
+
+[node name="Meshes" type="Node3D" parent="Head/Camera/Viewmodel/TorchHand"]
+
+[node name="Lens" type="MeshInstance3D" parent="Head/Camera/Viewmodel/TorchHand/Meshes"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("CylinderMesh_lens")
+material_override = ExtResource("11_atlas")
+
+[node name="TorchHead" type="MeshInstance3D" parent="Head/Camera/Viewmodel/TorchHand/Meshes"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.021)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("CylinderMesh_head")
+material_override = ExtResource("11_atlas")
+
+[node name="TorchBody" type="MeshInstance3D" parent="Head/Camera/Viewmodel/TorchHand/Meshes"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.096)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.75, 0, 0.25, 1)
+mesh = SubResource("CylinderMesh_body")
+material_override = ExtResource("11_atlas")
+
+[node name="Switch" type="MeshInstance3D" parent="Head/Camera/Viewmodel/TorchHand/Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0.07)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.5, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_switch")
+material_override = ExtResource("11_atlas")
+
+[node name="Fist" type="MeshInstance3D" parent="Head/Camera/Viewmodel/TorchHand/Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.004, 0.105)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.25, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_fist")
+material_override = ExtResource("11_atlas")
+
+[node name="Thumb" type="MeshInstance3D" parent="Head/Camera/Viewmodel/TorchHand/Meshes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.024, 0.08)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0.25, 0, 0.25, 1)
+mesh = SubResource("BoxMesh_thumb")
+material_override = ExtResource("11_atlas")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Head/Camera/Viewmodel/TorchHand/Meshes"]
+transform = Transform3D(0.899405, -0.346131, 0.267149, 0, -0.611239, -0.791446, 0.437124, 0.712201, -0.549697, -0.028, -0.066, 0.189)
+layers = 8192
+cast_shadow = 0
+instance_shader_parameters/uv_rect = Vector4(0, 0, 0.25, 1)
+mesh = SubResource("CylinderMesh_sleeve")
+material_override = ExtResource("11_atlas")
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera/Viewmodel/TorchHand"]
+visible = false
+light_color = Color(1, 0.945098, 0.815686, 1)
+light_energy = 3.0
+light_projector = ExtResource("13_cookie")
+shadow_enabled = true
+shadow_bias = 0.05
+spot_range = 16.0
+spot_attenuation = 1.0
+spot_angle = 24.0
+spot_angle_attenuation = 0.7
+script = ExtResource("4_flashlight")
+cookie = ExtResource("13_cookie")
+
+[node name="HandFill" type="OmniLight3D" parent="Head/Camera/Viewmodel/TorchHand"]
+visible = false
+light_color = Color(1, 0.945098, 0.815686, 1)
+light_energy = 0.4
+light_cull_mask = 8192
+omni_range = 0.5
+
+[node name="BeamDust" parent="Head/Camera/Viewmodel/TorchHand" instance=ExtResource("14_beam_dust")]
+
+[node name="WeaponMount" type="Node3D" parent="Head/Camera/Viewmodel"]
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("5_movement")
+
+[node name="Footsteps" type="Node" parent="."]
+script = ExtResource("6_footsteps")
+
+[node name="Interaction" type="Node" parent="."]
+script = ExtResource("7_interaction")
+
+[node name="Hiding" type="Node" parent="."]
+script = ExtResource("8_hiding")
+
+[node name="Breath" type="Node" parent="."]
+script = ExtResource("9_breath")
+
+[node name="Death" type="Node" parent="."]
+script = ExtResource("10_death")
