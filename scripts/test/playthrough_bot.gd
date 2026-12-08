@@ -33,6 +33,9 @@ const CELLAR_FLOOR_Y: float = -2.6
 
 ## Time (s) since start(): physics frames / 60. Runs while the tree is paused (process ALWAYS).
 var clock_s: float = 0.0
+## When valid and true, a walk lets go of the stick and returns false at once (no finding): a player
+## who stops because of what they hear or see.
+var abort_when: Callable = Callable()
 ## {t, group, clip, pos, bus, loudness} per Sfx.sound_played.
 var sounds: Array[Dictionary] = []
 ## {t, tag, pos, loudness, source, room} per NoiseBus event.
@@ -55,6 +58,11 @@ var _last_battery_pct: int = -1
 var _last_spares: int = -1
 var _crouch_wanted: bool = false
 var _spot_why: Dictionary = {}
+var _where_s: float = 0.0
+var _tension_key: StringName = &"-"
+var _heart_bucket: int = -1
+var _duck_bucket: int = 0
+var _stalker_last: Vector3 = Vector3.INF
 
 
 func _init() -> void:
@@ -74,6 +82,12 @@ func _physics_process(delta: float) -> void:
 	if _player != null and is_instance_valid(_player) and not get_tree().paused:
 		if _player.get_flag(Ids.PFLAG_FLASHLIGHT_ON):
 			torch_lit_s += delta
+	if not get_tree().paused:
+		_poll_audio()
+		_where_s -= delta
+		if _where_s <= 0.0:
+			_where_s = 1.0
+			_log_where()
 
 
 ## Starts recording. `log_dir` "" = in memory only.
@@ -297,6 +311,13 @@ func walk_points(
 	var since_progress_s: float = 0.0
 	var sprint_started: bool = false
 	while frames < roundi(limit_s * 60.0):
+		if abort_when.is_valid() and bool(abort_when.call()):
+			Controls.set_move(Vector2.ZERO)
+			log_event("walk broken off at %s" % _v(p.global_position))
+			return false
+		if not Game.is_playing():
+			Controls.set_move(Vector2.ZERO)
+			return false
 		var at: Vector3 = p.global_position
 		var corner: Vector3 = path[index]
 		var last: bool = index == path.size() - 1
@@ -676,12 +697,156 @@ func _poll_battery() -> void:
 	_last_spares = spares
 
 
+## The audio director's tension key and layer targets, the heartbeat (in 10 bpm steps) and the
+## Ambience duck (in 6 dB steps), each logged when it changes.
+func _poll_audio() -> void:
+	var runtime: AudioRuntime = Sfx.get_backend() as AudioRuntime
+	var director: AudioDirector = runtime.get_director() if runtime != null else null
+	if director == null:
+		return
+	var tension: TensionLayer = director.tension
+	if tension != null and tension.get_key() != _tension_key:
+		_tension_key = tension.get_key()
+		log_event(
+			(
+				"tension %s: low %s, high %s"
+				% [_tension_key, _db(tension.get_layer_target(1)), _db(tension.get_layer_target(2))]
+			)
+		)
+	var beat: Dictionary = director.heartbeat.get_beat() if director.heartbeat != null else {}
+	var bucket: int = -1 if beat.is_empty() else roundi(float(beat["bpm"]) / 10.0)
+	if bucket != _heart_bucket:
+		_heart_bucket = bucket
+		if beat.is_empty():
+			log_event("heartbeat off")
+		else:
+			log_event(
+				(
+					"heartbeat %d bpm at %.1f dB (stalker %.1f m)"
+					% [
+						roundi(float(beat["bpm"])),
+						float(beat["volume_db"]),
+						float(beat["distance"])
+					]
+				)
+			)
+	var duck: int = roundi(director.mixer.get_duck_db(&"Ambience") / 6.0)
+	if duck != _duck_bucket:
+		_duck_bucket = duck
+		log_event("ambience duck %.0f dB" % director.mixer.get_duck_db(&"Ambience"))
+
+
+func _db(value: float) -> String:
+	return "off" if value <= -59.0 else "%.1f dB" % value
+
+
+## Once a second while the stalker is awake: where both are, how far apart, how fast it moves.
+func _log_where() -> void:
+	if _stalker == null or not is_instance_valid(_stalker) or not _stalker.is_inside_tree():
+		_stalker_last = Vector3.INF
+		return
+	var at: Vector3 = _stalker.global_position
+	var speed: float = 0.0
+	if _stalker_last.is_finite():
+		speed = _flat_distance(at, _stalker_last)
+	_stalker_last = at
+	if _stalker.get_state() == Ids.STALKER_DORMANT or not Game.is_playing():
+		return
+	if _player == null or not is_instance_valid(_player):
+		return
+	log_event(
+		(
+			"where: player %s %s; stalker %s %s %s, %.1f m/s; %.1f m apart"
+			% [
+				_v(_player.global_position),
+				Level.player_room,
+				_v(at),
+				Level.room_at(at),
+				_stalker.get_state(),
+				speed,
+				_player.global_position.distance_to(at)
+			]
+		)
+	)
+
+
+# ------------------------------------------------------------------ the stalker and the gun
+## Horizontal distance from the player to the stalker (INF without either).
+func stalker_distance() -> float:
+	var p: PlayerBase = Game.player
+	var s: StalkerBase = Game.stalker
+	if p == null or s == null or not is_instance_valid(p) or not is_instance_valid(s):
+		return INF
+	return _flat_distance(p.global_position, s.global_position)
+
+
+## The point of the stalker's body the bot aims a pistol at (its chest).
+func stalker_chest() -> Vector3:
+	var s: StalkerBase = Game.stalker
+	return s.global_position + Vector3.UP * 1.4 if s != null else Vector3.ZERO
+
+
+## Turns the view toward the stalker's chest until it is within `tolerance_deg` (or `limit_s`).
+func aim_at_stalker(limit_s: float = 1.0, tolerance_deg: float = 1.5) -> bool:
+	for i: int in roundi(limit_s * 60.0):
+		var err: Vector2 = _aim_error(stalker_chest())
+		if absf(err.x) <= tolerance_deg and absf(err.y) <= tolerance_deg:
+			return true
+		var step: float = aim_turn_deg_s * 2.0 * DT
+		_turn(clampf(err.x, -step, step), clampf(err.y, -step, step))
+		await get_tree().physics_frame
+	var left: Vector2 = _aim_error(stalker_chest())
+	return absf(left.x) <= tolerance_deg and absf(left.y) <= tolerance_deg
+
+
+## The angle (degrees) between the view and the direction to the stalker's chest.
+func stalker_aim_error_deg() -> float:
+	var err: Vector2 = _aim_error(stalker_chest())
+	return err.length()
+
+
+## Faces a direction on the floor plane (yaw only), as a thumb would.
+func face_point(point: Vector3, limit_s: float = 1.5) -> void:
+	var p: PlayerBase = Game.player
+	var flat: Vector3 = Vector3(point.x - p.global_position.x, 0.0, point.z - p.global_position.z)
+	if flat.length() < 0.01:
+		return
+	for i: int in roundi(limit_s * 60.0):
+		var err: float = _yaw_error_to_direction(flat.normalized())
+		var pitch: float = -_view_pitch_deg()
+		if absf(err) <= 1.0 and absf(pitch) <= 2.0:
+			return
+		var step: float = aim_turn_deg_s * DT
+		_turn(clampf(err, -step, step), clampf(pitch, -step, step))
+		await get_tree().physics_frame
+
+
 func _on_sound_played(group: StringName, clip: SfxClip, at: Vector3, loudness: float) -> void:
 	var clip_id: String = String(clip.id) if clip != null else "(no clip)"
 	var bus: String = String(clip.bus) if clip != null else "-"
 	var where: String = _v(at) if at.is_finite() else "2d"
-	sounds.append(
-		{"t": clock_s, "group": group, "clip": clip_id, "pos": at, "bus": bus, "loudness": loudness}
+	# Sfx reports every request; the audio runtime's end-state gate may still refuse to start it.
+	var runtime: AudioRuntime = Sfx.get_backend() as AudioRuntime
+	var blocked: bool = clip != null and runtime != null and not runtime.is_bus_allowed(clip.bus)
+	if blocked:
+		bus += " (refused by the gate)"
+	var stalker_at: Vector3 = Vector3.INF
+	if _stalker != null and is_instance_valid(_stalker) and _stalker.is_inside_tree():
+		stalker_at = _stalker.global_position
+	(
+		sounds
+		. append(
+			{
+				"t": clock_s,
+				"group": group,
+				"clip": clip_id,
+				"pos": at,
+				"bus": bus,
+				"loudness": loudness,
+				"blocked": blocked,
+				"stalker": stalker_at,
+			}
+		)
 	)
 	if _sounds_file != null:
 		_sounds_file.store_line(
