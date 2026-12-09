@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd3hadquo0x8v"
-path="res://.godot/imported/stalker_face_photo.png-68836568c63579ecaeee59b437d181be.ctex"
+uid="uid://ckej7mfil12uq"
+path="res://.godot/imported/stalker_face_photo.png-37c53fd13c29200b0d8c4653fdebc151.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/stalker_face_photo.png"
-dest_files=["res://.godot/imported/stalker_face_photo.png-68836568c63579ecaeee59b437d181be.ctex"]
+source_file="res://assets/stalker/stalker_face_photo.png"
+dest_files=["res://.godot/imported/stalker_face_photo.png-37c53fd13c29200b0d8c4653fdebc151.ctex"]
 
 [params]
 

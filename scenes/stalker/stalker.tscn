@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://scripts/stalker/stalker.gd" id="1_stalker"]
 [ext_resource type="Script" path="res://scripts/stalker/stalker_visual.gd" id="2_visual"]
@@ -8,8 +8,7 @@
 [ext_resource type="Script" path="res://scripts/stalker/stalker_audio.gd" id="6_audio"]
 [ext_resource type="Material" path="res://assets/materials/stalker_skin.tres" id="7_skin"]
 [ext_resource type="Material" path="res://assets/materials/stalker_skin_pale.tres" id="8_pale"]
-[ext_resource type="Material" path="res://assets/materials/stalker_face.tres" id="9_face"]
-[ext_resource type="Material" path="res://assets/materials/stalker_face_photo.tres" id="9_face_photo"]
+[ext_resource type="Material" path="res://assets/stalker/stalker_face_photo.tres" id="9_face_photo"]
 [ext_resource type="Material" path="res://assets/materials/flat_ink.tres" id="10_ink"]
 [ext_resource type="Script" path="res://scripts/stalker/states/state_dormant.gd" id="11_dormant"]
 [ext_resource type="Script" path="res://scripts/stalker/states/state_breakout.gd" id="12_breakout"]
@@ -60,19 +59,15 @@ cap_top = false
 cap_bottom = false
 
 [sub_resource type="SphereMesh" id="SphereMesh_face"]
-material = ExtResource("9_face")
+material = ExtResource("9_face_photo")
 radius = 0.085
 height = 0.21
 radial_segments = 8
 rings = 2
 is_hemisphere = true
 
-[sub_resource type="QuadMesh" id="QuadMesh_face_photo"]
-material = ExtResource("9_face_photo")
-size = Vector2(0.19, 0.22)
-
 [sub_resource type="SphereMesh" id="SphereMesh_back"]
-material = ExtResource("7_skin")
+material = ExtResource("10_ink")
 radius = 0.085
 height = 0.21
 radial_segments = 8
@@ -208,7 +203,6 @@ transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, 
 
 [node name="Face" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/Neck/Head"]
 transform = Transform3D(1, 0, 0, 0, 0, 1.647, 0, -1, 0, 0, 0, 0)
-visible = false
 mesh = SubResource("SphereMesh_face")
 
 [node name="BackOfHead" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/Neck/Head"]
@@ -219,10 +213,6 @@ mesh = SubResource("SphereMesh_back")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.103)
 visible = false
 mesh = SubResource("BoxMesh_seam")
-
-[node name="FacePhoto" type="MeshInstance3D" parent="Visual/Hips/Spine/Chest/Neck/Head"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.1)
-mesh = SubResource("QuadMesh_face_photo")
 
 [node name="ShoulderL" type="Node3D" parent="Visual/Hips/Spine/Chest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.26, 0)

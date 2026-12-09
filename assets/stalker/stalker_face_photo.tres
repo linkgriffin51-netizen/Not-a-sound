@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/stalker_face_projected.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/stalker/stalker_face_photo.png" id="2_texture"]
+
+[resource]
+resource_name = "stalker_face_photo"
+shader = ExtResource("1_shader")
+shader_parameter/face_texture = ExtResource("2_texture")
+shader_parameter/face_half_size = Vector2(0.085, 0.06)
+shader_parameter/face_offset = Vector2(0, 0)
+shader_parameter/head_color = Color(0.0196078, 0.0235294, 0.0313725, 1)
+shader_parameter/min_light = 0.12
